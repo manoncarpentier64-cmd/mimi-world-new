@@ -1,0 +1,374 @@
+
+/* =========================================
+   MIMI WORLD — CHRISTMAS NAVBAR
+   BLEU NUIT • ROUGE • DORÉ • IVOIRE
+========================================= */
+
+:root {
+  --mw-night: #101B32;
+  --mw-deep: #091426;
+  --mw-red: #A52D3A;
+  --mw-red-dark: #76212D;
+  --mw-gold: #D6AD59;
+  --mw-ivory: #F4EFE4;
+  --mw-muted: #C0B9AE;
+}
+
+/* HEADER */
+
+.mw-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(9, 20, 38, .97);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(214, 173, 89, .28);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, .18);
+}
+
+.mw-navbar {
+  width: 100%;
+  min-height: 78px;
+  padding: 0 3.5%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* LOGO */
+
+.mw-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.mw-brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--mw-ivory);
+  font-size: 21px;
+  font-weight: 950;
+  background: linear-gradient(135deg, var(--mw-gold), #A87B32);
+  border: 1px solid rgba(244, 239, 228, .3);
+  box-shadow: 0 0 22px rgba(214, 173, 89, .2);
+}
+
+.mw-brand-name {
+  color: var(--mw-ivory);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.mw-brand-name span {
+  color: var(--mw-gold);
+  margin-left: 4px;
+}
+
+/* NAVIGATION */
+
+.mw-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.mw-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 9px;
+  border-radius: 9px;
+  color: #C0B9AE;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+.mw-nav-link:hover {
+  color: var(--mw-ivory);
+  background: rgba(165, 45, 58, .16);
+}
+
+.mw-nav-link.active {
+  color: var(--mw-gold);
+  background: rgba(214, 173, 89, .09);
+}
+
+.mw-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  border-radius: 10px;
+  background: var(--mw-gold);
+  box-shadow: 0 0 10px rgba(214, 173, 89, .65);
+}
+
+/* ACTIONS */
+
+.mw-nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.mw-nav-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 750;
+  transition: .2s ease;
+}
+
+/* NOTIFICATIONS */
+
+.mw-bell {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  color: var(--mw-gold);
+  border-radius: 10px;
+  background: rgba(214, 173, 89, .08);
+  border: 1px solid rgba(214, 173, 89, .2);
+}
+
+.mw-bell:hover {
+  color: var(--mw-ivory);
+  background: rgba(165, 45, 58, .22);
+  border-color: var(--mw-gold);
+}
+
+.mw-notification-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  color: var(--mw-ivory);
+  background: var(--mw-red);
+  border: 2px solid var(--mw-deep);
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.mw-notification-link {
+  gap: 6px;
+}
+
+/* USER */
+
+.mw-user {
+  color: var(--mw-ivory);
+  padding: 8px 10px;
+  border-radius: 30px;
+  background: rgba(214, 173, 89, .07);
+  border: 1px solid rgba(214, 173, 89, .2);
+}
+
+.mw-user:hover {
+  border-color: var(--mw-gold);
+  background: rgba(165, 45, 58, .17);
+}
+
+.mw-user-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--mw-ivory);
+  background: linear-gradient(135deg, var(--mw-red), var(--mw-red-dark));
+  border: 1px solid rgba(214, 173, 89, .45);
+}
+
+.mw-login {
+  color: var(--mw-muted);
+  padding: 10px 11px;
+}
+
+.mw-login:hover {
+  color: var(--mw-gold);
+}
+
+/* DISCORD */
+
+.mw-discord {
+  color: var(--mw-ivory);
+  padding: 11px 15px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--mw-red), var(--mw-red-dark));
+  border: 1px solid rgba(214, 173, 89, .5);
+  box-shadow: 0 4px 18px rgba(165, 45, 58, .2);
+}
+
+.mw-discord:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #B63B48, #8B2532);
+  box-shadow: 0 5px 22px rgba(165, 45, 58, .35);
+}
+
+/* MOBILE */
+
+.mw-menu-button,
+.mw-mobile-actions {
+  display: none;
+}
+
+.mw-mobile-badge {
+  margin-left: auto;
+  padding: 3px 7px;
+  border-radius: 20px;
+  color: var(--mw-ivory);
+  background: var(--mw-red);
+  border: 1px solid var(--mw-gold);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* TABLETTE ET PETITS ÉCRANS */
+
+@media (max-width: 1450px) {
+  .mw-navbar {
+    gap: 12px;
+    padding: 0 2%;
+  }
+
+  .mw-nav-link {
+    padding: 10px 6px;
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .mw-nav-link svg {
+    width: 13px;
+  }
+
+  .mw-brand-name {
+    font-size: 14px;
+  }
+
+  .mw-nav-actions {
+    gap: 5px;
+  }
+
+  .mw-nav-actions a {
+    font-size: 10px;
+  }
+}
+
+/* MENU MOBILE */
+
+@media (max-width: 1050px) {
+  .mw-navbar {
+    min-height: 72px;
+    padding: 0 5%;
+  }
+
+  .mw-menu-button {
+    display: grid;
+    place-items: center;
+    border: 0;
+    padding: 8px;
+    color: var(--mw-gold);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .mw-nav-actions {
+    display: none;
+  }
+
+  .mw-nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 5% 22px;
+    background: rgba(9, 20, 38, .99);
+    border-bottom: 1px solid rgba(214, 173, 89, .25);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, .2);
+  }
+
+  .mw-nav-links.mw-nav-open {
+    display: flex;
+  }
+
+  .mw-nav-link {
+    padding: 13px;
+    font-size: 13px;
+  }
+
+  .mw-nav-link.active::after {
+    display: none;
+  }
+
+  .mw-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(214, 173, 89, .2);
+  }
+
+  .mw-mobile-actions a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    color: var(--mw-ivory);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .mw-mobile-actions a:hover {
+    color: var(--mw-gold);
+    background: rgba(165, 45, 58, .15);
+  }
+}
+
+/* PETITS MOBILES */
+
+@media (max-width: 400px) {
+  .mw-brand-name {
+    font-size: 13px;
+  }
+
+  .mw-brand-mark {
+    width: 35px;
+    height: 35px;
+  }
+}

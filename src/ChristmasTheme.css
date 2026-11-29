@@ -1,0 +1,279 @@
+/* =========================================
+   MIMI WORLD — CHRISTMAS EDITION
+   BLEU NUIT • ROUGE • DORÉ • IVOIRE
+========================================= */
+
+:root {
+  --purple: #D6AD59;
+  --pink: #F4EFE4;
+  --muted: #C0B9AE;
+  --panel: #172641;
+  --border: rgba(214, 173, 89, .25);
+
+  --christmas-night: #101B32;
+  --christmas-deep: #091426;
+  --christmas-red: #A52D3A;
+  --christmas-red-dark: #76212D;
+  --christmas-gold: #D6AD59;
+  --christmas-ivory: #F4EFE4;
+}
+
+/* BASE */
+
+html {
+  background: var(--christmas-deep) !important;
+}
+
+body {
+  color: var(--christmas-ivory) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.15), transparent 48%),
+    linear-gradient(180deg, #101B32, #091426 75%, #101B32) !important;
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--christmas-ivory);
+}
+
+p {
+  color: #D8D2C7;
+}
+
+a {
+  color: inherit;
+}
+
+/* NAVBAR ET FOOTER */
+
+.navbar,
+.site-footer {
+  background: rgba(8, 17, 33, .98) !important;
+  border-color: rgba(214,173,89,.3) !important;
+}
+
+.nav-link {
+  color: #D8D2C7 !important;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-logo span,
+.logo-icon {
+  color: var(--christmas-gold) !important;
+}
+
+/* HERO ET BANNIÈRES */
+
+.hero,
+.page-hero,
+.valorant-hero,
+.christmas-hero,
+.lineups-hero,
+.community-banner {
+  background:
+    radial-gradient(ellipse at 85% 40%, rgba(165,45,58,.22), transparent 50%),
+    radial-gradient(ellipse at 10% 10%, rgba(214,173,89,.10), transparent 45%),
+    linear-gradient(135deg, #1B2A43, #0A1528) !important;
+  border-color: rgba(214,173,89,.28) !important;
+}
+
+.hero-decoration,
+.hero-card,
+.stream-preview {
+  background:
+    radial-gradient(circle at center, rgba(214,173,89,.16), transparent 65%),
+    linear-gradient(145deg, #1B2B45, #101B32) !important;
+  border-color: rgba(214,173,89,.3) !important;
+}
+
+.hero h1 span,
+.page-hero h1 span,
+.lineups-hero h2 span {
+  background: linear-gradient(100deg, #D6AD59, #F4EFE4) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* ACCENTS ET PETITS TEXTES */
+
+.eyebrow,
+.section-heading > span,
+.hero-label,
+.floating-star,
+.card-arrow,
+.stream-symbol,
+.competitive-symbol,
+.profile-stats strong,
+.agent-detail-intro > span,
+.ability-slot,
+.map-detail-info > span {
+  color: var(--christmas-gold) !important;
+}
+
+/* BOUTONS PRINCIPAUX */
+
+.primary-button,
+.nav-discord,
+.valorant-tab.active,
+.filter-chip.active,
+.filter-chip:hover,
+.small-action:hover,
+.lineup-add-button,
+.lineup-submit-button,
+.lineup-platform-filters button.active,
+.map-filter-tabs button.active,
+.agent-role-filters button.active {
+  background: linear-gradient(110deg, #A52D3A, #76212D) !important;
+  border: 1px solid var(--christmas-gold) !important;
+  color: var(--christmas-ivory) !important;
+  box-shadow: 0 8px 24px rgba(165,45,58,.2) !important;
+}
+
+.secondary-button,
+.small-action,
+.filter-chip,
+.lineup-platform-filters button,
+.map-filter-tabs button,
+.agent-role-filters button {
+  background: rgba(214,173,89,.06) !important;
+  border: 1px solid rgba(214,173,89,.32) !important;
+  color: var(--christmas-ivory) !important;
+}
+
+.secondary-button:hover,
+.small-action:hover {
+  transform: translateY(-2px);
+}
+
+/* CARTES */
+
+.home-card,
+.valorant-card,
+.competitive-box,
+.stream-card,
+.profile-card,
+.lineup-card,
+.lineup-detail,
+.lineup-form,
+.api-message,
+.map-detail,
+.lineup-empty-state {
+  background: linear-gradient(145deg, #1B2A43, #101B32) !important;
+  border: 1px solid rgba(214,173,89,.24) !important;
+  color: var(--christmas-ivory) !important;
+}
+
+.home-card:hover,
+.valorant-card:hover,
+.competitive-box:hover,
+.lineup-card:hover {
+  background: linear-gradient(145deg, #293650, #14213A) !important;
+  border-color: rgba(214,173,89,.65) !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.2) !important;
+}
+
+/* FORMULAIRES */
+
+input,
+textarea,
+select {
+  background: #0B172B !important;
+  color: var(--christmas-ivory) !important;
+  border-color: rgba(214,173,89,.3) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #A9A295 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--christmas-gold) !important;
+  box-shadow: 0 0 0 3px rgba(214,173,89,.13) !important;
+}
+
+/* ÉLÉMENTS VALORANT */
+
+.lineup-card-tags span,
+.lineup-tags span,
+.lineup-platform-tag,
+.results-count,
+.game-status,
+.rank-list span {
+  background: rgba(165,45,58,.15) !important;
+  border-color: rgba(214,173,89,.3) !important;
+  color: #E8C982 !important;
+}
+
+.lineup-detail-meta > div,
+.lineup-detail-instructions,
+.lineup-detail-agent,
+.lineup-filters {
+  background: #172641 !important;
+  border-color: rgba(214,173,89,.22) !important;
+}
+
+.ability-icon,
+.competitive-symbol,
+.profile-avatar {
+  background: linear-gradient(135deg, #A52D3A, #D6AD59) !important;
+  border-color: rgba(214,173,89,.4) !important;
+}
+
+/* FAVORIS */
+
+.favorite-button {
+  background: rgba(165,45,58,.12) !important;
+  border-color: rgba(214,173,89,.35) !important;
+  color: var(--christmas-gold) !important;
+}
+
+.favorite-button.active {
+  background: rgba(165,45,58,.25) !important;
+  border-color: var(--christmas-gold) !important;
+  color: var(--christmas-ivory) !important;
+}
+
+/* DÉCORATIONS */
+
+.hero-circle {
+  background: linear-gradient(145deg, #A52D3A, #76212D) !important;
+  box-shadow: 0 0 90px rgba(165,45,58,.35) !important;
+}
+
+.floating-star,
+.stream-symbol {
+  color: var(--christmas-gold) !important;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091426;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #76212D;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D6AD59;
+}
+
+::selection {
+  background: #A52D3A;
+  color: #F4EFE4;
+}

@@ -1,0 +1,1923 @@
+
+/* =========================================
+   MIMI WORLD — VALORANT WINTER EDITION
+   ========================================= */
+
+.valorant-page {
+  --v-bg: #071626;
+  --v-bg-soft: #0c2035;
+  --v-panel: rgba(15, 41, 65, 0.88);
+  --v-panel-light: rgba(25, 59, 88, 0.78);
+  --v-border: rgba(158, 220, 255, 0.16);
+  --v-border-hover: rgba(143, 217, 255, 0.48);
+  --v-blue: #83d6ff;
+  --v-ice: #c9efff;
+  --v-text: #f0f9ff;
+  --v-muted: #9eb6ca;
+
+  min-height: 100vh;
+  padding-bottom: 100px;
+  color: var(--v-text);
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(52, 141, 192, 0.12), transparent 35%),
+    radial-gradient(ellipse at 90% 30%, rgba(45, 122, 178, 0.10), transparent 32%),
+    linear-gradient(180deg, #081a2c 0%, #071525 55%, #091b2e 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.valorant-page * {
+  box-sizing: border-box;
+}
+
+.valorant-page button,
+.valorant-page input,
+.valorant-page select,
+.valorant-page textarea {
+  font: inherit;
+}
+
+.valorant-page button {
+  cursor: pointer;
+}
+
+.valorant-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* HERO */
+
+.valorant-page .valorant-hero {
+  min-height: 410px;
+  padding: 80px max(6%, calc((100% - 1250px) / 2));
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--v-border);
+  background:
+    radial-gradient(ellipse at 78% 50%, rgba(64, 170, 224, 0.22), transparent 35%),
+    radial-gradient(ellipse at 20% 5%, rgba(112, 204, 247, 0.12), transparent 38%),
+    linear-gradient(115deg, #07192c 0%, #102e4a 55%, #0a2037 100%);
+}
+
+.valorant-page .valorant-hero::before {
+  content: "✦";
+  position: absolute;
+  right: 15%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(177, 229, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 145px;
+  color: rgba(189, 235, 255, 0.62);
+  text-shadow: 0 0 45px rgba(106, 204, 255, 0.6);
+  box-shadow:
+    0 0 80px rgba(86, 185, 241, 0.12),
+    inset 0 0 60px rgba(86, 185, 241, 0.08);
+  z-index: -1;
+}
+
+.valorant-page .valorant-hero::after {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  right: calc(15% - 55px);
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px dashed rgba(165, 221, 255, 0.2);
+  border-radius: 50%;
+  animation: valorantIceSpin 42s linear infinite;
+  z-index: -1;
+}
+
+.valorant-page .valorant-hero-content {
+  width: 100%;
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+.valorant-page .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--v-blue);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.valorant-page .valorant-hero h1 {
+  margin: 18px 0 14px;
+  color: #f1faff;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 950;
+  letter-spacing: -4px;
+  line-height: 0.95;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+}
+
+.valorant-page .valorant-hero h1 span {
+  color: #8edaff;
+  text-shadow: 0 0 34px rgba(95, 194, 245, 0.34);
+}
+
+.valorant-page .valorant-hero p {
+  max-width: 530px;
+  color: #b4cbdc;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* CONTENU ET NAVIGATION */
+
+.valorant-page .valorant-content {
+  width: min(1250px, 92%);
+  margin: 0 auto;
+  padding-top: 40px;
+}
+
+.valorant-page .valorant-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 9px;
+  margin-bottom: 40px;
+  border: 1px solid var(--v-border);
+  border-radius: 14px;
+  background: rgba(10, 30, 49, 0.85);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+  backdrop-filter: blur(15px);
+}
+
+.valorant-page .valorant-tab {
+  position: relative;
+  flex: 1 1 130px;
+  min-height: 48px;
+  padding: 10px 17px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #a9bfd1;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  transition: 0.25s ease;
+}
+
+.valorant-page .valorant-tab span {
+  font-size: 16px;
+}
+
+.valorant-page .valorant-tab:hover {
+  color: #e5f7ff;
+  background: rgba(118, 200, 245, 0.08);
+}
+
+.valorant-page .valorant-tab.active {
+  color: #e9f9ff;
+  border-color: rgba(133, 211, 255, 0.25);
+  background: linear-gradient(120deg, rgba(91, 178, 224, 0.24), rgba(61, 132, 180, 0.13));
+  box-shadow: inset 0 0 18px rgba(104, 198, 246, 0.06);
+}
+
+/* TITRES ET RECHERCHE */
+
+.valorant-page .section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 0 0 27px;
+}
+
+.valorant-page .section-heading h2 {
+  margin: 9px 0 7px;
+  color: #eff9ff;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 900;
+  letter-spacing: -1.2px;
+}
+
+.valorant-page .section-heading p {
+  color: var(--v-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.valorant-page .results-count {
+  padding: 9px 14px;
+  color: #bdeaff;
+  background: rgba(106, 190, 239, 0.1);
+  border: 1px solid var(--v-border);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.valorant-page .valorant-search {
+  width: 100%;
+  max-width: 480px;
+  min-height: 49px;
+  display: block;
+  margin: 0 0 21px;
+  padding: 0 17px;
+  color: #effaff;
+  border: 1px solid var(--v-border);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(11, 32, 52, 0.9);
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.valorant-page .valorant-search::placeholder {
+  color: #7893a9;
+}
+
+.valorant-page .valorant-search:focus {
+  border-color: #81d4ff;
+  box-shadow: 0 0 0 3px rgba(100, 190, 241, 0.1);
+}
+
+/* FILTRES */
+
+.valorant-page .agent-role-filters,
+.valorant-page .map-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.valorant-page .filter-chip {
+  min-height: 36px;
+  padding: 8px 15px;
+  color: #a8bfd1;
+  border: 1px solid var(--v-border);
+  border-radius: 30px;
+  background: rgba(13, 36, 57, 0.8);
+  font-size: 11px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.valorant-page .filter-chip:hover,
+.valorant-page .filter-chip.active {
+  color: #e9f8ff;
+  border-color: rgba(130, 210, 255, 0.5);
+  background: rgba(91, 173, 219, 0.18);
+}
+
+/* COMPÉTITIF */
+
+.valorant-page .competitive-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 230px;
+  margin-bottom: 25px;
+  padding: 38px 42px;
+  overflow: hidden;
+  border: 1px solid var(--v-border);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(92, 181, 232, 0.18), transparent 35%),
+    linear-gradient(120deg, #102d49, #0b1f34);
+}
+
+.valorant-page .competitive-intro h2 {
+  color: #effaff;
+  font-size: clamp(32px, 5vw, 45px);
+  font-weight: 950;
+  letter-spacing: -1.5px;
+  margin: 10px 0;
+}
+
+.valorant-page .competitive-intro p {
+  max-width: 590px;
+  color: #a9c1d4;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.valorant-page .competitive-symbol {
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(176, 230, 255, 0.23);
+  border-radius: 50%;
+  background: rgba(120, 203, 249, 0.08);
+  font-size: 57px;
+  filter: drop-shadow(0 0 24px rgba(105, 197, 244, 0.25));
+}
+
+.valorant-page .competitive-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.valorant-page .competitive-box {
+  min-height: 230px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--v-border);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(20, 52, 79, 0.83), rgba(10, 29, 48, 0.95));
+  transition: 0.25s ease;
+}
+
+.valorant-page .competitive-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--v-border-hover);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+}
+
+.valorant-page .competitive-box-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  color: #bceaff;
+  border: 1px solid var(--v-border);
+  border-radius: 11px;
+  background: rgba(111, 191, 237, 0.12);
+  font-size: 22px;
+}
+
+.valorant-page .competitive-box h3 {
+  color: #effaff;
+  font-size: 16px;
+  margin: 0 0 9px;
+}
+
+.valorant-page .competitive-box p {
+  color: #a3bacb;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.valorant-page .small-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 8px 12px;
+  color: #bdeaff;
+  border: 1px solid rgba(135, 211, 255, 0.24);
+  border-radius: 7px;
+  background: rgba(97, 180, 228, 0.1);
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.valorant-page .small-action:hover {
+  color: #071a2c;
+  background: #a9e3ff;
+  border-color: #a9e3ff;
+}
+
+/* CARTES AGENTS, MAPS ET RANGS */
+
+.valorant-page .valorant-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.valorant-page .valorant-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid var(--v-border);
+  border-radius: 13px;
+  background: linear-gradient(150deg, #173652, #0b1d30 75%);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.valorant-page .valorant-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--v-border-hover);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.23), 0 0 23px rgba(102, 192, 242, 0.08);
+}
+
+.valorant-page .agent-clickable,
+.valorant-page .map-clickable {
+  cursor: pointer;
+  outline: none;
+}
+
+.valorant-page .agent-clickable:focus-visible,
+.valorant-page .map-clickable:focus-visible {
+  border-color: #a9e7ff;
+  box-shadow: 0 0 0 3px rgba(115, 205, 255, 0.2);
+}
+
+.valorant-page .agent-card {
+  min-height: 345px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(114, 195, 239, 0.16), transparent 53%),
+    linear-gradient(155deg, #173b5a, #0b1d30);
+}
+
+.valorant-page .agent-card > img {
+  width: 100%;
+  height: 245px;
+  object-fit: contain;
+  object-position: center bottom;
+  padding: 12px 10px 0;
+  transition: transform 0.35s ease;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.28));
+}
+
+.valorant-page .agent-card:hover > img {
+  transform: scale(1.06) translateY(-5px);
+}
+
+.valorant-page .valorant-card-info {
+  position: relative;
+  padding: 17px 18px 19px;
+  background: linear-gradient(180deg, rgba(13, 31, 49, 0.7), rgba(8, 24, 40, 0.98));
+}
+
+.valorant-page .valorant-card-info > span {
+  display: block;
+  color: #8ed5fa;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.valorant-page .valorant-card-info h3 {
+  color: #f0f9ff;
+  font-size: 17px;
+  font-weight: 900;
+  margin: 0 0 12px;
+}
+
+.valorant-page .map-card {
+  min-height: 235px;
+  cursor: pointer;
+}
+
+.valorant-page .map-card > img {
+  width: 100%;
+  height: 175px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.valorant-page .map-card:hover > img {
+  transform: scale(1.055);
+}
+
+.valorant-page .map-card .valorant-card-info {
+  padding-top: 14px;
+}
+
+.valorant-page .map-card .valorant-card-info h3 {
+  margin-bottom: 7px;
+}
+
+.valorant-page .rank-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.valorant-page .rank-card {
+  min-height: 190px;
+  padding: 23px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.valorant-page .rank-card > img {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  margin-bottom: 13px;
+  filter: drop-shadow(0 0 13px rgba(120, 199, 242, 0.16));
+  transition: transform 0.25s ease;
+}
+
+.valorant-page .rank-card:hover > img {
+  transform: scale(1.1);
+}
+
+.valorant-page .rank-card .valorant-card-info {
+  padding: 0;
+  background: none;
+}
+
+.valorant-page .rank-card .valorant-card-info h3 {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.valorant-page .rank-card .valorant-card-info span {
+  color: #8ba7ba;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+/* DÉTAIL D'UN AGENT */
+
+.valorant-page .agent-detail,
+.valorant-page .map-detail,
+.valorant-page .lineup-detail {
+  padding: 30px;
+  border: 1px solid var(--v-border);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(17, 47, 73, 0.93), rgba(8, 26, 44, 0.97));
+}
+
+.valorant-page .agent-detail-header {
+  min-height: 340px;
+  margin: 25px 0 35px;
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+  border: 1px solid var(--v-border);
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(89, 182, 232, 0.18), transparent 45%),
+    rgba(8, 25, 43, 0.65);
+}
+
+.valorant-page .agent-detail-intro {
+  padding: 30px;
+}
+
+.valorant-page .agent-detail-intro h2 {
+  margin: 13px 0 8px;
+  color: #f2faff;
+  font-size: clamp(38px, 5vw, 59px);
+  font-weight: 950;
+  letter-spacing: -2px;
+}
+
+.valorant-page .agent-detail-intro p {
+  color: #a9c1d3;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.valorant-page .agent-detail-intro p:first-of-type {
+  color: #8edaff;
+  font-weight: 800;
+}
+
+.valorant-page .agent-detail-portrait {
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  object-position: center bottom;
+  align-self: end;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3));
+}
+
+.valorant-page .agent-abilities-section h3 {
+  color: #edf9ff;
+  font-size: 24px;
+  margin: 9px 0 22px;
+}
+
+.valorant-page .agent-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.valorant-page .agent-ability-card {
+  padding: 20px;
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+  background: rgba(11, 31, 50, 0.8);
+}
+
+.valorant-page .ability-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--v-border);
+  border-radius: 10px;
+  background: rgba(104, 188, 235, 0.1);
+  margin-bottom: 14px;
+}
+
+.valorant-page .ability-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.valorant-page .ability-slot {
+  color: #88d5fb;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.valorant-page .agent-ability-card h4 {
+  color: #eef9ff;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.valorant-page .agent-ability-card p {
+  color: #9fb6c8;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* DÉTAIL D'UNE MAP */
+
+.valorant-page .map-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.valorant-page .map-detail > .small-action {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.valorant-page .map-detail-image {
+  width: 100%;
+  max-height: 390px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--v-border);
+}
+
+.valorant-page .map-detail-info h2 {
+  color: #effaff;
+  font-size: 42px;
+  margin: 12px 0;
+}
+
+.valorant-page .map-detail-info p {
+  color: #a8bfd0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.valorant-page .ranked-info {
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border: 1px solid var(--v-border);
+  border-radius: 10px;
+  background: rgba(105, 181, 226, 0.08);
+}
+
+.valorant-page .ranked-info strong {
+  color: #c5eeff;
+  font-size: 13px;
+}
+
+.valorant-page .ranked-info p {
+  color: #a8bfd0;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 8px 0 0;
+}
+
+/* LINEUPS */
+
+.valorant-page .lineups-hero {
+  min-height: 225px;
+  padding: 32px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 30px;
+  border: 1px solid var(--v-border);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 82% 50%, rgba(90, 182, 232, 0.18), transparent 38%),
+    linear-gradient(120deg, #112e49, #0a1d31);
+}
+
+.valorant-page .lineups-hero h2 {
+  color: #effaff;
+  font-size: clamp(30px, 5vw, 49px);
+  font-weight: 950;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.valorant-page .lineups-hero h2 span {
+  color: #83d6ff;
+}
+
+.valorant-page .lineups-hero p {
+  color: #a8bfd0;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.valorant-page .lineups-hero-icon {
+  width: 115px;
+  height: 115px;
+  flex: 0 0 115px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(175, 229, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(113, 197, 243, 0.09);
+  font-size: 55px;
+}
+
+.valorant-page .lineups-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.valorant-page .lineups-toolbar h3 {
+  color: #effaff;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.valorant-page .lineups-toolbar p {
+  color: #8daabd;
+  font-size: 11px;
+  margin: 0;
+}
+
+.valorant-page .lineup-add-button,
+.valorant-page .lineup-submit-button {
+  min-height: 43px;
+  padding: 10px 18px;
+  border: 1px solid rgba(154, 222, 255, 0.35);
+  border-radius: 8px;
+  color: #071c2e;
+  background: linear-gradient(120deg, #c0edff, #76cafa);
+  box-shadow: 0 5px 20px rgba(88, 187, 241, 0.12);
+  font-size: 11px;
+  font-weight: 900;
+  transition: 0.2s ease;
+}
+
+.valorant-page .lineup-add-button:hover,
+.valorant-page .lineup-submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(88, 187, 241, 0.24);
+}
+
+.valorant-page .lineup-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid var(--v-border);
+  border-radius: 14px;
+  background: rgba(13, 37, 59, 0.9);
+}
+
+.valorant-page .lineup-form-heading {
+  grid-column: 1 / -1;
+}
+
+.valorant-page .lineup-form-heading h3 {
+  color: #effaff;
+  font-size: 24px;
+  margin: 9px 0;
+}
+
+.valorant-page .lineup-form-heading p {
+  color: #9db5c8;
+  font-size: 12px;
+  margin: 0;
+}
+
+.valorant-page .lineup-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #c5dbea;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.valorant-page .lineup-form input,
+.valorant-page .lineup-form select,
+.valorant-page .lineup-form textarea,
+.valorant-page .lineup-filter-row select {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 13px;
+  color: #edf9ff;
+  border: 1px solid var(--v-border);
+  border-radius: 8px;
+  outline: none;
+  background: #0a2035;
+  font-size: 12px;
+}
+
+.valorant-page .lineup-form input:focus,
+.valorant-page .lineup-form select:focus,
+.valorant-page .lineup-form textarea:focus,
+.valorant-page .lineup-filter-row select:focus {
+  border-color: #83d6ff;
+  box-shadow: 0 0 0 3px rgba(113, 197, 243, 0.1);
+}
+
+.valorant-page .lineup-form input::placeholder,
+.valorant-page .lineup-form textarea::placeholder {
+  color: #6f899e;
+}
+
+.valorant-page .lineup-form select option,
+.valorant-page .lineup-filter-row select option {
+  color: #edf9ff;
+  background: #0a2035;
+}
+
+.valorant-page .lineup-form textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.valorant-page .lineup-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.valorant-page .lineup-submit-button {
+  justify-self: start;
+}
+
+.valorant-page .lineup-form-note {
+  grid-column: 1 / -1;
+  color: #829db1;
+  font-size: 10px;
+  margin: 0;
+}
+
+.valorant-page .lineup-filters {
+  padding: 18px;
+  margin-bottom: 24px;
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+  background: rgba(12, 33, 53, 0.75);
+}
+
+.valorant-page .lineup-filters .valorant-search {
+  max-width: none;
+  margin-bottom: 14px;
+}
+
+.valorant-page .lineup-filter-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.valorant-page .lineups-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.valorant-page .lineup-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--v-border);
+  border-radius: 13px;
+  background: linear-gradient(155deg, #163751, #0a1d30);
+  transition: 0.28s ease;
+  cursor: pointer;
+}
+
+.valorant-page .lineup-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--v-border-hover);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.valorant-page .lineup-card-image {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+  background: #102b45;
+}
+
+.valorant-page .lineup-card-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.valorant-page .lineup-card:hover .lineup-card-image > img {
+  transform: scale(1.05);
+}
+
+.valorant-page .lineup-platform-tag {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  padding: 7px 10px;
+  color: #e8f8ff;
+  border: 1px solid rgba(180, 231, 255, 0.3);
+  border-radius: 5px;
+  background: rgba(5, 23, 39, 0.83);
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.valorant-page .lineup-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #9ce0ff;
+  font-size: 55px;
+  background:
+    radial-gradient(circle, rgba(118, 202, 246, 0.2), transparent 60%),
+    #102b45;
+}
+
+.valorant-page .lineup-card-content {
+  position: relative;
+  padding: 18px;
+}
+
+.valorant-page .favorite-button {
+  min-height: 33px;
+  min-width: 36px;
+  padding: 6px 10px;
+  color: #b8d1e2;
+  border: 1px solid var(--v-border);
+  border-radius: 7px;
+  background: rgba(102, 179, 225, 0.09);
+  font-size: 12px;
+  font-weight: 900;
+  transition: 0.2s ease;
+}
+
+.valorant-page .lineup-card-content > .favorite-button {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.valorant-page .favorite-button:hover,
+.valorant-page .favorite-button.active {
+  color: #e0f6ff;
+  border-color: #91d8ff;
+  background: rgba(87, 181, 233, 0.2);
+}
+
+.valorant-page .lineup-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.valorant-page .lineup-tags span {
+  padding: 6px 9px;
+  color: #addfff;
+  border: 1px solid rgba(135, 211, 255, 0.16);
+  border-radius: 5px;
+  background: rgba(99, 178, 224, 0.08);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.valorant-page .lineup-card-content h3 {
+  color: #effaff;
+  font-size: 16px;
+  margin: 0 0 12px;
+  padding-right: 28px;
+}
+
+.valorant-page .lineup-agent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #afdfff;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.valorant-page .lineup-agent img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(123, 194, 235, 0.1);
+}
+
+.valorant-page .lineup-card-content > p {
+  color: #9eb6c8;
+  font-size: 11px;
+  line-height: 1.8;
+  margin: 0 0 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.valorant-page .lineup-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid var(--v-border);
+  color: #83cbed;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.valorant-page .lineup-card-footer span:first-child {
+  color: #7f9db2;
+  font-weight: 500;
+}
+
+.valorant-page .lineup-empty-state {
+  padding: 55px 20px;
+  text-align: center;
+  border: 1px dashed rgba(157, 218, 255, 0.23);
+  border-radius: 14px;
+  background: rgba(13, 34, 54, 0.65);
+}
+
+.valorant-page .lineup-empty-state > span {
+  font-size: 45px;
+}
+
+.valorant-page .lineup-empty-state h3 {
+  color: #eaf8ff;
+  margin: 15px 0 8px;
+}
+
+.valorant-page .lineup-empty-state p {
+  max-width: 420px;
+  margin: 0 auto 18px;
+  color: #9fb7c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.valorant-page .lineup-storage-note {
+  margin: 25px 0 0;
+  color: #8ba9be;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* DÉTAIL LINEUP */
+
+.valorant-page .lineup-detail-header {
+  padding: 27px;
+  margin: 22px 0;
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 90% 50%, rgba(83, 171, 224, 0.16), transparent 45%),
+    rgba(9, 29, 48, 0.75);
+}
+
+.valorant-page .lineup-detail-header > .eyebrow {
+  display: block;
+  margin-top: 25px;
+}
+
+.valorant-page .lineup-detail-header h2 {
+  color: #f0faff;
+  font-size: clamp(28px, 5vw, 43px);
+  margin: 10px 0 16px;
+}
+
+.valorant-page .lineup-detail-agent {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--v-border);
+  border-radius: 11px;
+  background: rgba(12, 33, 53, 0.8);
+}
+
+.valorant-page .lineup-detail-agent img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  background: rgba(112, 190, 233, 0.08);
+  border-radius: 50%;
+}
+
+.valorant-page .lineup-detail-agent h3 {
+  color: #eef9ff;
+  margin: 7px 0 0;
+}
+
+.valorant-page .lineup-detail-image {
+  margin: 22px 0;
+}
+
+.valorant-page .lineup-detail-image img {
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  display: block;
+  border: 1px solid var(--v-border);
+  border-radius: 11px;
+  background: rgba(7, 23, 39, 0.8);
+}
+
+.valorant-page .lineup-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.valorant-page .lineup-detail-meta > div {
+  padding: 17px;
+  border: 1px solid var(--v-border);
+  border-radius: 9px;
+  background: rgba(14, 37, 59, 0.8);
+}
+
+.valorant-page .lineup-detail-meta span {
+  display: block;
+  color: #81c9ed;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  margin-bottom: 9px;
+}
+
+.valorant-page .lineup-detail-meta strong {
+  color: #eaf7ff;
+  font-size: 12px;
+}
+
+.valorant-page .lineup-detail-instructions {
+  padding: 23px;
+  border: 1px solid var(--v-border);
+  border-radius: 11px;
+  background: rgba(10, 31, 51, 0.8);
+}
+
+.valorant-page .lineup-detail-instructions h3 {
+  color: #effaff;
+  font-size: 19px;
+  margin: 11px 0;
+}
+
+.valorant-page .lineup-detail-instructions p {
+  color: #a9bfd0;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.valorant-page .lineup-video-link {
+  margin-top: 20px;
+}
+
+/* CHARGEMENT, ERREURS ET ÉTATS VIDES */
+
+.valorant-page .api-message,
+.valorant-page .empty-state {
+  min-height: 120px;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: #b9d1e1;
+  border: 1px solid var(--v-border);
+  border-radius: 12px;
+  background: rgba(12, 34, 55, 0.8);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.valorant-page .error-message {
+  color: #ffd5dc;
+  border-color: rgba(255, 129, 154, 0.25);
+  background: rgba(105, 36, 55, 0.2);
+}
+
+.valorant-page .loading-spinner {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  border: 2px solid rgba(153, 222, 255, 0.2);
+  border-top-color: #9be0ff;
+  border-radius: 50%;
+  animation: valorantSpinner 0.8s linear infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes valorantIceSpin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@keyframes valorantSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TABLETTES */
+
+@media (max-width: 1050px) {
+  .valorant-page .valorant-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .valorant-page .competitive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valorant-page .agent-abilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valorant-page .lineups-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valorant-page .rank-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* MOBILES */
+
+@media (max-width: 650px) {
+  .valorant-page {
+    padding-bottom: 65px;
+  }
+
+  .valorant-page .valorant-hero {
+    min-height: 320px;
+    padding: 65px 24px;
+  }
+
+  .valorant-page .valorant-hero::before {
+    width: 170px;
+    height: 170px;
+    right: -25px;
+    font-size: 90px;
+    opacity: 0.55;
+  }
+
+  .valorant-page .valorant-hero::after {
+    width: 230px;
+    height: 230px;
+    right: -55px;
+  }
+
+  .valorant-page .valorant-hero h1 {
+    font-size: 51px;
+    letter-spacing: -2.5px;
+  }
+
+  .valorant-page .valorant-hero p {
+    max-width: 90%;
+    font-size: 12px;
+  }
+
+  .valorant-page .valorant-content {
+    width: calc(100% - 28px);
+    padding-top: 24px;
+  }
+
+  .valorant-page .valorant-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    padding: 7px;
+    margin-bottom: 28px;
+  }
+
+  .valorant-page .valorant-tab {
+    min-height: 43px;
+    padding: 8px 5px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .valorant-page .valorant-tab:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .valorant-page .competitive-intro {
+    min-height: 190px;
+    padding: 25px 21px;
+  }
+
+  .valorant-page .competitive-symbol {
+    width: 65px;
+    height: 65px;
+    flex-basis: 65px;
+    font-size: 30px;
+  }
+
+  .valorant-page .competitive-grid,
+  .valorant-page .valorant-grid,
+  .valorant-page .lineups-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .valorant-page .competitive-box {
+    min-height: 215px;
+    padding: 16px;
+  }
+
+  .valorant-page .competitive-box p {
+    font-size: 10px;
+  }
+
+  .valorant-page .agent-card {
+    min-height: 245px;
+  }
+
+  .valorant-page .agent-card > img {
+    height: 170px;
+  }
+
+  .valorant-page .valorant-card-info {
+    padding: 13px;
+  }
+
+  .valorant-page .valorant-card-info h3 {
+    font-size: 14px;
+  }
+
+  .valorant-page .map-card {
+    min-height: 180px;
+  }
+
+  .valorant-page .map-card > img {
+    height: 120px;
+  }
+
+  .valorant-page .rank-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .valorant-page .rank-card {
+    min-height: 145px;
+    padding: 12px 5px;
+  }
+
+  .valorant-page .rank-card > img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .valorant-page .rank-card .valorant-card-info h3 {
+    font-size: 10px;
+  }
+
+  .valorant-page .agent-detail,
+  .valorant-page .map-detail,
+  .valorant-page .lineup-detail {
+    padding: 15px;
+  }
+
+  .valorant-page .agent-detail-header {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .valorant-page .agent-detail-portrait {
+    height: 240px;
+  }
+
+  .valorant-page .agent-detail-intro {
+    padding: 20px;
+  }
+
+  .valorant-page .agent-abilities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .valorant-page .agent-ability-card {
+    padding: 13px;
+  }
+
+  .valorant-page .map-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .valorant-page .map-detail-info h2 {
+    font-size: 32px;
+  }
+
+  .valorant-page .lineups-hero {
+    min-height: 175px;
+    padding: 23px;
+  }
+
+  .valorant-page .lineups-hero-icon {
+    width: 65px;
+    height: 65px;
+    flex-basis: 65px;
+    font-size: 31px;
+  }
+
+  .valorant-page .lineup-form {
+    grid-template-columns: 1fr;
+    padding: 19px;
+  }
+
+  .valorant-page .lineup-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .valorant-page .lineup-filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valorant-page .lineup-card-image {
+    height: 120px;
+  }
+
+  .valorant-page .lineup-card-content {
+    padding: 12px;
+  }
+
+  .valorant-page .lineup-card-content h3 {
+    font-size: 13px;
+  }
+
+  .valorant-page .lineup-card-footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .valorant-page .lineup-detail-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .valorant-page .valorant-grid,
+  .valorant-page .competitive-grid,
+  .valorant-page .lineups-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .valorant-page .agent-card > img {
+    height: 230px;
+  }
+
+  .valorant-page .agent-card {
+    min-height: 310px;
+  }
+
+  .valorant-page .lineup-filter-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   MIMI WORLD — VALORANT CHRISTMAS EDITION
+   BLEU NUIT • ROUGE • DORÉ • IVOIRE
+========================================= */
+
+.valorant-page {
+  --v-bg: #091426 !important;
+  --v-bg-soft: #101B32 !important;
+  --v-panel: rgba(20, 33, 58, .94) !important;
+  --v-panel-light: rgba(35, 49, 73, .9) !important;
+  --v-border: rgba(214, 173, 89, .22) !important;
+  --v-border-hover: rgba(214, 173, 89, .65) !important;
+  --v-blue: #D6AD59 !important;
+  --v-ice: #F4EFE4 !important;
+  --v-text: #F4EFE4 !important;
+  --v-muted: #C0B9AE !important;
+
+  color: #F4EFE4 !important;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(165, 45, 58, .13), transparent 35%),
+    radial-gradient(ellipse at 90% 30%, rgba(214, 173, 89, .09), transparent 32%),
+    linear-gradient(180deg, #101B32 0%, #091426 60%, #101B32 100%) !important;
+}
+
+/* HERO */
+.valorant-page .valorant-hero {
+  background:
+    radial-gradient(ellipse at 78% 50%, rgba(165, 45, 58, .25), transparent 38%),
+    radial-gradient(ellipse at 20% 5%, rgba(214, 173, 89, .10), transparent 38%),
+    linear-gradient(115deg, #091426 0%, #172641 55%, #101B32 100%) !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+}
+
+.valorant-page .valorant-hero::before {
+  color: rgba(214, 173, 89, .65) !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+  text-shadow: 0 0 45px rgba(214, 173, 89, .4) !important;
+  box-shadow: 0 0 80px rgba(165, 45, 58, .12),
+    inset 0 0 60px rgba(214, 173, 89, .08) !important;
+}
+
+.valorant-page .valorant-hero::after {
+  border-color: rgba(214, 173, 89, .22) !important;
+}
+
+.valorant-page .eyebrow,
+.valorant-page .valorant-hero h1 span,
+.valorant-page .section-heading > span,
+.valorant-page .valorant-card-info > span,
+.valorant-page .agent-detail-intro p:first-of-type,
+.valorant-page .ability-slot,
+.valorant-page .agent-detail-intro > span,
+.valorant-page .map-detail-info > span,
+.valorant-page .lineups-hero h2 span,
+.valorant-page .lineup-detail-meta span {
+  color: #D6AD59 !important;
+}
+
+.valorant-page .valorant-hero h1,
+.valorant-page .section-heading h2,
+.valorant-page .competitive-intro h2,
+.valorant-page .competitive-box h3,
+.valorant-page .valorant-card-info h3,
+.valorant-page .agent-detail-intro h2,
+.valorant-page .agent-abilities-section h3,
+.valorant-page .agent-ability-card h4,
+.valorant-page .map-detail-info h2,
+.valorant-page .lineups-hero h2,
+.valorant-page .lineups-toolbar h3,
+.valorant-page .lineup-form-heading h3,
+.valorant-page .lineup-card-content h3,
+.valorant-page .lineup-detail-header h2,
+.valorant-page .lineup-detail-agent h3,
+.valorant-page .lineup-detail-instructions h3,
+.valorant-page .lineup-empty-state h3 {
+  color: #F4EFE4 !important;
+}
+
+.valorant-page .valorant-hero p,
+.valorant-page .section-heading p,
+.valorant-page .competitive-intro p,
+.valorant-page .competitive-box p,
+.valorant-page .agent-detail-intro p,
+.valorant-page .agent-ability-card p,
+.valorant-page .map-detail-info p,
+.valorant-page .lineups-hero p,
+.valorant-page .lineups-toolbar p,
+.valorant-page .lineup-card-content > p,
+.valorant-page .lineup-detail-instructions p,
+.valorant-page .lineup-empty-state p {
+  color: #C0B9AE !important;
+}
+
+/* NAVIGATION */
+.valorant-page .valorant-tabs {
+  background: rgba(9, 20, 38, .92) !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+}
+
+.valorant-page .valorant-tab {
+  color: #C0B9AE !important;
+}
+
+.valorant-page .valorant-tab:hover {
+  color: #F4EFE4 !important;
+  background: rgba(165, 45, 58, .16) !important;
+}
+
+.valorant-page .valorant-tab.active {
+  color: #F4EFE4 !important;
+  border-color: rgba(214, 173, 89, .5) !important;
+  background: linear-gradient(120deg, rgba(165, 45, 58, .35), rgba(214, 173, 89, .12)) !important;
+  box-shadow: inset 0 0 18px rgba(214, 173, 89, .07) !important;
+}
+
+/* RECHERCHE ET FILTRES */
+.valorant-page .valorant-search,
+.valorant-page .lineup-form input,
+.valorant-page .lineup-form select,
+.valorant-page .lineup-form textarea,
+.valorant-page .lineup-filter-row select {
+  color: #F4EFE4 !important;
+  background: #101B32 !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+}
+
+.valorant-page .valorant-search::placeholder,
+.valorant-page .lineup-form input::placeholder,
+.valorant-page .lineup-form textarea::placeholder {
+  color: #928C83 !important;
+}
+
+.valorant-page .valorant-search:focus,
+.valorant-page .lineup-form input:focus,
+.valorant-page .lineup-form select:focus,
+.valorant-page .lineup-form textarea:focus,
+.valorant-page .lineup-filter-row select:focus {
+  border-color: #D6AD59 !important;
+  box-shadow: 0 0 0 3px rgba(214, 173, 89, .14) !important;
+}
+
+.valorant-page .filter-chip,
+.valorant-page .agent-role-filters button,
+.valorant-page .map-filter-tabs button {
+  color: #C0B9AE !important;
+  background: rgba(20, 33, 58, .85) !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+}
+
+.valorant-page .filter-chip:hover,
+.valorant-page .filter-chip.active,
+.valorant-page .agent-role-filters button.active,
+.valorant-page .map-filter-tabs button.active {
+  color: #F4EFE4 !important;
+  background: linear-gradient(110deg, #A52D3A, #76212D) !important;
+  border-color: #D6AD59 !important;
+}
+
+/* COMPÉTITIF */
+.valorant-page .competitive-intro,
+.valorant-page .lineups-hero {
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(165, 45, 58, .2), transparent 40%),
+    linear-gradient(120deg, #172641, #091426) !important;
+  border-color: rgba(214, 173, 89, .28) !important;
+}
+
+.valorant-page .competitive-symbol,
+.valorant-page .lineups-hero-icon {
+  color: #D6AD59 !important;
+  background: rgba(214, 173, 89, .08) !important;
+  border-color: rgba(214, 173, 89, .3) !important;
+  filter: drop-shadow(0 0 20px rgba(214, 173, 89, .18)) !important;
+}
+
+.valorant-page .competitive-box,
+.valorant-page .valorant-card,
+.valorant-page .agent-ability-card,
+.valorant-page .agent-detail,
+.valorant-page .map-detail,
+.valorant-page .lineup-detail,
+.valorant-page .lineup-form,
+.valorant-page .lineup-card {
+  background: linear-gradient(145deg, #172641, #0B172B) !important;
+  border-color: rgba(214, 173, 89, .22) !important;
+}
+
+.valorant-page .competitive-box:hover,
+.valorant-page .valorant-card:hover,
+.valorant-page .lineup-card:hover {
+  background: linear-gradient(145deg, #24314A, #101B32) !important;
+  border-color: rgba(214, 173, 89, .6) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, .22) !important;
+}
+
+.valorant-page .competitive-box-icon,
+.valorant-page .ability-icon {
+  color: #D6AD59 !important;
+  background: rgba(165, 45, 58, .16) !important;
+  border-color: rgba(214, 173, 89, .3) !important;
+}
+
+/* CARTES AGENTS ET MAPS */
+.valorant-page .agent-card {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(165, 45, 58, .16), transparent 53%),
+    linear-gradient(155deg, #172641, #0B172B) !important;
+}
+
+.valorant-page .valorant-card-info {
+  background: linear-gradient(180deg, rgba(20, 33, 58, .75), rgba(9, 20, 38, .99)) !important;
+}
+
+.valorant-page .rank-card .valorant-card-info {
+  background: transparent !important;
+}
+
+.valorant-page .rank-card .valorant-card-info span {
+  color: #C0B9AE !important;
+}
+
+.valorant-page .rank-card > img {
+  filter: drop-shadow(0 0 13px rgba(214, 173, 89, .15)) !important;
+}
+
+/* DÉTAIL AGENT ET MAP */
+.valorant-page .agent-detail-header {
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(165, 45, 58, .2), transparent 45%),
+    rgba(9, 20, 38, .75) !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+}
+
+.valorant-page .ranked-info,
+.valorant-page .lineup-detail-meta > div,
+.valorant-page .lineup-detail-instructions,
+.valorant-page .lineup-detail-agent,
+.valorant-page .lineup-filters {
+  background: rgba(20, 33, 58, .85) !important;
+  border-color: rgba(214, 173, 89, .22) !important;
+}
+
+.valorant-page .ranked-info strong {
+  color: #D6AD59 !important;
+}
+
+/* LINEUPS */
+.valorant-page .lineup-add-button,
+.valorant-page .lineup-submit-button,
+.valorant-page .small-action:hover {
+  color: #F4EFE4 !important;
+  background: linear-gradient(120deg, #A52D3A, #76212D) !important;
+  border: 1px solid rgba(214, 173, 89, .65) !important;
+  box-shadow: 0 6px 20px rgba(165, 45, 58, .2) !important;
+}
+
+.valorant-page .lineup-add-button:hover,
+.valorant-page .lineup-submit-button:hover {
+  background: linear-gradient(120deg, #B63B48, #8B2532) !important;
+  box-shadow: 0 8px 24px rgba(165, 45, 58, .3) !important;
+}
+
+.valorant-page .small-action {
+  color: #D6AD59 !important;
+  background: rgba(165, 45, 58, .12) !important;
+  border-color: rgba(214, 173, 89, .3) !important;
+}
+
+.valorant-page .lineup-card-image {
+  background: #101B32 !important;
+}
+
+.valorant-page .lineup-platform-tag {
+  color: #F4EFE4 !important;
+  background: rgba(9, 20, 38, .9) !important;
+  border-color: rgba(214, 173, 89, .4) !important;
+}
+
+.valorant-page .lineup-image-placeholder {
+  color: #D6AD59 !important;
+  background:
+    radial-gradient(circle, rgba(165, 45, 58, .2), transparent 60%),
+    #101B32 !important;
+}
+
+.valorant-page .favorite-button {
+  color: #D6AD59 !important;
+  background: rgba(165, 45, 58, .12) !important;
+  border-color: rgba(214, 173, 89, .3) !important;
+}
+
+.valorant-page .favorite-button:hover,
+.valorant-page .favorite-button.active {
+  color: #F4EFE4 !important;
+  background: rgba(165, 45, 58, .4) !important;
+  border-color: #D6AD59 !important;
+}
+
+.valorant-page .lineup-tags span,
+.valorant-page .lineup-card-footer {
+  color: #D6AD59 !important;
+  background: rgba(165, 45, 58, .1) !important;
+  border-color: rgba(214, 173, 89, .2) !important;
+}
+
+.valorant-page .lineup-agent {
+  color: #D6AD59 !important;
+}
+
+.valorant-page .lineup-agent img,
+.valorant-page .lineup-detail-agent img {
+  background: rgba(214, 173, 89, .1) !important;
+}
+
+.valorant-page .lineup-card-footer {
+  border-top-color: rgba(214, 173, 89, .2) !important;
+}
+
+.valorant-page .lineup-card-footer span:first-child,
+.valorant-page .lineup-form-note,
+.valorant-page .lineup-storage-note {
+  color: #C0B9AE !important;
+}
+
+.valorant-page .lineup-empty-state {
+  background: rgba(20, 33, 58, .65) !important;
+  border-color: rgba(214, 173, 89, .3) !important;
+}
+
+/* BADGES ET COMPTEURS */
+.valorant-page .results-count,
+.valorant-page .lineup-detail-meta span {
+  color: #D6AD59 !important;
+  background: rgba(165, 45, 58, .13) !important;
+  border-color: rgba(214, 173, 89, .25) !important;
+}
+
+/* CHARGEMENT ET ERREURS */
+.valorant-page .api-message,
+.valorant-page .empty-state {
+  color: #C0B9AE !important;
+  background: rgba(20, 33, 58, .85) !important;
+  border-color: rgba(214, 173, 89, .22) !important;
+}
+
+.valorant-page .error-message {
+  color: #F4D6D6 !important;
+  background: rgba(165, 45, 58, .17) !important;
+  border-color: rgba(165, 45, 58, .45) !important;
+}
+
+.valorant-page .loading-spinner {
+  border-color: rgba(214, 173, 89, .2) !important;
+  border-top-color: #D6AD59 !important;
+}
+
+/* FOCUS ET ACCESSIBILITÉ */
+.valorant-page .agent-clickable:focus-visible,
+.valorant-page .map-clickable:focus-visible {
+  border-color: #D6AD59 !important;
+  box-shadow: 0 0 0 3px rgba(214, 173, 89, .2) !important;
+}
+
+/* SCROLLBAR */
+.valorant-page::-webkit-scrollbar-track {
+  background: #091426 !important;
+}
+
+.valorant-page::-webkit-scrollbar-thumb {
+  background: #76212D !important;
+}
+
+.valorant-page::-webkit-scrollbar-thumb:hover {
+  background: #D6AD59 !important;
+}
