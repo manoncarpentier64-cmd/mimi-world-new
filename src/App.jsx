@@ -4,7 +4,7 @@ import { Routes, Route, Link } from 'react-router-dom'
 // Composants
 import Navbar from './components/Navbar'
 import Snowfall from './components/Snowfall'
-import SageFloating from './components/sageFloating'
+import SageFloating from './components/SageFloating'
 import Footer from './components/Footer'
 
 // Pages principales
