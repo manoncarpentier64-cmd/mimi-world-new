@@ -4,7 +4,7 @@ import { Routes, Route, Link } from 'react-router-dom'
 // Composants
 import Navbar from './components/Navbar'
 import Snowfall from './components/Snowfall'
-import SageFloating from './components/SageFloating'
+import SageFloating from './components/sageFloating'
 import Footer from './components/Footer'
 
 // Pages principales
@@ -124,52 +124,41 @@ export default function App() {
       <Navbar />
 
       <Routes>
-        {/* Accueil */}
         <Route path="/" element={<Home />} />
 
-        {/* Jeux */}
         <Route path="/valorant" element={<Valorant />} />
         <Route path="/arcade" element={<Arcade />} />
         <Route path="/guess-my-rank" element={<GuessMyRank />} />
 
-        {/* Collection, Flocons et échanges */}
         <Route path="/collection" element={<Collection />} />
         <Route path="/flakes" element={<Flakes />} />
         <Route path="/card-trades" element={<CardTrades />} />
 
-        {/* Communauté */}
         <Route path="/community" element={<Community />} />
         <Route path="/community/parties" element={<CommunityParties />} />
         <Route path="/community/soirees" element={<CommunitySoirees />} />
         <Route path="/community/defis" element={<CommunityDefis />} />
         <Route path="/community/discussions" element={<CommunityDiscussions />} />
 
-        {/* Membres et classements */}
         <Route path="/members" element={<Members />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
 
-        {/* Lives */}
         <Route path="/live" element={<Live />} />
 
-        {/* Noël */}
         <Route path="/christmas" element={<Christmas />} />
         <Route path="/christmas-leaderboard" element={<ChristmasLeaderboard />} />
         <Route path="/top-noel" element={<TopNoel />} />
 
-        {/* Premium */}
         <Route path="/premium" element={<Premium />} />
         <Route path="/premium-shop" element={<PremiumShop />} />
 
-        {/* Compte */}
         <Route path="/login" element={<Auth />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/settings" element={<Settings />} />
 
-        {/* Administration */}
         <Route path="/admin" element={<Admin />} />
 
-        {/* Page introuvable */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 
