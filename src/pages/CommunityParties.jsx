@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import {
   Gamepad2, Monitor, Users, Plus, RefreshCw,
-  CalendarDays, ArrowLeft, Snowflake
+  CalendarDays, ArrowLeft, Sparkles
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -92,21 +92,23 @@ export default function CommunityParties() {
     <main className="cp-page">
       <style>{`
         .cp-page {
-          --cp-night: #101B32;
-          --cp-deep: #091426;
-          --cp-red: #A52D3A;
-          --cp-red-dark: #76212D;
-          --cp-gold: #D6AD59;
-          --cp-ivory: #F4EFE4;
-          --cp-muted: #C0B9AE;
+          --cp-bg: #08060D;
+          --cp-deep: #100B18;
+          --cp-panel: #171020;
+          --cp-panel-light: #21152E;
+          --cp-purple: #A855F7;
+          --cp-pink: #E879F9;
+          --cp-text: #F7F0FF;
+          --cp-muted: #B9A9C9;
+          --cp-border: rgba(168,85,247,.22);
 
           min-height: 100vh;
           padding: 125px 7% 80px;
-          color: var(--cp-ivory);
+          color: var(--cp-text);
           background:
-            radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.19), transparent 42%),
-            radial-gradient(ellipse at bottom right, rgba(214,173,89,.07), transparent 35%),
-            linear-gradient(145deg, #101B32, #091426 75%);
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 42%),
+            radial-gradient(ellipse at bottom right, rgba(232,121,249,.07), transparent 35%),
+            #08060D;
         }
 
         .cp-wrap {
@@ -118,14 +120,14 @@ export default function CommunityParties() {
           display: inline-flex;
           gap: 9px;
           align-items: center;
-          color: var(--cp-gold);
+          color: var(--cp-pink);
           text-decoration: none;
           margin-bottom: 30px;
           transition: .25s;
         }
 
         .cp-back:hover {
-          color: var(--cp-ivory);
+          color: var(--cp-text);
           transform: translateX(-4px);
         }
 
@@ -133,26 +135,26 @@ export default function CommunityParties() {
           position: relative;
           overflow: hidden;
           padding: 45px;
-          border: 1px solid rgba(214,173,89,.35);
+          border: 1px solid var(--cp-border);
           border-radius: 24px;
           background:
-            radial-gradient(circle at 90% 10%, rgba(214,173,89,.13), transparent 35%),
-            linear-gradient(125deg, #512A35, #291C2B 70%);
-          box-shadow: 0 15px 45px rgba(0,0,0,.2);
+            radial-gradient(circle at 90% 10%, rgba(232,121,249,.12), transparent 35%),
+            linear-gradient(125deg, #21152E, #100B18 75%);
+          box-shadow: 0 15px 45px rgba(0,0,0,.25);
         }
 
         .cp-hero::after {
-          content: '❄';
+          content: '✦';
           position: absolute;
-          right: 35px;
+          right: 38px;
           top: 20px;
           font-size: 85px;
-          color: rgba(244,239,228,.07);
+          color: rgba(232,121,249,.08);
           pointer-events: none;
         }
 
         .cp-hero small {
-          color: var(--cp-gold);
+          color: var(--cp-pink);
           letter-spacing: 3px;
           font-weight: 800;
         }
@@ -160,11 +162,11 @@ export default function CommunityParties() {
         .cp-hero h1 {
           font-size: clamp(32px, 5vw, 48px);
           margin: 15px 0;
-          color: var(--cp-ivory);
+          color: var(--cp-text);
         }
 
         .cp-hero p {
-          color: #E8E1D5;
+          color: var(--cp-muted);
           line-height: 1.8;
           max-width: 650px;
         }
@@ -177,20 +179,20 @@ export default function CommunityParties() {
           display: flex;
           align-items: center;
           gap: 10px;
-          color: var(--cp-ivory);
+          color: var(--cp-text);
           margin-bottom: 18px;
         }
 
         .cp-section > h2 svg {
-          color: var(--cp-gold);
+          color: var(--cp-purple);
         }
 
         .cp-card {
           padding: 28px;
           border-radius: 20px;
-          background: linear-gradient(145deg, rgba(81,42,53,.85), rgba(41,28,43,.95));
-          border: 1px solid rgba(214,173,89,.3);
-          box-shadow: 0 12px 35px rgba(0,0,0,.16);
+          background: linear-gradient(145deg, rgba(33,21,46,.95), rgba(23,16,32,.98));
+          border: 1px solid var(--cp-border);
+          box-shadow: 0 12px 35px rgba(0,0,0,.2);
         }
 
         .cp-form {
@@ -204,10 +206,11 @@ export default function CommunityParties() {
         .cp-form select,
         .cp-form textarea {
           width: 100%;
+          box-sizing: border-box;
           padding: 14px;
-          color: var(--cp-ivory);
-          background: #101B32;
-          border: 1px solid rgba(214,173,89,.3);
+          color: var(--cp-text);
+          background: #100B18;
+          border: 1px solid var(--cp-border);
           border-radius: 11px;
           font: inherit;
           outline: none;
@@ -218,13 +221,13 @@ export default function CommunityParties() {
         .cp-form input:focus,
         .cp-form select:focus,
         .cp-form textarea:focus {
-          border-color: var(--cp-gold);
-          box-shadow: 0 0 0 3px rgba(214,173,89,.1);
+          border-color: var(--cp-purple);
+          box-shadow: 0 0 0 3px rgba(168,85,247,.12);
         }
 
         .cp-form input::placeholder,
         .cp-form textarea::placeholder {
-          color: #B5AA9C;
+          color: #9483A6;
         }
 
         .cp-form textarea {
@@ -242,10 +245,10 @@ export default function CommunityParties() {
           justify-content: center;
           gap: 9px;
           padding: 13px 19px;
-          border: 1px solid var(--cp-gold);
+          border: 1px solid rgba(232,121,249,.35);
           border-radius: 11px;
-          background: linear-gradient(110deg, #BD3545, #76212D);
-          color: var(--cp-ivory);
+          background: linear-gradient(110deg, #A855F7, #7E36C9);
+          color: white;
           font-weight: 800;
           cursor: pointer;
           text-decoration: none;
@@ -254,10 +257,10 @@ export default function CommunityParties() {
         }
 
         .cp-button:hover {
-          background: linear-gradient(110deg, #E8C879, #D6AD59);
-          color: #291C2B;
+          background: linear-gradient(110deg, #C084FC, #E879F9);
+          color: #100B18;
           transform: translateY(-2px);
-          box-shadow: 0 8px 25px rgba(165,45,58,.2);
+          box-shadow: 0 8px 25px rgba(168,85,247,.2);
         }
 
         .cp-button:disabled {
@@ -279,26 +282,26 @@ export default function CommunityParties() {
           align-items: center;
           padding: 23px;
           background:
-            radial-gradient(circle at 100% 0%, rgba(214,173,89,.09), transparent 40%),
-            linear-gradient(145deg, #512A35, #291C2B);
-          border: 1px solid rgba(214,173,89,.3);
+            radial-gradient(circle at 100% 0%, rgba(232,121,249,.08), transparent 40%),
+            linear-gradient(145deg, #21152E, #171020);
+          border: 1px solid var(--cp-border);
           border-radius: 17px;
           transition: .25s;
         }
 
         .cp-party:hover {
-          border-color: var(--cp-gold);
+          border-color: rgba(168,85,247,.55);
           transform: translateY(-3px);
-          box-shadow: 0 12px 30px rgba(0,0,0,.2);
+          box-shadow: 0 12px 30px rgba(0,0,0,.25);
         }
 
         .cp-party h3 {
           margin: 0 0 8px;
-          color: var(--cp-ivory);
+          color: var(--cp-text);
         }
 
         .cp-party p {
-          color: #E0D5C9;
+          color: var(--cp-muted);
           margin: 0;
           line-height: 1.6;
         }
@@ -308,7 +311,7 @@ export default function CommunityParties() {
           flex-wrap: wrap;
           gap: 14px;
           margin-top: 13px;
-          color: var(--cp-gold);
+          color: var(--cp-pink);
           font-size: 13px;
         }
 
@@ -322,27 +325,27 @@ export default function CommunityParties() {
           padding: 35px;
           text-align: center;
           color: var(--cp-muted);
-          border: 1px dashed rgba(214,173,89,.45);
+          border: 1px dashed rgba(168,85,247,.35);
           border-radius: 17px;
-          background: rgba(81,42,53,.35);
+          background: rgba(23,16,32,.65);
           margin-top: 20px;
         }
 
         .cp-empty svg {
-          color: var(--cp-gold);
+          color: var(--cp-pink);
         }
 
         .cp-empty h3 {
-          color: var(--cp-ivory);
+          color: var(--cp-text);
         }
 
         .cp-message {
           margin-top: 16px;
           padding: 12px 15px;
           border-radius: 10px;
-          color: var(--cp-gold);
-          background: rgba(214,173,89,.08);
-          border: 1px solid rgba(214,173,89,.2);
+          color: var(--cp-pink);
+          background: rgba(168,85,247,.09);
+          border: 1px solid var(--cp-border);
           font-size: 14px;
         }
 
@@ -394,7 +397,7 @@ export default function CommunityParties() {
         </Link>
 
         <section className="cp-hero">
-          <small>MIMI WORLD · VALORANT · WINTER EDITION</small>
+          <small>MIMI WORLD · VALORANT · COMMUNITY</small>
           <h1>Parties personnalisées</h1>
           <p>
             Retrouve les joueurs de Mimi World, forme ton équipe et organise
@@ -466,7 +469,7 @@ export default function CommunityParties() {
 
           {loading ? (
             <div className="cp-empty">
-              <Snowflake size={25} />
+              <Sparkles size={25} />
               <p>Chargement des parties...</p>
             </div>
           ) : parties.length === 0 ? (

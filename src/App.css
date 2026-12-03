@@ -1,491 +1,85 @@
 
-/* =====================================================
-   MIMI WORLD — CHRISTMAS GLOBAL THEME
-   WINTER GAMING • GOLDEN GLOW • RED • NAVY
-===================================================== */
+/* =========================================
+   MIMI WORLD — BASE GAMING VIOLET
+========================================= */
 
 :root {
-  --christmas-night: #101B32;
-  --christmas-deep: #091426;
-  --christmas-panel: #172641;
-  --christmas-panel-light: #20314C;
-  --christmas-red: #A52D3A;
-  --christmas-red-dark: #76212D;
-  --christmas-gold: #D6AD59;
-  --christmas-ivory: #F4EFE4;
-  --christmas-muted: #C0B9AE;
-  --christmas-text: #E8E1D5;
-  --christmas-border: rgba(214,173,89,.25);
+  --purple: #A855F7;
+  --pink: #E879F9;
+  --muted: #A49AAF;
+  --panel: #171020;
+  --border: rgba(168, 85, 247, .22);
 }
 
-/* GLOBAL */
-
-* {
-  box-sizing: border-box;
-}
+/* FOND GLOBAL */
 
 html {
-  scroll-behavior: smooth;
-  background: var(--christmas-deep);
+  min-height: 100%;
+  background: #08060D !important;
+  background-image: none !important;
+}
+
+html::before,
+html::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  color: #F7F0FF !important;
   background:
-    radial-gradient(ellipse at 10% 5%, rgba(165,45,58,.09), transparent 35%),
-    radial-gradient(ellipse at 90% 45%, rgba(214,173,89,.05), transparent 35%),
-    var(--christmas-deep);
-  color: var(--christmas-ivory);
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(168, 85, 247, .18),
+      transparent 55%
+    ),
+    #08060D !important;
+}
+
+body::before,
+body::after {
+  content: none !important;
+  display: none !important;
 }
 
 #root {
   min-height: 100vh;
-  background: transparent;
+  background: transparent !important;
 }
 
-main,
-section {
-  color: inherit;
-}
-
-/* TITRES */
+/* TITRES ET TEXTES */
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--christmas-ivory);
+  color: #F7F0FF;
 }
 
 p {
-  color: var(--christmas-muted);
+  color: #C4B8D3;
 }
 
-.section-title,
-.page-title,
-.gradient-text,
-.highlight,
-.accent {
-  color: var(--christmas-gold);
-}
-
-/* LIENS */
-
-a {
-  transition: color .25s ease, background .25s ease, border-color .25s ease;
-}
-
-a:not([class]) {
-  color: var(--christmas-gold);
-}
-
-a:not([class]):hover {
-  color: var(--christmas-ivory);
-}
-
-/* =====================================================
-   CARTES — ANIMATIONS ET REFLETS DORÉS
-===================================================== */
-
-.card,
-.panel,
-.stat-card,
-.feature-card,
-.activity-card,
-.game-card,
-.member-card,
-.profile-card,
-.post-card,
-.stream-card,
-.event-card,
-.leaderboard-card,
-.lineup-card,
-.modal,
-.dropdown-menu,
-.notification-panel,
-[class*="card"]:not([class*="card-title"]) {
-  border-color: var(--christmas-border);
-}
-
-/* Effets de survol */
-
-.card,
-.stat-card,
-.feature-card,
-.activity-card,
-.game-card,
-.member-card,
-.event-card,
-.lineup-card,
-.stream-card,
-.profile-card,
-.leaderboard-card {
-  transition:
-    transform .28s ease,
-    box-shadow .28s ease,
-    border-color .28s ease,
-    background .28s ease;
-}
-
-.card:hover,
-.stat-card:hover,
-.feature-card:hover,
-.activity-card:hover,
-.game-card:hover,
-.member-card:hover,
-.event-card:hover,
-.lineup-card:hover,
-.stream-card:hover,
-.profile-card:hover,
-.leaderboard-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(214,173,89,.75);
-  box-shadow:
-    0 10px 28px rgba(0,0,0,.24),
-    0 0 18px rgba(214,173,89,.13);
-}
-
-/* =====================================================
-   BOUTONS — ANIMATIONS
-===================================================== */
-
-button,
-.btn,
-.button,
-.primary-button,
-.secondary-button {
-  transition:
-    transform .2s ease,
-    box-shadow .25s ease,
-    background .25s ease,
-    border-color .25s ease,
-    filter .25s ease;
-}
-
-button:not(:disabled),
-.btn,
-.button {
-  cursor: pointer;
-}
-
-.btn-primary,
-.primary-button,
-button.primary,
-button[type="submit"] {
-  color: var(--christmas-ivory);
-  background: linear-gradient(110deg, var(--christmas-red), var(--christmas-red-dark));
-  border: 1px solid rgba(214,173,89,.55);
-  border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(165,45,58,.16);
-}
-
-.btn-primary:hover,
-.primary-button:hover,
-button.primary:hover,
-button[type="submit"]:hover {
-  background: linear-gradient(110deg, #BD3A48, #8B2937);
-  border-color: var(--christmas-gold);
-  transform: translateY(-3px);
-  box-shadow:
-    0 7px 20px rgba(165,45,58,.3),
-    0 0 15px rgba(214,173,89,.2);
-  filter: brightness(1.08);
-}
-
-.btn-secondary,
-.secondary-button,
-button.secondary {
-  color: var(--christmas-ivory);
-  background: var(--christmas-panel);
-  border: 1px solid var(--christmas-border);
-  border-radius: 10px;
-}
-
-.btn-secondary:hover,
-.secondary-button:hover,
-button.secondary:hover {
-  border-color: var(--christmas-gold);
-  background: var(--christmas-panel-light);
-  transform: translateY(-2px);
-  box-shadow: 0 0 15px rgba(214,173,89,.14);
-}
-
-button:active,
-.btn:active,
-.button:active {
-  transform: scale(.97);
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: .55;
-}
-
-/* =====================================================
-   LUEURS DORÉES — ÉLÉMENTS IMPORTANTS
-===================================================== */
-
-.primary-button,
-.btn-primary,
-button.primary {
-  position: relative;
-  overflow: hidden;
-}
-
-.section-title,
-.page-title {
-  text-shadow: 0 0 18px rgba(214,173,89,.16);
-}
-
-.stat-number,
-.stat-value,
-.points,
-.score {
-  color: var(--christmas-gold);
-  text-shadow: 0 0 12px rgba(214,173,89,.2);
-}
-
-.badge,
-.tag,
-.status-badge,
-.rank-badge,
-.category-badge {
-  color: #E8C982;
-  background: rgba(165,45,58,.15);
-  border: 1px solid rgba(214,173,89,.3);
-  border-radius: 20px;
-}
-
-/* =====================================================
-   HERO — AMBIANCE NOËL
-===================================================== */
-
-.hero,
-.page-hero,
-.home-hero,
-.valorant-hero,
-.community-hero,
-.arcade-hero,
-.stream-hero {
-  background:
-    radial-gradient(ellipse at 85% 45%, rgba(165,45,58,.2), transparent 42%),
-    radial-gradient(ellipse at 15% 10%, rgba(214,173,89,.12), transparent 45%),
-    linear-gradient(115deg,#1B2A43,#101B32 55%,#091426 100%);
-  border: 1px solid var(--christmas-border);
-}
-
-.christmas-hero h1 span {
-  background: linear-gradient(100deg,#A52D3A,#D6AD59,#F4EFE4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-circle {
-  background: linear-gradient(145deg,#A52D3A,#6F202B);
-  box-shadow: 0 0 70px rgba(165,45,58,.3);
-}
-
-.stream-symbol,
-.floating-star {
-  color: var(--christmas-gold);
-}
-
-/* =====================================================
-   FORMULAIRES
-===================================================== */
-
-input,
-textarea,
-select {
-  background: #0B172B;
-  color: var(--christmas-ivory);
-  border: 1px solid var(--christmas-border);
-  border-radius: 9px;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #A9A295;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: none;
-  border-color: var(--christmas-gold);
-  box-shadow: 0 0 0 3px rgba(214,173,89,.13);
-}
-
-option {
-  background: var(--christmas-night);
-  color: var(--christmas-ivory);
-}
-
-/* =====================================================
-   VALORANT
-===================================================== */
-
-.lineup-card,
-.lineup-detail-meta > div,
-.lineup-detail-instructions,
-.lineup-detail-agent,
-.lineup-filters {
-  background: linear-gradient(145deg,#1B2A43,#101B32);
-  border-color: var(--christmas-border);
-}
-
-.lineup-card-tags span,
-.lineup-tags span,
-.lineup-platform-tag,
-.results-count,
-.game-status,
-.rank-list span {
-  background: rgba(165,45,58,.15);
-  border: 1px solid rgba(214,173,89,.3);
-  color: #E8C982;
-}
-
-.ability-icon,
-.competitive-symbol,
-.profile-avatar {
-  background: linear-gradient(135deg,#A52D3A,#D6AD59);
-  border-color: rgba(214,173,89,.4);
-}
-
-.agent-detail-header {
-  background: linear-gradient(135deg,rgba(165,45,58,.18),#14213A);
-  border-color: var(--christmas-border);
-}
-
-/* FAVORIS */
-
-.favorite-button {
-  color: var(--christmas-gold);
-  background: rgba(165,45,58,.12);
-  border: 1px solid rgba(214,173,89,.35);
-  transition: .25s ease;
-}
-
-.favorite-button:hover,
-.favorite-button.active {
-  color: var(--christmas-ivory);
-  background: rgba(165,45,58,.25);
-  border-color: var(--christmas-gold);
-  box-shadow: 0 0 13px rgba(214,173,89,.15);
-}
-
-/* =====================================================
-   TABLEAUX
-===================================================== */
-
-table {
-  border-collapse: collapse;
-  color: var(--christmas-ivory);
-}
-
-th {
-  color: var(--christmas-gold);
-  background: var(--christmas-panel);
-}
-
-td {
-  color: var(--christmas-text);
-  border-color: var(--christmas-border);
-}
-
-tr {
-  border-color: var(--christmas-border);
-}
-
-tr:hover td {
-  background: rgba(214,173,89,.045);
-}
-
-/* =====================================================
-   MODALS
-===================================================== */
-
-.modal,
-.modal-content,
-.dialog-content {
-  color: var(--christmas-ivory);
-  background: linear-gradient(145deg,#1B2A43,#091426);
-  border: 1px solid rgba(214,173,89,.4);
-  box-shadow: 0 15px 50px rgba(0,0,0,.4);
-}
-
-/* =====================================================
-   SÉPARATEURS
-===================================================== */
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--christmas-border);
-}
-
-/* =====================================================
-   SCROLLBAR
-===================================================== */
+/* SCROLLBAR */
 
 ::-webkit-scrollbar {
   width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #091426;
+  background: #08060D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7D2935;
+  background: #6D28D9;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D6AD59;
+  background: #A855F7;
 }
-
-/* =====================================================
-   SÉLECTION
-===================================================== */
 
 ::selection {
-  color: var(--christmas-ivory);
-  background: var(--christmas-red);
-}
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-@media(max-width: 768px) {
-  .hero,
-  .page-hero,
-  .home-hero {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  .card:hover,
-  .stat-card:hover,
-  .feature-card:hover,
-  .activity-card:hover,
-  .game-card:hover,
-  .member-card:hover {
-    transform: translateY(-2px);
-  }
-}
-
-/* =====================================================
-   ACCESSIBILITÉ
-===================================================== */
-
-@media(prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
+  color: white;
+  background: #9333EA;
 }

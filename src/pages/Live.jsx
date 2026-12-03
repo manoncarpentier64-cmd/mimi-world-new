@@ -7,7 +7,6 @@ import {
   Clapperboard,
   Headphones,
   ArrowUpRight,
-  Snowflake,
   Sparkles,
   Gift
 } from 'lucide-react'
@@ -21,18 +20,16 @@ export default function Live() {
 
   return (
     <main className="live-page">
+      <div className="live-decoration live-decoration-one"><Sparkles /></div>
+      <div className="live-decoration live-decoration-two"><Sparkles /></div>
+      <div className="live-decoration live-decoration-three"><Sparkles /></div>
 
-      <div className="live-snow live-snow-one"><Snowflake /></div>
-      <div className="live-snow live-snow-two"><Snowflake /></div>
-      <div className="live-snow live-snow-three"><Snowflake /></div>
-
-      {/* HERO */}
       <section className="live-hero">
         <div className="live-hero-glow" />
 
         <div className="live-hero-content">
           <span className="live-eyebrow">
-            <Snowflake size={16} /> MIMI WORLD CHRISTMAS STREAMING
+            <Radio size={16} /> MIMI WORLD · STREAMING
           </span>
 
           <h1>
@@ -41,9 +38,9 @@ export default function Live() {
           </h1>
 
           <p>
-            Installe-toi confortablement, prends un chocolat chaud
-            et rejoins l'univers des lives Mimi World.
-            Gaming, viewers games et bonne humeur au rendez-vous !
+            Installe-toi confortablement et rejoins l'univers
+            des lives Mimi World. Gaming, viewer games et
+            bonne humeur au rendez-vous !
           </p>
 
           <div className="live-hero-buttons">
@@ -68,22 +65,21 @@ export default function Live() {
         <div className="live-hero-decoration">
           <Radio size={125} strokeWidth={0.8} />
           <Sparkles className="live-sparkle sparkle-one" size={24} />
-          <Snowflake className="live-sparkle sparkle-two" size={30} />
+          <Sparkles className="live-sparkle sparkle-two" size={30} />
         </div>
 
         <div className="live-hero-bottom">
           <span>✦ MIMI WORLD</span>
-          <span>CHRISTMAS SEASON</span>
-          <span>✦ 2026 ✦</span>
+          <span>GAMING COMMUNITY</span>
+          <span>✦ LIVE ✦</span>
         </div>
       </section>
 
-      {/* TWITCH */}
       <section className="live-stream-section">
         <div className="live-section-heading">
           <div>
             <span className="live-small-title">
-              <Snowflake size={13} /> EN DIRECT
+              <Sparkles size={13} /> EN DIRECT
             </span>
             <h2>Retrouve le stream</h2>
             <p>Regarde le live directement depuis Mimi World.</p>
@@ -114,7 +110,6 @@ export default function Live() {
         </a>
       </section>
 
-      {/* CONTENU */}
       <section className="live-content-section">
         <div className="live-section-heading">
           <div>
@@ -127,7 +122,6 @@ export default function Live() {
         </div>
 
         <div className="live-content-grid">
-
           <article className="live-content-card">
             <div className="live-card-icon">
               <Gamepad2 size={25} />
@@ -139,12 +133,12 @@ export default function Live() {
               moments de jeu sur Valorant.
             </p>
             <div className="live-card-decoration">
-              <Snowflake size={20} />
+              <Sparkles size={20} />
             </div>
           </article>
 
           <article className="live-content-card">
-            <div className="live-card-icon red-icon">
+            <div className="live-card-icon pink-icon">
               <Users size={25} />
             </div>
             <span>02 / COMMUNITY</span>
@@ -154,7 +148,7 @@ export default function Live() {
               les membres de Mimi World.
             </p>
             <div className="live-card-decoration">
-              <Snowflake size={20} />
+              <Sparkles size={20} />
             </div>
           </article>
 
@@ -169,14 +163,12 @@ export default function Live() {
               partagés avec la communauté.
             </p>
             <div className="live-card-decoration">
-              <Snowflake size={20} />
+              <Sparkles size={20} />
             </div>
           </article>
-
         </div>
       </section>
 
-      {/* RESEAUX */}
       <section className="live-social-section">
         <div className="live-social-icon">
           <Headphones size={30} />
@@ -205,61 +197,67 @@ export default function Live() {
       </section>
 
       <footer className="live-footer">
-        <Snowflake size={15} />
-        MIMI WORLD — CHRISTMAS EDITION
-        <Snowflake size={15} />
+        <Sparkles size={15} />
+        MIMI WORLD — GAMING COMMUNITY
+        <Sparkles size={15} />
       </footer>
 
       <style>{`
         .live-page {
-          --live-night: #101B32;
-          --live-deep: #091426;
-          --live-red: #A52D3A;
-          --live-red-dark: #76212D;
-          --live-gold: #D6AD59;
-          --live-ivory: #F4EFE4;
-          --live-muted: #C0B9AE;
-          --live-panel: #172641;
-          --live-border: rgba(214,173,89,.22);
+          --live-bg: #08060D;
+          --live-panel: #171020;
+          --live-panel-light: #21152E;
+          --live-purple: #A855F7;
+          --live-pink: #E879F9;
+          --live-text: #F7F0FF;
+          --live-muted: #B9A9C9;
+          --live-border: rgba(168,85,247,.22);
 
           position: relative;
           min-height: 100vh;
           overflow: hidden;
           padding: 45px 7% 60px;
-          color: var(--live-ivory);
+          color: var(--live-text);
+          background:
+            radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.13),transparent 50%),
+            var(--live-bg);
         }
 
-        .live-snow {
+        .live-page * {
+          box-sizing: border-box;
+        }
+
+        .live-decoration {
           position: absolute;
           z-index: 0;
-          color: rgba(244,239,228,.10);
+          color: rgba(232,121,249,.12);
           pointer-events: none;
         }
 
-        .live-snow svg {
-          width: 100%;
-          height: 100%;
-        }
-
-        .live-snow-one {
+        .live-decoration-one {
           top: 550px;
           left: 2%;
           width: 45px;
           height: 45px;
         }
 
-        .live-snow-two {
+        .live-decoration-two {
           top: 1100px;
           right: 3%;
           width: 60px;
           height: 60px;
         }
 
-        .live-snow-three {
+        .live-decoration-three {
           top: 130px;
           right: 4%;
           width: 30px;
           height: 30px;
+        }
+
+        .live-decoration svg {
+          width: 100%;
+          height: 100%;
         }
 
         /* HERO */
@@ -274,16 +272,16 @@ export default function Live() {
           border: 1px solid var(--live-border);
           border-radius: 25px;
           background:
-            radial-gradient(circle at 85% 30%, rgba(165,45,58,.23), transparent 35%),
-            linear-gradient(120deg,#1A2942,#101B32 65%,#091426);
-          box-shadow: 0 20px 55px rgba(0,0,0,.2);
+            radial-gradient(circle at 85% 30%,rgba(168,85,247,.2),transparent 38%),
+            linear-gradient(120deg,#241632,#171020 65%,#0D0914);
+          box-shadow: 0 20px 55px rgba(0,0,0,.25);
         }
 
         .live-hero::before {
           content: '';
           position: absolute;
           inset: 12px;
-          border: 1px solid rgba(244,239,228,.07);
+          border: 1px solid rgba(232,121,249,.1);
           border-radius: 17px;
           pointer-events: none;
         }
@@ -294,7 +292,7 @@ export default function Live() {
           height: 380px;
           right: 8%;
           top: 0;
-          background: rgba(214,173,89,.11);
+          background: rgba(168,85,247,.13);
           filter: blur(100px);
           border-radius: 50%;
         }
@@ -310,7 +308,7 @@ export default function Live() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: var(--live-gold);
+          color: var(--live-pink);
           font-size: 11px;
           font-weight: 900;
           letter-spacing: 3px;
@@ -318,7 +316,7 @@ export default function Live() {
 
         .live-hero h1 {
           margin: 22px 0 15px;
-          color: var(--live-ivory);
+          color: var(--live-text);
           font-size: clamp(42px,7vw,76px);
           line-height: .98;
           font-weight: 950;
@@ -327,7 +325,7 @@ export default function Live() {
 
         .live-hero h1 span {
           display: block;
-          color: var(--live-gold);
+          color: var(--live-purple);
         }
 
         .live-hero p,
@@ -357,10 +355,10 @@ export default function Live() {
           justify-content: center;
           gap: 10px;
           padding: 14px 19px;
-          border: 1px solid rgba(244,239,228,.12);
+          border: 1px solid rgba(232,121,249,.2);
           border-radius: 11px;
-          color: var(--live-ivory);
-          background: linear-gradient(120deg,var(--live-red),var(--live-red-dark));
+          color: white;
+          background: linear-gradient(120deg,var(--live-purple),#8438C9);
           text-decoration: none;
           font-weight: 850;
           transition: .2s ease;
@@ -370,17 +368,19 @@ export default function Live() {
         .live-open-twitch:hover,
         .live-social-buttons a:hover {
           transform: translateY(-3px);
-          box-shadow: 0 10px 25px rgba(165,45,58,.25);
+          box-shadow: 0 10px 25px rgba(168,85,247,.2);
+          filter: brightness(1.12);
         }
 
         .live-hero-buttons .live-secondary {
-          color: var(--live-ivory);
-          background: rgba(244,239,228,.06);
+          color: var(--live-text);
+          background: rgba(255,255,255,.04);
           border: 1px solid var(--live-border);
         }
 
         .live-hero-buttons .live-secondary:hover {
-          background: rgba(214,173,89,.12);
+          background: rgba(168,85,247,.12);
+          border-color: var(--live-purple);
         }
 
         .live-hero-decoration {
@@ -388,12 +388,12 @@ export default function Live() {
           right: 9%;
           top: 50%;
           transform: translateY(-50%);
-          color: rgba(214,173,89,.16);
+          color: rgba(168,85,247,.2);
         }
 
         .live-sparkle {
           position: absolute;
-          color: var(--live-gold);
+          color: var(--live-pink);
         }
 
         .sparkle-one {
@@ -413,7 +413,7 @@ export default function Live() {
           left: 30px;
           display: flex;
           justify-content: space-between;
-          color: rgba(244,239,228,.4);
+          color: rgba(247,240,255,.4);
           font-size: 9px;
           font-weight: 900;
           letter-spacing: 2px;
@@ -439,7 +439,7 @@ export default function Live() {
         .live-section-heading h2,
         .live-social-section h2 {
           margin: 9px 0;
-          color: var(--live-ivory);
+          color: var(--live-text);
           font-size: clamp(25px,4vw,36px);
         }
 
@@ -454,8 +454,8 @@ export default function Live() {
           padding: 10px 15px;
           border: 1px solid var(--live-border);
           border-radius: 30px;
-          color: var(--live-ivory);
-          background: rgba(23,38,65,.7);
+          color: var(--live-text);
+          background: rgba(23,16,32,.8);
           font-size: 12px;
           font-weight: 900;
           letter-spacing: 1px;
@@ -465,8 +465,8 @@ export default function Live() {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: var(--live-red);
-          box-shadow: 0 0 12px rgba(165,45,58,.8);
+          background: #E879F9;
+          box-shadow: 0 0 12px rgba(232,121,249,.6);
         }
 
         /* TWITCH PLAYER */
@@ -477,8 +477,8 @@ export default function Live() {
           aspect-ratio: 16 / 9;
           border: 1px solid var(--live-border);
           border-radius: 18px;
-          background: #050d18;
-          box-shadow: 0 15px 40px rgba(0,0,0,.2);
+          background: #05030A;
+          box-shadow: 0 15px 40px rgba(0,0,0,.3);
         }
 
         .live-player iframe {
@@ -505,16 +505,16 @@ export default function Live() {
           position: relative;
           overflow: hidden;
           padding: 27px;
-          border: 1px solid rgba(214,173,89,.16);
+          border: 1px solid var(--live-border);
           border-radius: 18px;
-          background: linear-gradient(155deg,#1A2942,#111D33);
+          background: linear-gradient(155deg,#21152E,#120D1B);
           transition: .25s ease;
         }
 
         .live-content-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(214,173,89,.5);
-          box-shadow: 0 15px 35px rgba(0,0,0,.15);
+          border-color: rgba(232,121,249,.45);
+          box-shadow: 0 15px 35px rgba(0,0,0,.2);
         }
 
         .live-card-icon,
@@ -524,20 +524,20 @@ export default function Live() {
           display: grid;
           place-items: center;
           margin-bottom: 23px;
-          border: 1px solid rgba(214,173,89,.2);
+          border: 1px solid rgba(168,85,247,.25);
           border-radius: 14px;
-          color: var(--live-gold);
-          background: rgba(214,173,89,.09);
+          color: var(--live-purple);
+          background: rgba(168,85,247,.1);
         }
 
-        .live-card-icon.red-icon {
-          color: #E5A1A5;
-          background: rgba(165,45,58,.15);
-          border-color: rgba(165,45,58,.3);
+        .live-card-icon.pink-icon {
+          color: var(--live-pink);
+          background: rgba(232,121,249,.09);
+          border-color: rgba(232,121,249,.25);
         }
 
         .live-content-card > span {
-          color: var(--live-gold);
+          color: var(--live-pink);
           font-size: 10px;
           font-weight: 900;
           letter-spacing: 2px;
@@ -547,7 +547,7 @@ export default function Live() {
           position: relative;
           z-index: 1;
           margin: 12px 0 8px;
-          color: var(--live-ivory);
+          color: var(--live-text);
           font-size: 23px;
         }
 
@@ -562,7 +562,7 @@ export default function Live() {
           position: absolute;
           right: 17px;
           bottom: 17px;
-          color: rgba(214,173,89,.13);
+          color: rgba(232,121,249,.15);
         }
 
         /* SOCIAL */
@@ -579,13 +579,14 @@ export default function Live() {
           border: 1px solid var(--live-border);
           border-radius: 19px;
           background:
-            radial-gradient(circle at 100% 0%,rgba(165,45,58,.15),transparent 40%),
-            linear-gradient(110deg,#1A2942,#101B32);
+            radial-gradient(circle at 100% 0%,rgba(168,85,247,.14),transparent 40%),
+            linear-gradient(110deg,#21152E,#110C19);
         }
 
         .live-social-icon {
           flex-shrink: 0;
           margin: 0;
+          color: var(--live-pink);
         }
 
         .live-social-text {
@@ -622,7 +623,7 @@ export default function Live() {
           justify-content: center;
           gap: 12px;
           margin-top: 75px;
-          color: rgba(214,173,89,.65);
+          color: rgba(232,121,249,.7);
           font-size: 10px;
           font-weight: 900;
           letter-spacing: 2px;

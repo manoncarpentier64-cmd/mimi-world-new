@@ -1,47 +1,57 @@
+
 /* =========================================
-   MIMI WORLD — CHRISTMAS EDITION
-   BLEU NUIT • ROUGE • DORÉ • IVOIRE
+   MIMI WORLD — GAMING PURPLE EDITION
+   NOIR • VIOLET • MAGENTA
 ========================================= */
 
 :root {
-  --purple: #D6AD59;
-  --pink: #F4EFE4;
-  --muted: #C0B9AE;
-  --panel: #172641;
-  --border: rgba(214, 173, 89, .25);
+  --purple: #A855F7;
+  --pink: #E879F9;
+  --muted: #A49AAF;
+  --panel: #171020;
+  --border: rgba(168, 85, 247, .22);
 
-  --christmas-night: #101B32;
-  --christmas-deep: #091426;
-  --christmas-red: #A52D3A;
-  --christmas-red-dark: #76212D;
-  --christmas-gold: #D6AD59;
-  --christmas-ivory: #F4EFE4;
+  --christmas-night: #0B0711;
+  --christmas-deep: #08060D;
+  --christmas-red: #9333EA;
+  --christmas-red-dark: #6D28D9;
+  --christmas-gold: #C084FC;
+  --christmas-ivory: #F7F0FF;
 }
 
 /* BASE */
 
-html {
-  background: var(--christmas-deep) !important;
+html,
+body {
+  min-height: 100%;
+  background: #08060D !important;
+  background-image: none !important;
+}
+
+html::before,
+body::before {
+  content: none !important;
+  display: none !important;
 }
 
 body {
-  color: var(--christmas-ivory) !important;
+  color: #F7F0FF !important;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.15), transparent 48%),
-    linear-gradient(180deg, #101B32, #091426 75%, #101B32) !important;
+    radial-gradient(ellipse at 50% 0%, rgba(147, 51, 234, .17), transparent 50%),
+    #08060D !important;
 }
 
 #root {
   min-height: 100vh;
-  background: transparent;
+  background: transparent !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: var(--christmas-ivory);
+  color: #F7F0FF;
 }
 
 p {
-  color: #D8D2C7;
+  color: #C4B8D3;
 }
 
 a {
@@ -52,19 +62,19 @@ a {
 
 .navbar,
 .site-footer {
-  background: rgba(8, 17, 33, .98) !important;
-  border-color: rgba(214,173,89,.3) !important;
+  background: rgba(12, 8, 18, .97) !important;
+  border-color: rgba(168, 85, 247, .22) !important;
 }
 
 .nav-link {
-  color: #D8D2C7 !important;
+  color: #C4B8D3 !important;
 }
 
 .nav-link:hover,
 .nav-link.active,
 .nav-logo span,
 .logo-icon {
-  color: var(--christmas-gold) !important;
+  color: #C084FC !important;
 }
 
 /* HERO ET BANNIÈRES */
@@ -76,31 +86,31 @@ a {
 .lineups-hero,
 .community-banner {
   background:
-    radial-gradient(ellipse at 85% 40%, rgba(165,45,58,.22), transparent 50%),
-    radial-gradient(ellipse at 10% 10%, rgba(214,173,89,.10), transparent 45%),
-    linear-gradient(135deg, #1B2A43, #0A1528) !important;
-  border-color: rgba(214,173,89,.28) !important;
+    radial-gradient(ellipse at 85% 40%, rgba(192, 132, 252, .16), transparent 50%),
+    radial-gradient(ellipse at 10% 10%, rgba(168, 85, 247, .12), transparent 45%),
+    linear-gradient(135deg, #21132F, #0D0914) !important;
+  border-color: rgba(168, 85, 247, .28) !important;
 }
 
 .hero-decoration,
 .hero-card,
 .stream-preview {
   background:
-    radial-gradient(circle at center, rgba(214,173,89,.16), transparent 65%),
-    linear-gradient(145deg, #1B2B45, #101B32) !important;
-  border-color: rgba(214,173,89,.3) !important;
+    radial-gradient(circle at center, rgba(168, 85, 247, .18), transparent 65%),
+    linear-gradient(145deg, #241532, #110B1A) !important;
+  border-color: rgba(168, 85, 247, .3) !important;
 }
 
 .hero h1 span,
 .page-hero h1 span,
 .lineups-hero h2 span {
-  background: linear-gradient(100deg, #D6AD59, #F4EFE4) !important;
+  background: linear-gradient(100deg, #A855F7, #E879F9) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
 }
 
-/* ACCENTS ET PETITS TEXTES */
+/* ACCENTS */
 
 .eyebrow,
 .section-heading > span,
@@ -113,10 +123,10 @@ a {
 .agent-detail-intro > span,
 .ability-slot,
 .map-detail-info > span {
-  color: var(--christmas-gold) !important;
+  color: #C084FC !important;
 }
 
-/* BOUTONS PRINCIPAUX */
+/* BOUTONS */
 
 .primary-button,
 .nav-discord,
@@ -129,10 +139,10 @@ a {
 .lineup-platform-filters button.active,
 .map-filter-tabs button.active,
 .agent-role-filters button.active {
-  background: linear-gradient(110deg, #A52D3A, #76212D) !important;
-  border: 1px solid var(--christmas-gold) !important;
-  color: var(--christmas-ivory) !important;
-  box-shadow: 0 8px 24px rgba(165,45,58,.2) !important;
+  background: linear-gradient(110deg, #9333EA, #6D28D9) !important;
+  border: 1px solid rgba(216, 180, 254, .45) !important;
+  color: white !important;
+  box-shadow: 0 8px 24px rgba(147, 51, 234, .2) !important;
 }
 
 .secondary-button,
@@ -141,9 +151,9 @@ a {
 .lineup-platform-filters button,
 .map-filter-tabs button,
 .agent-role-filters button {
-  background: rgba(214,173,89,.06) !important;
-  border: 1px solid rgba(214,173,89,.32) !important;
-  color: var(--christmas-ivory) !important;
+  background: rgba(168, 85, 247, .07) !important;
+  border: 1px solid rgba(168, 85, 247, .3) !important;
+  color: #F7F0FF !important;
 }
 
 .secondary-button:hover,
@@ -164,18 +174,18 @@ a {
 .api-message,
 .map-detail,
 .lineup-empty-state {
-  background: linear-gradient(145deg, #1B2A43, #101B32) !important;
-  border: 1px solid rgba(214,173,89,.24) !important;
-  color: var(--christmas-ivory) !important;
+  background: linear-gradient(145deg, #21152D, #110B18) !important;
+  border: 1px solid rgba(168, 85, 247, .22) !important;
+  color: #F7F0FF !important;
 }
 
 .home-card:hover,
 .valorant-card:hover,
 .competitive-box:hover,
 .lineup-card:hover {
-  background: linear-gradient(145deg, #293650, #14213A) !important;
-  border-color: rgba(214,173,89,.65) !important;
-  box-shadow: 0 12px 35px rgba(0,0,0,.2) !important;
+  background: linear-gradient(145deg, #2C1B3B, #171020) !important;
+  border-color: rgba(192, 132, 252, .65) !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .3) !important;
 }
 
 /* FORMULAIRES */
@@ -183,21 +193,21 @@ a {
 input,
 textarea,
 select {
-  background: #0B172B !important;
-  color: var(--christmas-ivory) !important;
-  border-color: rgba(214,173,89,.3) !important;
+  background: #100B17 !important;
+  color: #F7F0FF !important;
+  border-color: rgba(168, 85, 247, .3) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #A9A295 !important;
+  color: #8F829D !important;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-  border-color: var(--christmas-gold) !important;
-  box-shadow: 0 0 0 3px rgba(214,173,89,.13) !important;
+  border-color: #A855F7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, .14) !important;
 }
 
 /* ÉLÉMENTS VALORANT */
@@ -208,50 +218,50 @@ select:focus {
 .results-count,
 .game-status,
 .rank-list span {
-  background: rgba(165,45,58,.15) !important;
-  border-color: rgba(214,173,89,.3) !important;
-  color: #E8C982 !important;
+  background: rgba(147, 51, 234, .14) !important;
+  border-color: rgba(168, 85, 247, .3) !important;
+  color: #D8B4FE !important;
 }
 
 .lineup-detail-meta > div,
 .lineup-detail-instructions,
 .lineup-detail-agent,
 .lineup-filters {
-  background: #172641 !important;
-  border-color: rgba(214,173,89,.22) !important;
+  background: #171020 !important;
+  border-color: rgba(168, 85, 247, .22) !important;
 }
 
 .ability-icon,
 .competitive-symbol,
 .profile-avatar {
-  background: linear-gradient(135deg, #A52D3A, #D6AD59) !important;
-  border-color: rgba(214,173,89,.4) !important;
+  background: linear-gradient(135deg, #9333EA, #C084FC) !important;
+  border-color: rgba(216, 180, 254, .4) !important;
 }
 
 /* FAVORIS */
 
 .favorite-button {
-  background: rgba(165,45,58,.12) !important;
-  border-color: rgba(214,173,89,.35) !important;
-  color: var(--christmas-gold) !important;
+  background: rgba(147, 51, 234, .12) !important;
+  border-color: rgba(168, 85, 247, .35) !important;
+  color: #C084FC !important;
 }
 
 .favorite-button.active {
-  background: rgba(165,45,58,.25) !important;
-  border-color: var(--christmas-gold) !important;
-  color: var(--christmas-ivory) !important;
+  background: rgba(147, 51, 234, .25) !important;
+  border-color: #C084FC !important;
+  color: white !important;
 }
 
 /* DÉCORATIONS */
 
 .hero-circle {
-  background: linear-gradient(145deg, #A52D3A, #76212D) !important;
-  box-shadow: 0 0 90px rgba(165,45,58,.35) !important;
+  background: linear-gradient(145deg, #9333EA, #6D28D9) !important;
+  box-shadow: 0 0 90px rgba(147, 51, 234, .3) !important;
 }
 
 .floating-star,
 .stream-symbol {
-  color: var(--christmas-gold) !important;
+  color: #C084FC !important;
 }
 
 /* SCROLLBAR */
@@ -261,19 +271,19 @@ select:focus {
 }
 
 ::-webkit-scrollbar-track {
-  background: #091426;
+  background: #08060D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #76212D;
+  background: #6D28D9;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D6AD59;
+  background: #A855F7;
 }
 
 ::selection {
-  background: #A52D3A;
-  color: #F4EFE4;
+  background: #9333EA;
+  color: white;
 }

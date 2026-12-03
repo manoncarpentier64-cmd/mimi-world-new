@@ -1,14 +1,609 @@
-:root {
-  --purple: #D6AD59;
-  --pink: #F4EFE4;
-  --muted: #C0B9AE;
-  --panel: #172641;
-  --border: rgba(214, 173, 89, .25);
 
-  --christmas-night: #101B32;
-  --christmas-deep: #091426;
-  --christmas-red: #A52D3A;
-  --christmas-red-dark: #76212D;
-  --christmas-gold: #D6AD59;
-  --christmas-ivory: #F4EFE4;
+/* =========================================
+   MIMI WORLD — GLOBAL DARK PURPLE THEME
+   NOIR • VIOLET • MAGENTA
+========================================= */
+
+:root {
+  color-scheme: dark;
+
+  --purple: #A855F7;
+  --purple-dark: #6B21A8;
+  --pink: #E879F9;
+  --muted: #AAA1B8;
+
+  --panel: #171020;
+  --panel-light: #21142D;
+  --border: rgba(168, 85, 247, .28);
+
+  --christmas-night: #100A18;
+  --christmas-deep: #08060D;
+  --christmas-red: #A855F7;
+  --christmas-red-dark: #6B21A8;
+  --christmas-gold: #C084FC;
+  --christmas-ivory: #F7F0FF;
+  --christmas-text: #D8CBE8;
+}
+
+/* =========================================
+   BASE DU SITE
+========================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #08060D !important;
+}
+
+html {
+  background-image: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #F7F0FF !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 48%),
+    #08060D !important;
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+html::before,
+html::after,
+body::before,
+body::after {
+  background-image: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #F7F0FF;
+}
+
+p, label, small {
+  color: #D8CBE8;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   NAVBAR ET FOOTER
+========================================= */
+
+.navbar,
+nav,
+.site-footer,
+footer {
+  border-color: var(--border) !important;
+}
+
+.navbar,
+.site-footer,
+footer {
+  background: rgba(10, 7, 16, .97) !important;
+}
+
+.nav-link {
+  color: #D8CBE8 !important;
+}
+
+.nav-link:hover,
+.nav-link.active,
+.nav-logo span,
+.logo-icon {
+  color: #E879F9 !important;
+}
+
+.nav-discord {
+  color: white !important;
+  background: linear-gradient(110deg, #9333EA, #C026D3) !important;
+  border: 1px solid rgba(192,132,252,.4) !important;
+}
+
+/* =========================================
+   TOUS LES HERO ET BANNIÈRES
+========================================= */
+
+.hero,
+.page-hero,
+.home-hero,
+.valorant-hero,
+.christmas-hero,
+.lineups-hero,
+.community-banner,
+.community-hero,
+.arcade-hero,
+.stream-hero,
+.profile-hero,
+.premium-hero,
+.collection-hero,
+.members-hero,
+.leaderboard-hero,
+.admin-hero,
+.settings-hero {
+  color: #F7F0FF !important;
+  background:
+    radial-gradient(ellipse at 85% 40%, rgba(168,85,247,.2), transparent 50%),
+    linear-gradient(135deg, #21142D, #0B0711) !important;
+  border-color: var(--border) !important;
+}
+
+/* =========================================
+   TOUS LES PANNEAUX ET CARTES
+========================================= */
+
+.home-card,
+.valorant-card,
+.competitive-box,
+.stream-card,
+.profile-card,
+.lineup-card,
+.lineup-detail,
+.lineup-form,
+.api-message,
+.map-detail,
+.lineup-empty-state,
+.stat-card,
+.feature-card,
+.activity-card,
+.game-card,
+.member-card,
+.reward-card,
+.premium-card,
+.collection-card,
+.notification-card,
+
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="widget"],
+[class*="Widget"],
+[class*="box"],
+[class*="Box"],
+[class*="container-card"],
+[class*="content-card"],
+[class*="stat"],
+[class*="Stat"] {
+  color: #F7F0FF;
+  border-color: var(--border);
+}
+
+/* Cartes principales */
+
+.home-card,
+.valorant-card,
+.competitive-box,
+.stream-card,
+.profile-card,
+.lineup-card,
+.lineup-detail,
+.lineup-form,
+.api-message,
+.map-detail,
+.lineup-empty-state,
+.stat-card,
+.feature-card,
+.activity-card,
+.game-card,
+.member-card,
+.reward-card,
+.premium-card,
+.collection-card,
+.notification-card,
+
+[class*="card"],
+[class*="Card"],
+[class*="panel"],
+[class*="Panel"],
+[class*="widget"],
+[class*="Widget"],
+[class*="stat"],
+[class*="Stat"] {
+  background:
+    linear-gradient(145deg, #21142D, #110C18) !important;
+  border: 1px solid var(--border);
+  color: #F7F0FF !important;
+}
+
+/* Survol des cartes */
+
+.home-card:hover,
+.valorant-card:hover,
+.competitive-box:hover,
+.lineup-card:hover,
+.stat-card:hover,
+.feature-card:hover,
+.activity-card:hover,
+.game-card:hover,
+.member-card:hover,
+.reward-card:hover,
+.premium-card:hover,
+.collection-card:hover,
+[class*="card"]:hover,
+[class*="Card"]:hover {
+  border-color: rgba(192,132,252,.7) !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.3) !important;
+}
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+button,
+.primary-button,
+.nav-discord,
+.valorant-tab.active,
+.filter-chip.active,
+.filter-chip:hover,
+.small-action:hover,
+.lineup-add-button,
+.lineup-submit-button,
+.lineup-platform-filters button.active,
+.map-filter-tabs button.active,
+.agent-role-filters button.active {
+  color: #FFFFFF !important;
+}
+
+button,
+.primary-button,
+.lineup-add-button,
+.lineup-submit-button {
+  border-color: var(--border);
+}
+
+.primary-button,
+.nav-discord,
+.valorant-tab.active,
+.filter-chip.active,
+.filter-chip:hover,
+.small-action:hover,
+.lineup-add-button,
+.lineup-submit-button,
+.lineup-platform-filters button.active,
+.map-filter-tabs button.active,
+.agent-role-filters button.active {
+  background: linear-gradient(110deg, #9333EA, #6B21A8) !important;
+  border: 1px solid rgba(192,132,252,.5) !important;
+  box-shadow: 0 8px 24px rgba(168,85,247,.16) !important;
+}
+
+.secondary-button,
+.small-action,
+.filter-chip,
+.lineup-platform-filters button,
+.map-filter-tabs button,
+.agent-role-filters button {
+  background: rgba(168,85,247,.08) !important;
+  border: 1px solid var(--border) !important;
+  color: #F7F0FF !important;
+}
+
+button:hover,
+.secondary-button:hover,
+.small-action:hover {
+  border-color: #A855F7 !important;
+}
+
+/* =========================================
+   ONGLETS ET FILTRES
+========================================= */
+
+[class*="tab"],
+[class*="Tab"],
+[class*="filter"],
+[class*="Filter"],
+[class*="chip"],
+[class*="Chip"] {
+  border-color: var(--border);
+}
+
+[class*="tab"].active,
+[class*="Tab"].active,
+[class*="filter"].active,
+[class*="Filter"].active,
+[class*="chip"].active,
+[class*="Chip"].active {
+  color: white !important;
+  background: linear-gradient(110deg, #9333EA, #6B21A8) !important;
+  border-color: #A855F7 !important;
+}
+
+/* =========================================
+   TITRES ET ACCENTS
+========================================= */
+
+.hero h1 span,
+.page-hero h1 span,
+.lineups-hero h2 span {
+  background: linear-gradient(100deg, #A855F7, #E879F9, #F7F0FF) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+.eyebrow,
+.section-heading > span,
+.hero-label,
+.floating-star,
+.card-arrow,
+.stream-symbol,
+.competitive-symbol,
+.profile-stats strong,
+.agent-detail-intro > span,
+.ability-slot,
+.map-detail-info > span {
+  color: #C084FC !important;
+}
+
+/* =========================================
+   BADGES ET ÉTIQUETTES
+========================================= */
+
+[class*="badge"],
+[class*="Badge"],
+[class*="tag"],
+[class*="Tag"],
+[class*="label"],
+[class*="Label"],
+[class*="status"],
+[class*="Status"] {
+  border-color: var(--border);
+}
+
+.lineup-card-tags span,
+.lineup-tags span,
+.lineup-platform-tag,
+.results-count,
+.game-status,
+.rank-list span {
+  background: rgba(168,85,247,.13) !important;
+  border-color: var(--border) !important;
+  color: #D8B4FE !important;
+}
+
+/* =========================================
+   FORMULAIRES
+========================================= */
+
+input,
+textarea,
+select {
+  color: #F7F0FF !important;
+  background: #100A18 !important;
+  border: 1px solid var(--border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #93869F !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #A855F7 !important;
+  box-shadow: 0 0 0 3px rgba(168,85,247,.14) !important;
+}
+
+option {
+  color: #F7F0FF;
+  background: #171020;
+}
+
+/* =========================================
+   VALORANT
+========================================= */
+
+.lineup-detail-meta > div,
+.lineup-detail-instructions,
+.lineup-detail-agent,
+.lineup-filters {
+  background: #1B1227 !important;
+  border-color: var(--border) !important;
+}
+
+.ability-icon,
+.competitive-symbol,
+.profile-avatar {
+  background: linear-gradient(135deg, #9333EA, #C026D3) !important;
+  border-color: rgba(192,132,252,.4) !important;
+}
+
+/* =========================================
+   FAVORIS
+========================================= */
+
+.favorite-button {
+  background: rgba(168,85,247,.12) !important;
+  border-color: var(--border) !important;
+  color: #C084FC !important;
+}
+
+.favorite-button.active {
+  background: rgba(168,85,247,.25) !important;
+  border-color: #A855F7 !important;
+  color: #F7F0FF !important;
+}
+
+/* =========================================
+   PROFIL ET PREMIUM
+========================================= */
+
+.profile-avatar,
+[class*="avatar"],
+[class*="Avatar"],
+[class*="premium"],
+[class*="Premium"],
+[class*="subscription"],
+[class*="Subscription"] {
+  border-color: var(--border);
+}
+
+.profile-avatar {
+  background: linear-gradient(135deg, #9333EA, #C026D3) !important;
+}
+
+[class*="premium"],
+[class*="Premium"] {
+  --accent: #C084FC;
+}
+
+/* =========================================
+   DÉCORATIONS
+========================================= */
+
+.hero-circle {
+  background: linear-gradient(145deg, #9333EA, #6B21A8) !important;
+  box-shadow: 0 0 90px rgba(168,85,247,.35) !important;
+}
+
+.floating-star,
+.stream-symbol {
+  color: #E879F9 !important;
+}
+
+/* =========================================
+   TABLEAUX
+========================================= */
+
+table {
+  border-collapse: collapse;
+  color: #F7F0FF !important;
+}
+
+th {
+  color: #D8B4FE !important;
+  background: #21142D !important;
+}
+
+td {
+  color: #D8CBE8 !important;
+  border-color: var(--border) !important;
+}
+
+tr {
+  border-color: var(--border) !important;
+}
+
+tr:hover td {
+  background: rgba(168,85,247,.06) !important;
+}
+
+/* =========================================
+   MODALES ET MENUS
+========================================= */
+
+.modal,
+.modal-content,
+.dialog-content,
+.popup,
+.dropdown-menu,
+[class*="modal"],
+[class*="Modal"],
+[class*="dialog"],
+[class*="Dialog"],
+[class*="dropdown"],
+[class*="Dropdown"] {
+  color: #F7F0FF !important;
+  background: linear-gradient(145deg, #21142D, #100A18) !important;
+  border-color: var(--border) !important;
+  box-shadow: 0 15px 50px rgba(0,0,0,.4);
+}
+
+/* =========================================
+   BLOCS ET SÉPARATEURS
+========================================= */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+[class*="divider"],
+[class*="Divider"] {
+  border-color: var(--border) !important;
+}
+
+/* =========================================
+   LIENS
+========================================= */
+
+a:hover {
+  color: #E879F9;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08060D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6B21A8;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A855F7;
+}
+
+::selection {
+  background: #9333EA;
+  color: #FFFFFF;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width: 768px) {
+  .hero,
+  .page-hero,
+  .home-hero {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .card:hover,
+  .stat-card:hover,
+  .feature-card:hover,
+  .activity-card:hover,
+  .game-card:hover,
+  .member-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

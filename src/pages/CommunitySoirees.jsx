@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import {
   ArrowLeft, CalendarDays, Clapperboard, Clock,
-  Headphones, MessageCircle, RefreshCw, Sparkles,
-  Snowflake
+  Headphones, MessageCircle, RefreshCw, Sparkles
 } from 'lucide-react'
 
 const discordUrl = 'https://discord.gg/xgNwcyFWp'
@@ -50,21 +49,23 @@ export default function CommunitySoirees() {
     <main className="mw-subpage">
       <style>{`
         .mw-subpage {
-          --sub-night: #101B32;
-          --sub-deep: #091426;
-          --sub-red: #A52D3A;
-          --sub-red-dark: #76212D;
-          --sub-gold: #D6AD59;
-          --sub-ivory: #F4EFE4;
-          --sub-muted: #C0B9AE;
+          --sub-bg: #08060D;
+          --sub-deep: #100B18;
+          --sub-panel: #171020;
+          --sub-panel-light: #21152E;
+          --sub-purple: #A855F7;
+          --sub-pink: #E879F9;
+          --sub-text: #F7F0FF;
+          --sub-muted: #B9A9C9;
+          --sub-border: rgba(168,85,247,.22);
 
           min-height: 100vh;
           padding: 125px 7% 90px;
-          color: var(--sub-ivory);
+          color: var(--sub-text);
           background:
-            radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.2), transparent 43%),
-            radial-gradient(ellipse at bottom right, rgba(214,173,89,.07), transparent 35%),
-            linear-gradient(145deg, #101B32, #091426 75%);
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 43%),
+            radial-gradient(ellipse at bottom right, rgba(232,121,249,.07), transparent 35%),
+            #08060D;
         }
 
         .mw-subpage * {
@@ -80,14 +81,14 @@ export default function CommunitySoirees() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: var(--sub-gold);
+          color: var(--sub-pink);
           text-decoration: none;
           margin-bottom: 30px;
           transition: .25s;
         }
 
         .sub-back:hover {
-          color: var(--sub-ivory);
+          color: var(--sub-text);
           transform: translateX(-4px);
         }
 
@@ -96,25 +97,25 @@ export default function CommunitySoirees() {
           overflow: hidden;
           padding: 48px;
           border-radius: 26px;
-          border: 1px solid rgba(214,173,89,.4);
+          border: 1px solid var(--sub-border);
           background:
-            radial-gradient(circle at 90% 10%, rgba(214,173,89,.15), transparent 35%),
-            linear-gradient(125deg, #512A35, #291C2B 75%);
-          box-shadow: 0 15px 45px rgba(0,0,0,.2);
+            radial-gradient(circle at 90% 10%, rgba(232,121,249,.13), transparent 35%),
+            linear-gradient(125deg, #21152E, #100B18 75%);
+          box-shadow: 0 15px 45px rgba(0,0,0,.25);
         }
 
         .sub-hero::after {
-          content: '❄';
+          content: '✦';
           position: absolute;
           right: 35px;
           top: 20px;
           font-size: 100px;
-          color: rgba(244,239,228,.07);
+          color: rgba(232,121,249,.08);
           pointer-events: none;
         }
 
         .sub-kicker {
-          color: var(--sub-gold);
+          color: var(--sub-pink);
           font-size: 12px;
           letter-spacing: 3px;
           font-weight: 800;
@@ -123,15 +124,15 @@ export default function CommunitySoirees() {
         .sub-hero h1 {
           font-size: clamp(34px, 6vw, 58px);
           margin: 18px 0;
-          color: var(--sub-ivory);
+          color: var(--sub-text);
         }
 
         .sub-hero h1 span {
-          color: var(--sub-gold) !important;
+          color: var(--sub-pink) !important;
         }
 
         .sub-hero p {
-          color: #E8E1D5;
+          color: var(--sub-muted);
           line-height: 1.8;
           max-width: 650px;
         }
@@ -143,9 +144,9 @@ export default function CommunitySoirees() {
           gap: 9px;
           margin-top: 22px;
           padding: 13px 19px;
-          background: linear-gradient(110deg, #BD3545, #76212D);
-          color: var(--sub-ivory);
-          border: 1px solid var(--sub-gold);
+          background: linear-gradient(110deg, #A855F7, #7E36C9);
+          color: white;
+          border: 1px solid rgba(232,121,249,.35);
           border-radius: 11px;
           text-decoration: none;
           font-weight: 800;
@@ -153,10 +154,10 @@ export default function CommunitySoirees() {
         }
 
         .sub-button:hover {
-          background: linear-gradient(110deg, #E8C879, #D6AD59);
-          color: #291C2B;
+          background: linear-gradient(110deg, #C084FC, #E879F9);
+          color: #100B18;
           transform: translateY(-3px);
-          box-shadow: 0 8px 25px rgba(165,45,58,.25);
+          box-shadow: 0 8px 25px rgba(168,85,247,.2);
         }
 
         .sub-grid {
@@ -170,33 +171,33 @@ export default function CommunitySoirees() {
           position: relative;
           overflow: hidden;
           padding: 27px;
-          border: 1px solid rgba(214,173,89,.3);
+          border: 1px solid var(--sub-border);
           background:
-            radial-gradient(circle at 100% 0%, rgba(214,173,89,.1), transparent 40%),
-            linear-gradient(145deg, #512A35, #291C2B);
+            radial-gradient(circle at 100% 0%, rgba(232,121,249,.08), transparent 40%),
+            linear-gradient(145deg, #21152E, #171020);
           border-radius: 19px;
           transition: .3s;
         }
 
         .sub-card:hover {
           transform: translateY(-5px);
-          border-color: var(--sub-gold);
-          box-shadow: 0 14px 35px rgba(0,0,0,.22);
+          border-color: rgba(168,85,247,.55);
+          box-shadow: 0 14px 35px rgba(0,0,0,.25);
         }
 
         .sub-card svg {
-          color: var(--sub-gold);
+          color: var(--sub-pink);
           width: 28px;
           height: 28px;
         }
 
         .sub-card h3 {
           margin: 15px 0 8px;
-          color: var(--sub-ivory);
+          color: var(--sub-text);
         }
 
         .sub-card p {
-          color: #D1C5BA;
+          color: var(--sub-muted);
           line-height: 1.7;
           font-size: 14px;
           margin: 0;
@@ -211,7 +212,7 @@ export default function CommunitySoirees() {
           align-items: center;
           gap: 12px;
           font-size: 30px;
-          color: var(--sub-ivory);
+          color: var(--sub-text);
         }
 
         .sub-events h2::before {
@@ -219,7 +220,7 @@ export default function CommunitySoirees() {
           width: 4px;
           height: 30px;
           border-radius: 5px;
-          background: var(--sub-gold);
+          background: var(--sub-purple);
         }
 
         .sub-event {
@@ -228,20 +229,20 @@ export default function CommunitySoirees() {
           gap: 18px;
           padding: 22px;
           margin-top: 13px;
-          background: linear-gradient(110deg, rgba(118,33,45,.65), rgba(41,28,43,.96));
-          border: 1px solid rgba(214,173,89,.3);
+          background: linear-gradient(110deg, rgba(126,54,201,.28), rgba(23,16,32,.96));
+          border: 1px solid var(--sub-border);
           border-radius: 16px;
           transition: .25s;
         }
 
         .sub-event:hover {
-          border-color: var(--sub-gold);
+          border-color: rgba(168,85,247,.55);
           transform: translateX(4px);
-          box-shadow: 0 8px 25px rgba(0,0,0,.18);
+          box-shadow: 0 8px 25px rgba(0,0,0,.2);
         }
 
         .sub-event > svg {
-          color: var(--sub-gold);
+          color: var(--sub-pink);
           flex-shrink: 0;
         }
 
@@ -251,12 +252,12 @@ export default function CommunitySoirees() {
         }
 
         .sub-event h3 {
-          color: var(--sub-ivory);
+          color: var(--sub-text);
           margin: 0 0 7px;
         }
 
         .sub-event p {
-          color: #D1C5BA;
+          color: var(--sub-muted);
           font-size: 13px;
           line-height: 1.6;
         }
@@ -265,26 +266,26 @@ export default function CommunitySoirees() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          color: var(--sub-gold);
+          color: var(--sub-pink);
           font-size: 12px;
         }
 
         .sub-empty {
           padding: 35px;
           margin-top: 20px;
-          border: 1px dashed rgba(214,173,89,.45);
+          border: 1px dashed rgba(168,85,247,.35);
           border-radius: 17px;
           text-align: center;
           color: var(--sub-muted);
-          background: rgba(81,42,53,.3);
+          background: rgba(23,16,32,.65);
         }
 
         .sub-empty svg {
-          color: var(--sub-gold);
+          color: var(--sub-pink);
         }
 
         .sub-empty h3 {
-          color: var(--sub-ivory);
+          color: var(--sub-text);
         }
 
         @media(max-width:700px) {
@@ -323,7 +324,7 @@ export default function CommunitySoirees() {
 
         <section className="sub-hero">
           <div className="sub-kicker">
-            MIMI WORLD · ENSEMBLE · WINTER EDITION
+            MIMI WORLD · ENSEMBLE · COMMUNITY
           </div>
 
           <h1>

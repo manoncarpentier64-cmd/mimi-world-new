@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import {
   ArrowLeft, Trophy, Target, Gamepad2, Crown,
-  Medal, Sparkles, RefreshCw, Snowflake
+  Medal, Sparkles, RefreshCw
 } from 'lucide-react'
 
 export default function CommunityDefis() {
@@ -58,21 +58,21 @@ export default function CommunityDefis() {
     <main className="mw-subpage">
       <style>{`
         .mw-subpage {
-          --sub-night: #101B32;
-          --sub-deep: #091426;
-          --sub-red: #A52D3A;
-          --sub-red-dark: #76212D;
-          --sub-gold: #D6AD59;
-          --sub-ivory: #F4EFE4;
-          --sub-muted: #C0B9AE;
+          --purple: #A855F7;
+          --pink: #E879F9;
+          --text: #F7F0FF;
+          --muted: #B9A9C9;
+          --panel: #171020;
+          --panel-light: #21152E;
+          --border: rgba(168,85,247,.22);
 
           min-height: 100vh;
           padding: 125px 7% 90px;
-          color: var(--sub-ivory);
+          color: var(--text);
           background:
-            radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.2), transparent 43%),
-            radial-gradient(ellipse at bottom right, rgba(214,173,89,.07), transparent 35%),
-            linear-gradient(145deg, #101B32, #091426 75%);
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 43%),
+            radial-gradient(ellipse at bottom right, rgba(232,121,249,.07), transparent 35%),
+            #08060D;
         }
 
         .mw-subpage * {
@@ -88,14 +88,14 @@ export default function CommunityDefis() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: var(--sub-gold);
+          color: var(--pink);
           text-decoration: none;
           margin-bottom: 30px;
           transition: .25s;
         }
 
         .sub-back:hover {
-          color: var(--sub-ivory);
+          color: var(--text);
           transform: translateX(-4px);
         }
 
@@ -104,25 +104,27 @@ export default function CommunityDefis() {
           overflow: hidden;
           padding: 48px;
           border-radius: 26px;
-          border: 1px solid rgba(214,173,89,.4);
+          border: 1px solid var(--border);
           background:
-            radial-gradient(circle at 90% 10%, rgba(214,173,89,.15), transparent 35%),
-            linear-gradient(125deg, #512A35, #291C2B 75%);
-          box-shadow: 0 15px 45px rgba(0,0,0,.2);
+            radial-gradient(circle at 90% 10%, rgba(168,85,247,.18), transparent 35%),
+            linear-gradient(125deg, #21152E, #171020 75%);
+          box-shadow: 0 15px 45px rgba(0,0,0,.25);
         }
 
         .sub-hero::after {
-          content: '❄';
+          content: '';
           position: absolute;
           right: 35px;
           top: 20px;
-          font-size: 100px;
-          color: rgba(244,239,228,.07);
+          width: 130px;
+          height: 130px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(168,85,247,.13), transparent 70%);
           pointer-events: none;
         }
 
         .sub-kicker {
-          color: var(--sub-gold);
+          color: var(--pink);
           font-size: 12px;
           letter-spacing: 3px;
           font-weight: 800;
@@ -131,15 +133,15 @@ export default function CommunityDefis() {
         .sub-hero h1 {
           font-size: clamp(34px, 6vw, 58px);
           margin: 18px 0;
-          color: var(--sub-ivory);
+          color: var(--text);
         }
 
         .sub-hero h1 span {
-          color: var(--sub-gold) !important;
+          color: var(--purple) !important;
         }
 
         .sub-hero p {
-          color: #E8E1D5;
+          color: var(--muted);
           line-height: 1.8;
           max-width: 650px;
         }
@@ -147,12 +149,13 @@ export default function CommunityDefis() {
         .sub-button {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 9px;
           margin-top: 22px;
           padding: 13px 19px;
-          background: linear-gradient(110deg, #BD3545, #76212D);
-          color: var(--sub-ivory);
-          border: 1px solid var(--sub-gold);
+          background: linear-gradient(110deg, #A855F7, #7E22CE);
+          color: white;
+          border: 1px solid rgba(232,121,249,.4);
           border-radius: 11px;
           text-decoration: none;
           font-weight: 800;
@@ -160,10 +163,9 @@ export default function CommunityDefis() {
         }
 
         .sub-button:hover {
-          background: linear-gradient(110deg, #E8C879, #D6AD59);
-          color: #291C2B;
+          background: linear-gradient(110deg, #C084FC, #A855F7);
           transform: translateY(-3px);
-          box-shadow: 0 8px 25px rgba(165,45,58,.25);
+          box-shadow: 0 8px 25px rgba(168,85,247,.2);
         }
 
         .sub-grid {
@@ -177,33 +179,33 @@ export default function CommunityDefis() {
           position: relative;
           overflow: hidden;
           padding: 25px;
-          border: 1px solid rgba(214,173,89,.3);
+          border: 1px solid var(--border);
           background:
-            radial-gradient(circle at 100% 0%, rgba(214,173,89,.1), transparent 40%),
-            linear-gradient(145deg, #512A35, #291C2B);
+            radial-gradient(circle at 100% 0%, rgba(168,85,247,.12), transparent 40%),
+            linear-gradient(145deg, #21152E, #171020);
           border-radius: 19px;
           transition: .3s;
         }
 
         .sub-card:hover {
           transform: translateY(-5px);
-          border-color: var(--sub-gold);
-          box-shadow: 0 14px 35px rgba(0,0,0,.22);
+          border-color: rgba(232,121,249,.5);
+          box-shadow: 0 14px 35px rgba(0,0,0,.25);
         }
 
         .sub-card svg {
-          color: var(--sub-gold);
+          color: var(--pink);
           width: 28px;
           height: 28px;
         }
 
         .sub-card h3 {
           margin: 14px 0 8px;
-          color: var(--sub-ivory);
+          color: var(--text);
         }
 
         .sub-card p {
-          color: #D1C5BA;
+          color: var(--muted);
           line-height: 1.7;
           font-size: 14px;
           margin: 0;
@@ -218,12 +220,12 @@ export default function CommunityDefis() {
           align-items: center;
           gap: 12px;
           font-size: 30px;
-          color: var(--sub-ivory);
+          color: var(--text);
           margin-bottom: 22px;
         }
 
         .sub-ranking h2 svg {
-          color: var(--sub-gold) !important;
+          color: var(--pink) !important;
         }
 
         .sub-row {
@@ -232,16 +234,16 @@ export default function CommunityDefis() {
           gap: 16px;
           padding: 18px 20px;
           margin-top: 11px;
-          background: linear-gradient(110deg, rgba(118,33,45,.65), rgba(41,28,43,.96));
-          border: 1px solid rgba(214,173,89,.3);
+          background: linear-gradient(110deg, rgba(126,34,206,.2), #171020);
+          border: 1px solid var(--border);
           border-radius: 15px;
           transition: .25s;
         }
 
         .sub-row:hover {
-          border-color: var(--sub-gold);
+          border-color: rgba(232,121,249,.5);
           transform: translateX(4px);
-          box-shadow: 0 8px 25px rgba(0,0,0,.18);
+          box-shadow: 0 8px 25px rgba(0,0,0,.2);
         }
 
         .sub-position {
@@ -249,28 +251,28 @@ export default function CommunityDefis() {
           height: 38px;
           display: grid;
           place-items: center;
-          background: rgba(214,173,89,.13);
-          border: 1px solid rgba(214,173,89,.4);
+          background: rgba(168,85,247,.13);
+          border: 1px solid rgba(168,85,247,.35);
           border-radius: 11px;
-          color: var(--sub-gold);
+          color: var(--pink);
           font-weight: 900;
           flex-shrink: 0;
         }
 
         .sub-row:first-of-type .sub-position {
-          background: linear-gradient(135deg, #E8C879, #A8792D);
-          color: #291C2B;
-          border-color: #F4D995;
+          background: linear-gradient(135deg, #E879F9, #A855F7);
+          color: #160D20;
+          border-color: #E879F9;
         }
 
         .sub-row-name {
           flex: 1;
           font-weight: 700;
-          color: var(--sub-ivory);
+          color: var(--text);
         }
 
         .sub-points {
-          color: var(--sub-gold);
+          color: var(--pink);
           font-weight: 900;
           white-space: nowrap;
         }
@@ -278,19 +280,19 @@ export default function CommunityDefis() {
         .sub-empty {
           padding: 35px;
           margin-top: 20px;
-          border: 1px dashed rgba(214,173,89,.45);
+          border: 1px dashed rgba(168,85,247,.35);
           border-radius: 17px;
           text-align: center;
-          color: var(--sub-muted);
-          background: rgba(81,42,53,.3);
+          color: var(--muted);
+          background: rgba(23,16,32,.65);
         }
 
         .sub-empty svg {
-          color: var(--sub-gold);
+          color: var(--pink);
         }
 
         .sub-empty h3 {
-          color: var(--sub-ivory);
+          color: var(--text);
         }
 
         @media(max-width:850px) {
@@ -346,7 +348,7 @@ export default function CommunityDefis() {
 
         <section className="sub-hero">
           <div className="sub-kicker">
-            MIMI WORLD · À TOI DE JOUER · WINTER EDITION
+            MIMI WORLD · À TOI DE JOUER
           </div>
 
           <h1>

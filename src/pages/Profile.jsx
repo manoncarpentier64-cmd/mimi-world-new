@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { supabase } from '../supabase'
@@ -7,17 +6,9 @@ import {
   ShieldCheck, Medal, CalendarDays, RefreshCw,
   Snowflake, Sparkles, Monitor, Gamepad, Star,
   Award, Target, ImagePlus, CheckCircle, Zap,
-  Gift, Lock, TrendingUp, Swords, Flame
+  Gift, Lock, Swords, Flame, Palette, Frame,
+  Image as ImageIcon, WandSparkles
 } from 'lucide-react'
-
-const gameNames = {
-  voice: 'Devine la voix',
-  agent: 'Devine l’agent',
-  skin: 'Devine le skin',
-  quiz: 'Quiz Valorant',
-  memory: 'Memory',
-  blindtest: 'Blind test'
-}
 
 const rankNames = [
   'Non classé', 'Fer', 'Bronze', 'Argent', 'Or',
@@ -37,12 +28,58 @@ const rankTranslations = {
   Radiant: 'Radiant'
 }
 
+const gameNames = {
+  voice: 'Devine la voix',
+  agent: 'Devine l’agent',
+  skin: 'Devine le skin',
+  quiz: 'Quiz Valorant',
+  memory: 'Memory',
+  blindtest: 'Blind test'
+}
+
 const rewards = [
   { level: 5, name: 'Membre actif', description: 'Première récompense', icon: Medal },
   { level: 10, name: 'Membre confirmé', description: 'Tu fais partie des habitués', icon: Star },
   { level: 20, name: 'Vétéran Mimi World', description: 'Une belle progression', icon: Crown },
   { level: 50, name: 'Légende Mimi World', description: 'La récompense ultime', icon: Trophy }
 ]
+
+const palettes = {
+  purple: {
+    main: '#a66bff',
+    light: '#e5caff',
+    dark: '#211039',
+    background: 'linear-gradient(135deg,#25133d,#111426 65%,#45216c)'
+  },
+  pink: {
+    main: '#ff65c7',
+    light: '#ffe0f4',
+    dark: '#3b1538',
+    background: 'linear-gradient(135deg,#421a40,#211326 65%,#67224f)'
+  },
+  gold: {
+    main: '#ffc45b',
+    light: '#fff0bd',
+    dark: '#38230d',
+    background: 'linear-gradient(135deg,#3b2915,#171522 65%,#604018)'
+  },
+  ice: {
+    main: '#58dfff',
+    light: '#d8faff',
+    dark: '#102d48',
+    background: 'linear-gradient(135deg,#102d48,#101729 65%,#17506e)'
+  }
+}
+
+function getPalette(item) {
+  const name = `${item?.name || ''} ${item?.id || ''}`.toLowerCase()
+
+  if (/pink|rose|cherry|papillon|fleur|love/.test(name)) return palettes.pink
+  if (/gold|royal|couronne|dore|doré|or\b/.test(name)) return palettes.gold
+  if (/ice|winter|frozen|crystal|lune|moon|aurora|glace/.test(name)) return palettes.ice
+
+  return palettes.purple
+}
 
 function getLevel(xp) {
   return Math.floor(Math.max(0, xp) / 100) + 1
@@ -64,7 +101,9 @@ function getProgress(xp) {
 export default function Profile() {
   const [searchParams] = useSearchParams()
   const profileId = searchParams.get('id')
+
   const avatarInput = useRef(null)
+  const bannerInput = useRef(null)
 
   const [profile, setProfile] = useState(null)
   const [membershipPlan, setMembershipPlan] = useState(null)
@@ -75,12 +114,16 @@ export default function Profile() {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [uploadingAvatar, setUploadingAvatar] = useState(false)
+  const [uploadingBanner, setUploadingBanner] = useState(false)
 
   const [bio, setBio] = useState('')
   const [rank, setRank] = useState('Non classé')
   const [platform, setPlatform] = useState('Console')
   const [avatarUrl, setAvatarUrl] = useState('')
+  const [bannerUrl, setBannerUrl] = useState('')
   const [rankIcons, setRankIcons] = useState({})
+  const [customization, setCustomization] = useState({})
+  const [cosmetics, setCosmetics] = useState([])
 
   useEffect(() => {
     loadProfile()
@@ -106,33 +149,43 @@ export default function Profile() {
       return
     }
 
-    const { data: membershipData, error: membershipError } =
-      await supabase.rpc('get_public_membership_badge', {
+    const [
+      membershipResult,
+      profileResult,
+      scoreResult,
+      xpResult,
+      customizationResult
+    ] = await Promise.all([
+      supabase.rpc('get_public_membership_badge', {
         target_user_id: targetId
-      })
+      }),
+      supabase.from('profiles').select('*').eq('id', targetId).maybeSingle(),
+      supabase.from('arcade_scores').select('*').eq('user_id', targetId)
+        .order('created_at', { ascending: false }),
+      supabase.from('member_xp').select('xp').eq('user_id', targetId).maybeSingle(),
+      supabase.from('profile_customizations').select('*')
+        .eq('user_id', targetId).maybeSingle()
+    ])
 
-    if (membershipError) {
-      console.warn('Abonnement indisponible :', membershipError.message)
+    if (membershipResult.error) {
+      console.warn('Abonnement :', membershipResult.error.message)
     }
 
-    const plan = typeof membershipData === 'string'
-      ? membershipData
-      : membershipData?.plan || membershipData?.membership_plan || null
+    const membershipData = membershipResult.data
 
-    setMembershipPlan(plan)
+    setMembershipPlan(
+      typeof membershipData === 'string'
+        ? membershipData
+        : membershipData?.plan || membershipData?.membership_plan || null
+    )
 
-    const { data, error: profileError } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', targetId)
-      .maybeSingle()
-
-    if (profileError) {
-      setError(profileError.message)
+    if (profileResult.error) {
+      setError(profileResult.error.message)
       setLoading(false)
       return
     }
 
+    const data = profileResult.data
     setProfile(data)
 
     if (data) {
@@ -142,38 +195,51 @@ export default function Profile() {
       setAvatarUrl(data.avatar_url || '')
     }
 
-    const { data: scoreData, error: scoreError } = await supabase
-      .from('arcade_scores')
-      .select('*')
-      .eq('user_id', targetId)
-      .order('created_at', { ascending: false })
+    if (scoreResult.error) console.warn('Arcade :', scoreResult.error.message)
+    if (xpResult.error) console.warn('XP :', xpResult.error.message)
 
-    if (scoreError) {
-      console.warn('Historique Arcade :', scoreError.message)
+    if (customizationResult.error) {
+      console.warn('Personnalisation :', customizationResult.error.message)
     }
 
-    setScores(scoreData || [])
+    setScores(scoreResult.data || [])
+    setXp(Number(xpResult.data?.xp) || 0)
 
-    const { data: xpData, error: xpError } = await supabase
-      .from('member_xp')
-      .select('xp')
-      .eq('user_id', targetId)
-      .maybeSingle()
+    const custom = customizationResult.data || {}
 
-    if (xpError) {
-      console.warn('XP :', xpError.message)
+    setCustomization(custom)
+    setBannerUrl(custom.banner_url || '')
+
+    const ids = [
+      custom.frame_id,
+      custom.banner_id,
+      custom.theme_id,
+      custom.name_color_id,
+      custom.effect_id
+    ].filter(Boolean)
+
+    if (ids.length) {
+      const { data: cosmeticData, error: cosmeticError } = await supabase
+        .from('premium_cosmetics')
+        .select('id,name,category,preview_url')
+        .in('id', ids)
+
+      if (cosmeticError) {
+        console.warn('Cosmétiques :', cosmeticError.message)
+        setCosmetics([])
+      } else {
+        setCosmetics(cosmeticData || [])
+      }
+    } else {
+      setCosmetics([])
     }
 
-    setXp(Number(xpData?.xp) || 0)
     setLoading(false)
   }
 
   async function loadRankIcons() {
     try {
-      const response = await fetch(
-        'https://valorant-api.com/v1/competitivetiers'
-      )
-
+      const response = await fetch('https://valorant-api.com/v1/competitivetiers')
       if (!response.ok) throw new Error('API indisponible')
 
       const result = await response.json()
@@ -183,10 +249,7 @@ export default function Profile() {
       tiers.forEach(tier => {
         if (!tier.tierName || !tier.largeIcon) return
 
-        const englishName = tier.tierName
-          .trim()
-          .replace(/\s+[1-3]$/, '')
-
+        const englishName = tier.tierName.trim().replace(/\s+[1-3]$/, '')
         const frenchName = rankTranslations[englishName]
 
         if (frenchName && !icons[frenchName]) {
@@ -200,13 +263,52 @@ export default function Profile() {
     }
   }
 
+  function cosmetic(category) {
+    const id = customization?.[{
+      frame: 'frame_id',
+      banner: 'banner_id',
+      theme: 'theme_id',
+      name_color: 'name_color_id',
+      effect: 'effect_id'
+    }[category]]
+
+    return cosmetics.find(item => item.id === id) || null
+  }
+
+  const frame = cosmetic('frame')
+  const banner = cosmetic('banner')
+  const theme = cosmetic('theme')
+  const nameColor = cosmetic('name_color')
+  const effect = cosmetic('effect')
+
+  const themePalette = theme ? getPalette(theme) : palettes.purple
+  const framePalette = frame ? getPalette(frame) : palettes.purple
+  const bannerPalette = banner ? getPalette(banner) : palettes.purple
+  const namePalette = nameColor ? getPalette(nameColor) : palettes.purple
+  const effectPalette = effect ? getPalette(effect) : palettes.purple
+
+  const profileStyle = {
+    '--mw-main': themePalette.main,
+    '--mw-light': themePalette.light,
+    '--mw-bg': themePalette.background,
+    '--mw-frame': framePalette.main,
+    '--mw-frame-light': framePalette.light,
+    '--mw-banner': bannerPalette.main,
+    '--mw-banner-light': bannerPalette.light,
+    '--mw-name': namePalette.main,
+    '--mw-name-light': namePalette.light,
+    '--mw-effect': effectPalette.main
+  }
+
+  const canUploadBanner =
+    String(membershipPlan || '').toLowerCase().includes('ultra') ||
+    profile?.role === 'admin'
+
   async function uploadAvatar(event) {
     const file = event.target.files?.[0]
     if (!file || !profile || !isOwnProfile) return
 
-    const allowedTypes = [
-      'image/jpeg', 'image/png', 'image/webp', 'image/gif'
-    ]
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 
     if (!allowedTypes.includes(file.type)) {
       setError('Formats acceptés : JPG, PNG, WEBP ou GIF.')
@@ -223,13 +325,9 @@ export default function Profile() {
     setUploadingAvatar(true)
     setError('')
 
-    const extension = file.type === 'image/png'
-      ? 'png'
-      : file.type === 'image/webp'
-        ? 'webp'
-        : file.type === 'image/gif'
-          ? 'gif'
-          : 'jpg'
+    const extension = file.type === 'image/png' ? 'png'
+      : file.type === 'image/webp' ? 'webp'
+        : file.type === 'image/gif' ? 'gif' : 'jpg'
 
     const filePath = `${profile.id}/${Date.now()}.${extension}`
 
@@ -247,10 +345,7 @@ export default function Profile() {
       return
     }
 
-    const { data } = supabase.storage
-      .from('avatars')
-      .getPublicUrl(filePath)
-
+    const { data } = supabase.storage.from('avatars').getPublicUrl(filePath)
     const publicUrl = data.publicUrl
 
     const { error: updateError } = await supabase
@@ -270,6 +365,112 @@ export default function Profile() {
 
     setUploadingAvatar(false)
     event.target.value = ''
+  }
+
+  async function uploadBanner(event) {
+    const file = event.target.files?.[0]
+
+    if (!file || !profile || !isOwnProfile) return
+
+    if (!canUploadBanner) {
+      setError('La bannière personnalisée est réservée aux membres Mimi Ultra.')
+      event.target.value = ''
+      return
+    }
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
+
+    if (!allowedTypes.includes(file.type)) {
+      setError('Formats acceptés : JPG, PNG ou WEBP.')
+      event.target.value = ''
+      return
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError('La bannière doit faire moins de 5 Mo.')
+      event.target.value = ''
+      return
+    }
+
+    setUploadingBanner(true)
+    setError('')
+
+    const extension = file.type === 'image/png'
+      ? 'png'
+      : file.type === 'image/webp' ? 'webp' : 'jpg'
+
+    const filePath = `${profile.id}/${Date.now()}.${extension}`
+
+    const { error: uploadError } = await supabase.storage
+      .from('profile-banners')
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      })
+
+    if (uploadError) {
+      setError(`Erreur d'importation : ${uploadError.message}`)
+      setUploadingBanner(false)
+      event.target.value = ''
+      return
+    }
+
+    const { data: publicData } = supabase.storage
+      .from('profile-banners')
+      .getPublicUrl(filePath)
+
+    const publicUrl = publicData.publicUrl
+
+    const { error: saveError } = await supabase
+      .from('profile_customizations')
+      .upsert(
+        {
+          user_id: profile.id,
+          banner_url: publicUrl,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'user_id' }
+      )
+
+    if (saveError) {
+      setError(`Impossible d'enregistrer la bannière : ${saveError.message}`)
+    } else {
+      setBannerUrl(publicUrl)
+      setCustomization(previous => ({
+        ...previous,
+        banner_url: publicUrl
+      }))
+    }
+
+    setUploadingBanner(false)
+    event.target.value = ''
+  }
+
+  async function removeBanner() {
+    if (!profile || !isOwnProfile || !canUploadBanner) return
+
+    setUploadingBanner(true)
+    setError('')
+
+    const { error: saveError } = await supabase
+      .from('profile_customizations')
+      .update({
+        banner_url: null,
+        updated_at: new Date().toISOString()
+      })
+      .eq('user_id', profile.id)
+
+    if (saveError) {
+      setError(`Impossible de retirer la bannière : ${saveError.message}`)
+    } else {
+      setBannerUrl('')
+      setCustomization(previous => ({
+        ...previous,
+        banner_url: null
+      }))
+    }
+
+    setUploadingBanner(false)
   }
 
   async function saveProfile() {
@@ -302,62 +503,26 @@ export default function Profile() {
   }
 
   const totalPoints = scores.reduce(
-    (total, score) => total + (Number(score.score) || 0),
-    0
+    (total, score) => total + (Number(score.score) || 0), 0
   )
 
   const bestScore = scores.reduce(
-    (best, score) => Math.max(best, Number(score.score) || 0),
-    0
+    (best, score) => Math.max(best, Number(score.score) || 0), 0
   )
 
   const levelData = getProgress(xp)
-  const nextReward = rewards.find(
-    reward => levelData.currentLevel < reward.level
-  )
+  const nextReward = rewards.find(reward => levelData.currentLevel < reward.level)
 
   const roleName = profile?.role === 'admin'
     ? 'Administrateur'
-    : profile?.role === 'moderator'
-      ? 'Modérateur'
-      : 'Membre'
+    : profile?.role === 'moderator' ? 'Modérateur' : 'Membre'
 
   const badges = [
-    {
-      id: 'first-game',
-      name: 'Premier pas',
-      description: 'Jouer à une première partie',
-      icon: Gamepad2,
-      unlocked: scores.length >= 1
-    },
-    {
-      id: 'five-games',
-      name: 'Habitué',
-      description: 'Jouer à 5 parties',
-      icon: Medal,
-      unlocked: scores.length >= 5
-    },
-    {
-      id: 'ten-games',
-      name: 'Passionné',
-      description: 'Jouer à 10 parties',
-      icon: Trophy,
-      unlocked: scores.length >= 10
-    },
-    {
-      id: 'hundred-points',
-      name: 'Centurion',
-      description: 'Obtenir 100 points',
-      icon: Star,
-      unlocked: totalPoints >= 100
-    },
-    {
-      id: 'staff',
-      name: 'Staff',
-      description: 'Faire partie de l’équipe',
-      icon: Crown,
-      unlocked: ['admin', 'moderator'].includes(profile?.role)
-    }
+    { id: 'first-game', name: 'Premier pas', description: 'Jouer à une première partie', icon: Gamepad2, unlocked: scores.length >= 1 },
+    { id: 'five-games', name: 'Habitué', description: 'Jouer à 5 parties', icon: Medal, unlocked: scores.length >= 5 },
+    { id: 'ten-games', name: 'Passionné', description: 'Jouer à 10 parties', icon: Trophy, unlocked: scores.length >= 10 },
+    { id: 'hundred-points', name: 'Centurion', description: 'Obtenir 100 points', icon: Star, unlocked: totalPoints >= 100 },
+    { id: 'staff', name: 'Staff', description: 'Faire partie de l’équipe', icon: Crown, unlocked: ['admin', 'moderator'].includes(profile?.role) }
   ]
 
   if (loading) {
@@ -365,8 +530,7 @@ export default function Profile() {
       <main className="mw-profile">
         <style>{styles}</style>
         <div className="mw-state">
-          <RefreshCw className="mw-spin" />
-          Chargement du profil...
+          <RefreshCw className="mw-spin" /> Chargement du profil...
         </div>
       </main>
     )
@@ -388,116 +552,165 @@ export default function Profile() {
   }
 
   return (
-    <main className="mw-profile">
+    <main className="mw-profile" style={profileStyle}>
       <style>{styles}</style>
 
-      <div className="mw-background-glow glow-one" />
-      <div className="mw-background-glow glow-two" />
+      <div className="mw-orb orb-one" />
+      <div className="mw-orb orb-two" />
 
-      <div className="mw-topline">
-        <Link to="/" className="mw-back-home">
-          <Snowflake size={17} /> MIMI WORLD
+      <header className="mw-topbar">
+        <Link to="/" className="mw-logo">
+          <span>MW</span>
+          <div>
+            <strong>MIMI WORLD</strong>
+            <small>YOUR GAMING UNIVERSE</small>
+          </div>
         </Link>
+
         {isOwnProfile && (
           <Link to="/settings" className="mw-settings">
             <Settings size={16} /> Paramètres
           </Link>
         )}
-      </div>
+      </header>
 
-      <section className="mw-player-card">
-        <div className="mw-card-top">
-          <div className="mw-card-brand">
-            <span className="mw-brand-symbol">MW</span>
-            <div>
-              <strong>MIMI WORLD</strong>
-              <small>PLAYER IDENTITY</small>
-            </div>
-          </div>
-          <div className="mw-card-season">
-            <Sparkles size={14} /> MEMBER CARD
-          </div>
+      <section className={`mw-identity ${effect ? 'mw-has-effect' : ''}`}>
+        <div
+          className="mw-cover"
+          style={bannerUrl ? {
+            backgroundImage: `linear-gradient(0deg,#10101e99,transparent 75%),url("${bannerUrl}")`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          } : banner ? {
+            background: `radial-gradient(circle at 75% 30%,${bannerPalette.light}99,transparent 23%),radial-gradient(circle at 20% 80%,${bannerPalette.main}99,transparent 45%),linear-gradient(120deg,${bannerPalette.dark},#111426 65%,${bannerPalette.main})`
+          } : {}}
+        >
+          {!bannerUrl && (
+            <>
+              <div className="mw-cover-stars">✦　·　✧　·　✦　·　✧　·　✦</div>
+              <div className="mw-cover-title">{banner?.name || 'PLAYER UNIVERSE'}</div>
+              <div className="mw-cover-subtitle">MIMI WORLD MEMBER</div>
+              <div className="mw-cover-decoration">✧</div>
+            </>
+          )}
+
+          {bannerUrl && (
+            <div className="mw-custom-banner-label">MY CUSTOM BANNER</div>
+          )}
         </div>
 
-        <div className="mw-card-content">
-          <div className="mw-player-avatar">
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="Avatar du membre" />
-            ) : (
-              <UserRound size={55} />
+        <div className="mw-identity-content">
+          <div className="mw-avatar-wrap">
+            <div className="mw-avatar-frame" style={{
+              borderColor: framePalette.main,
+              boxShadow: `0 0 0 4px ${framePalette.dark},0 0 30px ${framePalette.main}88`
+            }}>
+              {avatarUrl
+                ? <img src={avatarUrl} alt="Avatar du membre" />
+                : <UserRound size={55} />}
+            </div>
+
+            {frame && (
+              <span className="mw-frame-star" style={{ color: framePalette.light }}>
+                ✦
+              </span>
             )}
-            <span className="mw-avatar-level">
-              LVL {levelData.currentLevel}
-            </span>
+
+            {effect && (
+              <div className="mw-avatar-particles">
+                <i>✦</i><i>✧</i><i>✦</i><i>·</i>
+              </div>
+            )}
+
+            <span className="mw-level-pill">LVL {levelData.currentLevel}</span>
           </div>
 
-          <div className="mw-player-details">
-            <div className="mw-player-label">PLAYER PROFILE</div>
-            <h1>{profile.username || 'Membre'}</h1>
+          <div className="mw-identity-info">
+            <div className="mw-eyebrow">PLAYER PROFILE <span>✦</span></div>
 
-            <div className="mw-player-tags">
-              <span className="mw-role-tag">
-                {profile.role === 'admin'
-                  ? <Crown size={13} />
-                  : profile.role === 'moderator'
-                    ? <ShieldCheck size={13} />
-                    : <UserRound size={13} />}
-                {roleName}
-              </span>
+            <h1 className={nameColor ? 'mw-gradient-name' : ''}>
+              {profile.username || 'Membre'}
+            </h1>
+
+            <div className="mw-tags">
+              <span><UserRound size={13} /> {roleName}</span>
 
               {membershipPlan === 'plus' && (
-                <span className="mw-plan-tag plus">
+                <span className="plan-plus">
                   <Crown size={13} /> MIMI PLUS
                 </span>
               )}
 
               {membershipPlan === 'ultra' && (
-                <span className="mw-plan-tag ultra">
+                <span className="plan-ultra">
                   <Sparkles size={13} /> MIMI ULTRA
                 </span>
               )}
             </div>
 
-            <p className="mw-player-bio">
-              {bio || 'Ce membre n’a pas encore écrit sa présentation.'}
-            </p>
+            <p>{bio || 'Ce membre n’a pas encore écrit sa présentation.'}</p>
+          </div>
+
+          <div className="mw-identity-level">
+            <span>NIVEAU</span>
+            <strong>{levelData.currentLevel}</strong>
+            <small>{xp.toLocaleString('fr-FR')} XP</small>
           </div>
         </div>
 
-        <div className="mw-card-footer">
-          <div>
-            <small>VALORANT RANK</small>
-            <strong>{rank}</strong>
-          </div>
-          <div>
-            <small>PLATFORM</small>
-            <strong>{platform}</strong>
-          </div>
-          <div>
-            <small>TOTAL XP</small>
-            <strong>{xp.toLocaleString('fr-FR')} XP</strong>
-          </div>
+        <div className="mw-identity-bottom">
+          <span><Sparkles size={13} /> MIMI WORLD MEMBER</span>
+          <span>EST. 2026</span>
         </div>
-        <div className="mw-card-decoration">MIMI WORLD · EST. 2026</div>
       </section>
 
-      <section className="mw-quick-stats">
+      <section className="mw-equipped">
+        <div className="mw-equipped-title">
+          <Palette size={17} /> PERSONNALISATION DU PROFIL
+        </div>
+
+        <div className="mw-equipped-grid">
+          {[
+            { label: 'Cadre', item: frame, icon: Frame },
+            { label: 'Bannière', item: banner, icon: ImageIcon },
+            { label: 'Thème', item: theme, icon: Palette },
+            { label: 'Pseudo', item: nameColor, icon: UserRound },
+            { label: 'Effet', item: effect, icon: WandSparkles }
+          ].map(({ label, item, icon: Icon }) => (
+            <div key={label} className={item ? 'has-cosmetic' : ''}>
+              <Icon size={16} />
+              <span>{label}</span>
+              <strong>{item?.name || 'Par défaut'}</strong>
+            </div>
+          ))}
+        </div>
+
+        {isOwnProfile && (
+          <Link to="/boutique" className="mw-shop-link">
+            <Sparkles size={15} /> Personnaliser mon profil
+          </Link>
+        )}
+      </section>
+
+      <section className="mw-stat-grid">
         <article>
-          <div className="mw-stat-icon"><Trophy /></div>
+          <div className="mw-stat-icon purple"><Trophy /></div>
           <div>
             <strong>{totalPoints.toLocaleString('fr-FR')}</strong>
             <span>Points Arcade</span>
           </div>
         </article>
+
         <article>
-          <div className="mw-stat-icon"><Gamepad2 /></div>
+          <div className="mw-stat-icon blue"><Gamepad2 /></div>
           <div>
             <strong>{scores.length}</strong>
             <span>Parties jouées</span>
           </div>
         </article>
+
         <article>
-          <div className="mw-stat-icon"><Flame /></div>
+          <div className="mw-stat-icon pink"><Flame /></div>
           <div>
             <strong>{bestScore.toLocaleString('fr-FR')}</strong>
             <span>Meilleur score</span>
@@ -505,30 +718,25 @@ export default function Profile() {
         </article>
       </section>
 
-      <section className="mw-xp-card">
+      <section className="mw-panel">
         <div className="mw-section-heading">
           <div>
             <small>PLAYER PROGRESSION</small>
-            <h2><Zap size={21} /> Progression XP</h2>
+            <h2><Zap size={20} /> Progression XP</h2>
           </div>
-          <div className="mw-xp-level">
-            NIVEAU {levelData.currentLevel}
-          </div>
+          <span className="mw-level-label">NIVEAU {levelData.currentLevel}</span>
         </div>
 
-        <div className="mw-xp-numbers">
+        <div className="mw-xp-line">
           <strong>{xp.toLocaleString('fr-FR')} XP</strong>
           <span>{levelData.remaining} XP avant le niveau suivant</span>
         </div>
 
         <div className="mw-xp-track">
-          <div
-            className="mw-xp-fill"
-            style={{ width: `${levelData.progress}%` }}
-          />
+          <div style={{ width: `${levelData.progress}%` }} />
         </div>
 
-        <div className="mw-xp-scale">
+        <div className="mw-xp-foot">
           <span>Niveau {levelData.currentLevel}</span>
           <span>{levelData.nextLevelXP} XP</span>
           <span>Niveau {levelData.currentLevel + 1}</span>
@@ -536,51 +744,48 @@ export default function Profile() {
 
         {nextReward && (
           <div className="mw-next-reward">
-            <Gift size={18} />
-            Prochaine récompense : <strong>{nextReward.name}</strong>
-            <span>· Niveau {nextReward.level}</span>
+            <Gift size={17} /> Prochaine récompense :
+            <strong>{nextReward.name}</strong> · Niveau {nextReward.level}
           </div>
         )}
       </section>
 
-      <section className="mw-section">
+      <section className="mw-panel">
         <div className="mw-section-heading">
           <div>
             <small>VALORANT IDENTITY</small>
-            <h2><Target size={21} /> Identité Valorant</h2>
+            <h2><Target size={20} /> Identité Valorant</h2>
           </div>
-          <Swords size={23} />
+          <Swords size={22} />
         </div>
 
-        <div className="mw-valorant-card">
+        <div className="mw-valorant">
           <div className="mw-rank-icon">
-            {rankIcons[rank] ? (
-              <img src={rankIcons[rank]} alt={`Rang ${rank}`} />
-            ) : (
-              <ShieldCheck size={43} />
-            )}
+            {rankIcons[rank]
+              ? <img src={rankIcons[rank]} alt={`Rang ${rank}`} />
+              : <ShieldCheck size={42} />}
           </div>
-          <div className="mw-valorant-info">
+
+          <div>
             <small>RANG ACTUEL</small>
             <h3>{rank}</h3>
             <span>
-              {platform === 'PC'
-                ? <Monitor size={15} />
-                : <Gamepad size={15} />}
+              {platform === 'PC' ? <Monitor size={14} /> : <Gamepad size={14} />}
               VALORANT {platform}
             </span>
           </div>
-          <div className="mw-rank-watermark">V</div>
+
+          <div className="mw-rank-v">V</div>
         </div>
       </section>
 
-      <section className="mw-section">
+      <section className="mw-panel">
         <div className="mw-section-heading">
           <div>
             <small>ACHIEVEMENTS</small>
-            <h2><Award size={21} /> Succès débloqués</h2>
+            <h2><Award size={20} /> Succès débloqués</h2>
           </div>
-          <span className="mw-count">
+          <span className="mw-level-label">
             {badges.filter(b => b.unlocked).length}/{badges.length}
           </span>
         </div>
@@ -590,31 +795,24 @@ export default function Profile() {
             const Icon = badge.icon
 
             return (
-              <article
-                key={badge.id}
-                className={`mw-badge ${badge.unlocked ? 'unlocked' : 'locked'}`}
-              >
-                <div className="mw-badge-icon">
-                  {badge.unlocked
-                    ? <Icon size={25} />
-                    : <Lock size={22} />}
+              <article key={badge.id} className={badge.unlocked ? 'unlocked' : 'locked'}>
+                <div>
+                  {badge.unlocked ? <Icon size={24} /> : <Lock size={21} />}
                 </div>
                 <strong>{badge.name}</strong>
                 <span>{badge.description}</span>
-                <small>
-                  {badge.unlocked ? 'DÉBLOQUÉ' : 'À DÉBLOQUER'}
-                </small>
+                <small>{badge.unlocked ? 'DÉBLOQUÉ' : 'À DÉBLOQUER'}</small>
               </article>
             )
           })}
         </div>
       </section>
 
-      <section className="mw-section">
+      <section className="mw-panel">
         <div className="mw-section-heading">
           <div>
             <small>LEVEL REWARDS</small>
-            <h2><Gift size={21} /> Récompenses de niveau</h2>
+            <h2><Gift size={20} /> Récompenses de niveau</h2>
           </div>
         </div>
 
@@ -624,37 +822,36 @@ export default function Profile() {
             const unlocked = levelData.currentLevel >= reward.level
 
             return (
-              <article
-                key={reward.level}
-                className={`mw-reward ${unlocked ? 'unlocked' : 'locked'}`}
-              >
+              <article key={reward.level} className={unlocked ? 'unlocked' : 'locked'}>
                 <div className="mw-reward-icon">
-                  {unlocked ? <Icon size={24} /> : <Lock size={22} />}
+                  {unlocked ? <Icon size={22} /> : <Lock size={20} />}
                 </div>
+
                 <div>
                   <strong>{reward.name}</strong>
                   <span>{reward.description}</span>
                   <small>NIVEAU {reward.level}</small>
                 </div>
-                {unlocked && <CheckCircle className="mw-reward-check" />}
+
+                {unlocked && <CheckCircle size={18} />}
               </article>
             )
           })}
         </div>
       </section>
 
-      <section className="mw-section">
+      <section className="mw-panel">
         <div className="mw-section-heading">
           <div>
             <small>GAMING ACTIVITY</small>
-            <h2><Gamepad2 size={21} /> Historique Arcade</h2>
+            <h2><Gamepad2 size={20} /> Historique Arcade</h2>
           </div>
-          <span className="mw-count">{scores.length} parties</span>
+          <span className="mw-level-label">{scores.length} parties</span>
         </div>
 
         {scores.length === 0 ? (
           <div className="mw-empty">
-            <Gamepad2 size={38} />
+            <Gamepad2 size={35} />
             <h3>Aucune partie pour le moment</h3>
             <p>Joue aux mini-jeux pour remplir ton historique !</p>
             <Link to="/arcade">Découvrir les arcades</Link>
@@ -662,20 +859,20 @@ export default function Profile() {
         ) : (
           <div className="mw-score-list">
             {scores.map(score => (
-              <article className="mw-score" key={score.id}>
-                <div className="mw-score-icon"><Gamepad2 /></div>
-                <div className="mw-score-info">
-                  <strong>
-                    {gameNames[score.game_id] || score.game_id || 'Mini-jeu'}
-                  </strong>
+              <article key={score.id}>
+                <div className="mw-score-icon"><Gamepad2 size={19} /></div>
+
+                <div>
+                  <strong>{gameNames[score.game_id] || score.game_id || 'Mini-jeu'}</strong>
                   <span>
-                    <CalendarDays size={13} />
+                    <CalendarDays size={12} />
                     {score.created_at
                       ? new Date(score.created_at).toLocaleDateString('fr-FR')
                       : 'Date inconnue'}
                   </span>
                 </div>
-                <strong className="mw-points">+{score.score} pts</strong>
+
+                <b>+{score.score} pts</b>
               </article>
             ))}
           </div>
@@ -683,22 +880,23 @@ export default function Profile() {
       </section>
 
       {isOwnProfile && (
-        <section className="mw-section mw-edit">
+        <section className="mw-panel mw-editor">
           <div className="mw-section-heading">
             <div>
               <small>PLAYER SETTINGS</small>
-              <h2><Settings size={21} /> Modifier mon profil</h2>
+              <h2><Settings size={20} /> Modifier mon profil</h2>
             </div>
           </div>
 
+          {/* PHOTO DE PROFIL */}
           <div className="mw-avatar-editor">
             <div className="mw-avatar-preview">
               {avatarUrl
                 ? <img src={avatarUrl} alt="Avatar" />
-                : <UserRound size={35} />}
+                : <UserRound size={32} />}
             </div>
 
-            <div className="mw-avatar-controls">
+            <div>
               <strong>Ma photo de profil</strong>
               <span>JPG, PNG, WEBP ou GIF · 5 Mo maximum</span>
 
@@ -712,15 +910,85 @@ export default function Profile() {
 
               <button
                 type="button"
-                className="mw-button-secondary"
                 onClick={() => avatarInput.current?.click()}
                 disabled={uploadingAvatar}
               >
                 {uploadingAvatar
-                  ? <><RefreshCw size={15} className="mw-spin" /> Envoi...</>
+                  ? 'Envoi en cours...'
                   : <><ImagePlus size={15} /> Choisir une photo</>}
               </button>
             </div>
+          </div>
+
+          {/* BANNIÈRE PERSONNALISÉE MIMI ULTRA */}
+          <div className="mw-banner-editor">
+            <div className="mw-banner-editor-heading">
+              <div>
+                <strong>Ma bannière personnalisée</strong>
+                <span>Personnalise le haut de ton profil avec ta propre image.</span>
+              </div>
+              <span className="mw-ultra-tag">
+                <Crown size={12} /> ULTRA
+              </span>
+            </div>
+
+            <div className="mw-banner-editor-preview">
+              {bannerUrl ? (
+                <img src={bannerUrl} alt="Aperçu de ma bannière" />
+              ) : (
+                <div className="mw-banner-placeholder">
+                  <ImageIcon size={30} />
+                  <span>APERÇU DE TA BANNIÈRE</span>
+                </div>
+              )}
+            </div>
+
+            {canUploadBanner ? (
+              <>
+                <input
+                  ref={bannerInput}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                  onChange={uploadBanner}
+                />
+
+                <div className="mw-banner-actions">
+                  <button
+                    type="button"
+                    onClick={() => bannerInput.current?.click()}
+                    disabled={uploadingBanner}
+                  >
+                    {uploadingBanner
+                      ? 'Importation en cours...'
+                      : <><ImagePlus size={15} /> Choisir ma bannière</>}
+                  </button>
+
+                  {bannerUrl && (
+                    <button
+                      type="button"
+                      className="mw-banner-remove"
+                      onClick={removeBanner}
+                      disabled={uploadingBanner}
+                    >
+                      Retirer la bannière
+                    </button>
+                  )}
+                </div>
+
+                <span className="mw-banner-hint">
+                  Formats JPG, PNG ou WEBP · 5 Mo maximum
+                </span>
+              </>
+            ) : (
+              <div className="mw-banner-locked">
+                <Lock size={16} />
+                <div>
+                  <strong>Fonctionnalité Mimi Ultra</strong>
+                  <span>Passe à Mimi Ultra pour importer ta propre bannière.</span>
+                </div>
+              </div>
+            )}
           </div>
 
           <label>Présentation</label>
@@ -730,7 +998,7 @@ export default function Profile() {
             maxLength={240}
             placeholder="Présente-toi à la Mimi World..."
           />
-          <div className="mw-character-count">{bio.length}/240</div>
+          <span className="mw-character-count">{bio.length}/240</span>
 
           <label>Mon rang Valorant</label>
           <div className="mw-rank-grid">
@@ -738,16 +1006,14 @@ export default function Profile() {
               <button
                 type="button"
                 key={item}
-                className={`mw-rank-choice ${rank === item ? 'selected' : ''}`}
+                className={rank === item ? 'selected' : ''}
                 onClick={() => setRank(item)}
               >
-                <div>
-                  {rankIcons[item]
-                    ? <img src={rankIcons[item]} alt="" />
-                    : <ShieldCheck size={28} />}
-                </div>
+                {rankIcons[item]
+                  ? <img src={rankIcons[item]} alt="" />
+                  : <ShieldCheck size={25} />}
                 <span>{item}</span>
-                {rank === item && <CheckCircle size={14} />}
+                {rank === item && <CheckCircle size={13} />}
               </button>
             ))}
           </div>
@@ -759,19 +1025,20 @@ export default function Profile() {
               className={platform === 'Console' ? 'selected' : ''}
               onClick={() => setPlatform('Console')}
             >
-              <Gamepad size={19} /> Console
+              <Gamepad size={18} /> Console
             </button>
+
             <button
               type="button"
               className={platform === 'PC' ? 'selected' : ''}
               onClick={() => setPlatform('PC')}
             >
-              <Monitor size={19} /> PC
+              <Monitor size={18} /> PC
             </button>
           </div>
 
           <button
-            className="mw-save-button"
+            className="mw-save"
             onClick={saveProfile}
             disabled={saving}
           >
@@ -782,10 +1049,10 @@ export default function Profile() {
         </section>
       )}
 
-      <nav className="mw-actions">
-        <Link to="/leaderboard"><Trophy size={17} /> Classement</Link>
-        <Link to="/arcade"><Gamepad2 size={17} /> Jouer</Link>
-        <Link to="/top-noel"><Snowflake size={17} /> Top Noël</Link>
+      <nav className="mw-bottom-nav">
+        <Link to="/leaderboard"><Trophy size={16} /> Classement</Link>
+        <Link to="/arcade"><Gamepad2 size={16} /> Jouer</Link>
+        <Link to="/top-noel"><Snowflake size={16} /> Top Noël</Link>
       </nav>
     </main>
   )
@@ -793,385 +1060,619 @@ export default function Profile() {
 
 const styles = `
 .mw-profile {
-  --bg:#090b17;
-  --panel:#121629;
-  --panel2:#191e35;
-  --purple:#9b6bff;
-  --pink:#ed82d0;
-  --blue:#6cafff;
-  --text:#f4f0ff;
-  --muted:#9b9bb4;
+  --mw-main:#a66bff;
+  --mw-light:#e5caff;
+  --mw-bg:linear-gradient(135deg,#25133d,#111426 65%,#45216c);
   position:relative;
   isolation:isolate;
+  overflow:hidden;
   max-width:1100px;
   min-height:100vh;
   margin:auto;
-  padding:35px 5% 90px;
-  color:var(--text);
-  background:var(--bg);
-  overflow:hidden;
+  padding:30px 5% 80px;
+  color:#f7f2ff;
+  background:#090a15;
 }
+
 .mw-profile * { box-sizing:border-box; }
-.mw-background-glow {
+
+.mw-orb {
   position:absolute;
   z-index:-1;
   width:400px;
   height:400px;
   border-radius:50%;
-  filter:blur(110px);
-  opacity:.17;
+  filter:blur(120px);
+  opacity:.15;
   pointer-events:none;
 }
-.glow-one { top:100px; left:-200px; background:#813cff; }
-.glow-two { top:600px; right:-250px; background:#347eff; }
 
-.mw-topline {
+.orb-one { top:100px; left:-240px; background:#8d45ff; }
+.orb-two { top:850px; right:-250px; background:#3a8fff; }
+
+.mw-topbar {
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   margin-bottom:25px;
 }
-.mw-back-home {
+
+.mw-logo {
   display:flex;
   align-items:center;
-  gap:9px;
-  color:#c8a9ff;
-  font-size:12px;
-  font-weight:950;
-  letter-spacing:2px;
+  gap:11px;
   text-decoration:none;
+  color:white;
 }
-.mw-settings,.mw-actions a {
-  display:inline-flex;
+
+.mw-logo>span {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid #bd9aff;
+  border-radius:13px;
+  background:linear-gradient(135deg,#a66bff,#55328c);
+  font-size:13px;
+  font-weight:1000;
+}
+
+.mw-logo div {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mw-logo strong { font-size:13px; letter-spacing:2px; }
+.mw-logo small { color:#a99bbf; font-size:8px; letter-spacing:1.6px; }
+
+.mw-settings,.mw-bottom-nav a {
+  display:flex;
   align-items:center;
   gap:8px;
-  padding:11px 15px;
+  padding:11px 14px;
   border:1px solid #ffffff18;
   border-radius:10px;
-  color:#d5c7f7;
+  color:#ded0f5;
   background:#ffffff08;
   text-decoration:none;
-  font-size:12px;
+  font-size:11px;
   font-weight:800;
 }
 
-/* PLAYER CARD */
-.mw-player-card {
-  position:relative;
+/* PLAYER IDENTITY */
+
+.mw-identity {
   overflow:hidden;
-  padding:25px;
-  border:1px solid #a477ff55;
+  border:1px solid var(--mw-main);
   border-radius:22px;
-  background:
-    radial-gradient(ellipse at 90% 10%,#874cff35,transparent 42%),
-    radial-gradient(ellipse at 10% 100%,#397aff20,transparent 45%),
-    linear-gradient(135deg,#1b1d38,#101426 70%);
-  box-shadow:0 20px 60px #0005;
+  background:var(--mw-bg);
+  box-shadow:0 20px 65px #0006;
 }
-.mw-player-card:after {
+
+.mw-cover {
+  position:relative;
+  height:155px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  overflow:hidden;
+  background:radial-gradient(circle at 75% 25%,#a66bff88,transparent 24%),linear-gradient(120deg,#24113e,#17152b 60%,#48226a);
+}
+
+.mw-cover:after {
   content:"";
   position:absolute;
-  width:230px;
-  height:230px;
-  right:-100px;
-  bottom:-140px;
-  border:1px solid #b78cff30;
-  border-radius:50%;
-  box-shadow:0 0 0 25px #b78cff08,0 0 0 50px #b78cff06;
+  inset:0;
+  background:linear-gradient(transparent,#10101e99);
   pointer-events:none;
 }
-.mw-card-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding-bottom:22px;
-  border-bottom:1px solid #ffffff13;
-}
-.mw-card-brand { display:flex; align-items:center; gap:11px; }
-.mw-brand-symbol {
-  width:39px;
-  height:39px;
-  display:grid;
-  place-items:center;
-  border:1px solid #c09aff;
-  border-radius:12px;
-  color:white;
-  background:linear-gradient(135deg,#9b6bff,#5540a5);
-  font-weight:1000;
-  font-size:13px;
-}
-.mw-card-brand div { display:flex; flex-direction:column; gap:4px; }
-.mw-card-brand strong { font-size:13px; letter-spacing:2px; }
-.mw-card-brand small,.mw-card-season {
-  color:#bda4ef;
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:1.7px;
-}
-.mw-card-season { display:flex; align-items:center; gap:7px; }
-.mw-card-content {
-  display:flex;
-  align-items:center;
-  gap:23px;
-  padding:28px 0;
-}
-.mw-player-avatar {
+
+.mw-cover-stars,.mw-cover-title,.mw-cover-subtitle {
   position:relative;
-  width:118px;
-  height:118px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border:2px solid #b78cff;
-  border-radius:25px;
-  color:#c7a6ff;
-  background:linear-gradient(145deg,#3b2865,#15182c);
-  box-shadow:0 0 28px #9865ff38;
+  z-index:1;
 }
-.mw-player-avatar img {
-  width:100%;
-  height:100%;
-  border-radius:22px;
-  object-fit:cover;
+
+.mw-cover-stars {
+  color:var(--mw-light);
+  font-size:16px;
+  letter-spacing:5px;
 }
-.mw-avatar-level {
+
+.mw-cover-title {
+  color:white;
+  font-size:23px;
+  font-weight:1000;
+  letter-spacing:4px;
+  text-shadow:0 3px 20px #0008;
+}
+
+.mw-cover-subtitle {
+  color:#e4d4ff;
+  font-size:8px;
+  letter-spacing:4px;
+}
+
+.mw-cover-decoration {
   position:absolute;
-  left:50%;
-  bottom:-12px;
-  transform:translateX(-50%);
-  padding:5px 11px;
-  border:1px solid #c3a2ff;
+  z-index:1;
+  right:8%;
+  top:5px;
+  color:#ffffff22;
+  font-size:110px;
+}
+
+.mw-custom-banner-label {
+  position:absolute;
+  z-index:2;
+  bottom:14px;
+  left:18px;
+  padding:7px 11px;
+  border:1px solid #ffffff40;
   border-radius:20px;
   color:white;
-  background:#6543a8;
+  background:#08081699;
+  font-size:8px;
+  font-weight:950;
+  letter-spacing:2px;
+  backdrop-filter:blur(8px);
+}
+
+.mw-identity-content {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:0 25px 22px;
+  margin-top:-39px;
+}
+
+.mw-avatar-wrap {
+  position:relative;
+  flex-shrink:0;
+  width:120px;
+  height:120px;
+  display:grid;
+  place-items:center;
+}
+
+.mw-avatar-frame {
+  width:108px;
+  height:108px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:4px solid var(--mw-frame);
+  border-radius:28px;
+  color:#d7c3ff;
+  background:#211632;
+  box-shadow:0 0 0 4px #211039,0 0 28px var(--mw-frame);
+  transition:.3s;
+}
+
+.mw-avatar-frame img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.mw-frame-star {
+  position:absolute;
+  z-index:3;
+  top:-7px;
+  right:-3px;
+  font-size:31px;
+  text-shadow:0 0 16px currentColor;
+}
+
+.mw-level-pill {
+  position:absolute;
+  z-index:4;
+  bottom:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:5px 11px;
+  border:1px solid #d0b1ff;
+  border-radius:20px;
+  color:white;
+  background:#6741a4;
   font-size:9px;
   font-weight:950;
   white-space:nowrap;
 }
-.mw-player-details { min-width:0; flex:1; }
-.mw-player-label {
-  color:#b89aff;
+
+.mw-avatar-particles {
+  position:absolute;
+  inset:-5px;
+  pointer-events:none;
+  color:var(--mw-effect);
+  animation:mw-particles 9s linear infinite;
+}
+
+.mw-avatar-particles i {
+  position:absolute;
+  font-style:normal;
+  font-size:19px;
+  text-shadow:0 0 14px currentColor;
+}
+
+.mw-avatar-particles i:nth-child(1) { top:-5px; left:15px; }
+.mw-avatar-particles i:nth-child(2) { right:-4px; top:30px; }
+.mw-avatar-particles i:nth-child(3) { bottom:-5px; left:40px; }
+.mw-avatar-particles i:nth-child(4) { left:-5px; top:60px; }
+
+.mw-has-effect .mw-avatar-frame {
+  animation:mw-glow 2s ease-in-out infinite alternate;
+}
+
+.mw-identity-info {
+  min-width:0;
+  flex:1;
+  padding-top:37px;
+}
+
+.mw-eyebrow {
+  color:var(--mw-light);
   font-size:9px;
   font-weight:950;
-  letter-spacing:2.5px;
+  letter-spacing:2px;
 }
-.mw-player-details h1 {
+
+.mw-eyebrow span { color:var(--mw-main); }
+
+.mw-identity-info h1 {
   margin:7px 0 10px;
+  color:#fff;
   font-size:clamp(25px,4vw,36px);
-  font-weight:950;
+  font-weight:1000;
   overflow-wrap:anywhere;
 }
-.mw-player-tags { display:flex; flex-wrap:wrap; gap:7px; }
-.mw-role-tag,.mw-plan-tag {
-  display:inline-flex;
+
+.mw-gradient-name {
+  color:transparent!important;
+  background:linear-gradient(90deg,var(--mw-name),var(--mw-name-light),var(--mw-name));
+  background-clip:text;
+  -webkit-background-clip:text;
+  animation:mw-shine 4s linear infinite;
+}
+
+.mw-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.mw-tags span {
+  display:flex;
   align-items:center;
   gap:6px;
   padding:6px 9px;
-  border:1px solid #ffffff1b;
+  border:1px solid #ffffff20;
   border-radius:20px;
-  color:#c7c4dc;
-  background:#ffffff09;
+  color:#e4d8f8;
+  background:#ffffff0b;
   font-size:9px;
   font-weight:900;
 }
-.mw-plan-tag.plus {
+
+.mw-tags .plan-plus {
+  color:#f5d894;
   border-color:#d6ad5966;
-  color:#f1d38d;
   background:#d6ad5915;
 }
-.mw-plan-tag.ultra {
-  border-color:#bc8cff77;
+
+.mw-tags .plan-ultra {
   color:#dfc5ff;
+  border-color:#bc8cff77;
   background:#9b6bff25;
 }
-.mw-player-bio {
-  max-width:600px;
-  margin:14px 0 0;
-  color:#aaaac2;
+
+.mw-identity-info p {
+  margin:12px 0 0;
+  color:#b8aecb;
   font-size:12px;
   line-height:1.7;
   overflow-wrap:anywhere;
 }
-.mw-card-footer {
+
+.mw-identity-level {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  padding:13px;
+  border:1px solid #ffffff18;
+  border-radius:14px;
+  background:#ffffff09;
+}
+
+.mw-identity-level span {
+  color:#b9a2df;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.mw-identity-level strong { color:white; font-size:29px; }
+.mw-identity-level small { color:#b5a6cb; font-size:9px; }
+
+.mw-identity-bottom {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 22px;
+  border-top:1px solid #ffffff18;
+  color:#b7a5d2;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:1.6px;
+}
+
+.mw-identity-bottom span:first-child {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* EQUIPPED COSMETICS */
+
+.mw-equipped {
+  margin:16px 0 20px;
+  padding:17px;
+  border:1px solid #ffffff16;
+  border-radius:16px;
+  background:#121426;
+}
+
+.mw-equipped-title {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:13px;
+  color:#d2b7ff;
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:1.5px;
+}
+
+.mw-equipped-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+
+.mw-equipped-grid>div {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px;
+  border:1px solid #ffffff12;
+  border-radius:10px;
+  background:#ffffff05;
+  color:#a99bbd;
+}
+
+.mw-equipped-grid>div.has-cosmetic {
+  border-color:#a66bff66;
+  background:#a66bff12;
+  color:#d5b9ff;
+}
+
+.mw-equipped-grid span { font-size:9px; }
+
+.mw-equipped-grid strong {
+  overflow:hidden;
+  color:#f1e8ff;
+  font-size:10px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.mw-shop-link {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:13px;
+  color:#d1b3ff;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:900;
+}
+
+/* STATS */
+
+.mw-stat-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
-  padding-top:19px;
-  border-top:1px solid #ffffff13;
-}
-.mw-card-footer div { display:flex; flex-direction:column; gap:6px; }
-.mw-card-footer small {
-  color:#9290ae;
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:1.3px;
-}
-.mw-card-footer strong { color:#e7d8ff; font-size:14px; }
-.mw-card-decoration {
-  position:absolute;
-  right:25px;
-  bottom:7px;
-  color:#ffffff18;
-  font-size:8px;
-  font-weight:900;
-  letter-spacing:2px;
+  margin-bottom:20px;
 }
 
-/* QUICK STATS */
-.mw-quick-stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin:20px 0;
-}
-.mw-quick-stats article {
+.mw-stat-grid article {
   display:flex;
   align-items:center;
-  gap:13px;
-  padding:17px;
-  border:1px solid #ffffff12;
-  border-radius:15px;
+  gap:12px;
+  padding:16px;
+  border:1px solid #ffffff13;
+  border-radius:14px;
   background:#14182b;
 }
+
 .mw-stat-icon {
-  width:43px;
-  height:43px;
+  width:42px;
+  height:42px;
   flex-shrink:0;
   display:grid;
   place-items:center;
-  border-radius:13px;
-  color:#c2a0ff;
-  background:#9b6bff19;
+  border-radius:12px;
 }
-.mw-quick-stats article div:last-child {
+
+.mw-stat-icon svg { width:20px; }
+.mw-stat-icon.purple { color:#c7a6ff; background:#9b6bff20; }
+.mw-stat-icon.blue { color:#80c5ff; background:#409bff20; }
+.mw-stat-icon.pink { color:#ff9bdc; background:#ff65c720; }
+
+.mw-stat-grid article div:last-child {
   display:flex;
   flex-direction:column;
   gap:4px;
   min-width:0;
 }
-.mw-quick-stats strong { font-size:22px; }
-.mw-quick-stats span { color:var(--muted); font-size:10px; }
 
-/* XP */
-.mw-xp-card,.mw-section {
-  margin-bottom:20px;
-  padding:23px;
-  border:1px solid #ffffff13;
-  border-radius:18px;
-  background:linear-gradient(145deg,#171b31,#111426);
+.mw-stat-grid strong { font-size:21px; }
+.mw-stat-grid span { color:#a5a0b9; font-size:10px; }
+
+/* PANELS */
+
+.mw-panel {
+  margin-bottom:17px;
+  padding:22px;
+  border:1px solid #ffffff14;
+  border-radius:17px;
+  background:linear-gradient(145deg,#171b30,#111426);
 }
+
 .mw-section-heading {
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  margin-bottom:20px;
-  color:#b99aff;
+  margin-bottom:19px;
+  color:#c4a4ff;
 }
-.mw-section-heading>div:first-child { min-width:0; }
+
 .mw-section-heading small {
   color:#a98be7;
-  font-size:9px;
+  font-size:8px;
   font-weight:950;
   letter-spacing:2px;
 }
+
 .mw-section-heading h2 {
   display:flex;
   align-items:center;
   gap:9px;
-  margin:7px 0 0;
-  color:var(--text);
-  font-size:21px;
+  margin:6px 0 0;
+  color:#f5efff;
+  font-size:19px;
 }
-.mw-xp-level,.mw-count {
+
+.mw-level-label {
   padding:7px 10px;
   border:1px solid #a77aff55;
   border-radius:20px;
   color:#d5bbff;
   background:#9b6bff18;
-  font-size:10px;
+  font-size:9px;
   font-weight:950;
   white-space:nowrap;
 }
-.mw-xp-numbers {
+
+.mw-xp-line {
   display:flex;
   justify-content:space-between;
-  align-items:center;
   gap:12px;
-  margin:22px 0 10px;
+  margin:20px 0 10px;
 }
-.mw-xp-numbers strong { color:#d4b8ff; font-size:20px; }
-.mw-xp-numbers span { color:var(--muted); font-size:10px; }
+
+.mw-xp-line strong { color:#d4b8ff; font-size:19px; }
+.mw-xp-line span { color:#a5a0b9; font-size:10px; }
+
 .mw-xp-track {
-  height:12px;
+  height:11px;
   overflow:hidden;
   border-radius:20px;
   background:#080b17;
 }
-.mw-xp-fill {
+
+.mw-xp-track div {
   height:100%;
   border-radius:20px;
   background:linear-gradient(90deg,#7048d8,#bd83ff,#6abaff);
   box-shadow:0 0 16px #a77aff66;
-  transition:width .5s ease;
+  transition:width .5s;
 }
-.mw-xp-scale {
+
+.mw-xp-foot {
   display:flex;
   justify-content:space-between;
-  margin-top:9px;
+  margin-top:8px;
   color:#85849f;
   font-size:9px;
 }
+
 .mw-next-reward {
   display:flex;
-  align-items:center;
   flex-wrap:wrap;
+  align-items:center;
   gap:7px;
-  margin-top:18px;
-  padding:12px;
+  margin-top:16px;
+  padding:11px;
   border:1px solid #a77aff30;
-  border-radius:11px;
-  color:#aaa5c4;
+  border-radius:10px;
+  color:#b9b0ca;
   background:#9b6bff0c;
-  font-size:11px;
+  font-size:10px;
 }
+
 .mw-next-reward svg,.mw-next-reward strong { color:#c4a4ff; }
 
 /* VALORANT */
-.mw-valorant-card {
+
+.mw-valorant {
   position:relative;
   display:flex;
   align-items:center;
-  gap:20px;
+  gap:18px;
   overflow:hidden;
-  padding:20px;
+  padding:18px;
   border:1px solid #a77aff25;
-  border-radius:15px;
+  border-radius:14px;
   background:linear-gradient(110deg,#252044,#151a30);
 }
+
 .mw-rank-icon {
-  width:82px;
-  height:82px;
+  width:76px;
+  height:76px;
   flex-shrink:0;
   display:grid;
   place-items:center;
-  border-radius:17px;
+  border-radius:16px;
   color:#c2a1ff;
   background:#9b6bff18;
 }
-.mw-rank-icon img { width:100%; height:100%; object-fit:contain; }
-.mw-valorant-info { position:relative; z-index:1; }
-.mw-valorant-info small { color:#a99acb; font-size:9px; letter-spacing:1.5px; }
-.mw-valorant-info h3 { margin:6px 0; font-size:24px; }
-.mw-valorant-info span {
+
+.mw-rank-icon img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.mw-valorant>div:nth-child(2) {
+  position:relative;
+  z-index:1;
+}
+
+.mw-valorant small {
+  color:#a99acb;
+  font-size:8px;
+  letter-spacing:1.5px;
+}
+
+.mw-valorant h3 { margin:5px 0; font-size:23px; }
+
+.mw-valorant span {
   display:flex;
   align-items:center;
   gap:7px;
   color:#aaa8c2;
-  font-size:11px;
+  font-size:10px;
 }
-.mw-rank-watermark {
+
+.mw-rank-v {
   position:absolute;
   right:20px;
   color:#ffffff08;
@@ -1179,233 +1680,541 @@ const styles = `
   font-weight:1000;
 }
 
-/* BADGES */
+/* BADGES AND REWARDS */
+
 .mw-badges {
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:10px;
 }
-.mw-badge {
+
+.mw-badges article {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:9px;
-  padding:18px 10px;
-  border:1px solid #ffffff13;
-  border-radius:14px;
-  background:#ffffff05;
-  text-align:center;
-}
-.mw-badge-icon {
-  width:48px;
-  height:48px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  color:#bba0ff;
-  background:#9b6bff18;
-}
-.mw-badge strong { font-size:12px; }
-.mw-badge span { min-height:28px; color:var(--muted); font-size:10px; }
-.mw-badge small { color:#b99aff; font-size:8px; font-weight:950; letter-spacing:1px; }
-.mw-badge.locked { opacity:.4; filter:grayscale(.8); }
-.mw-badge.unlocked { border-color:#a77aff44; background:#9b6bff0c; }
-
-/* REWARDS */
-.mw-rewards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
-.mw-reward {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  min-width:0;
-  padding:14px;
+  gap:8px;
+  padding:16px 9px;
   border:1px solid #ffffff13;
   border-radius:13px;
   background:#ffffff05;
+  text-align:center;
 }
-.mw-reward.unlocked { border-color:#a77aff55; background:#9b6bff0d; }
-.mw-reward.locked { opacity:.5; }
+
+.mw-badges article>div {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:#bba0ff;
+  background:#9b6bff18;
+}
+
+.mw-badges strong { font-size:11px; }
+.mw-badges span { min-height:25px; color:#a5a0b9; font-size:9px; }
+.mw-badges small { color:#b99aff; font-size:8px; font-weight:950; letter-spacing:1px; }
+.mw-badges .locked { opacity:.4; filter:grayscale(.8); }
+.mw-badges .unlocked { border-color:#a77aff44; background:#9b6bff0c; }
+
+.mw-rewards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.mw-rewards article {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+  padding:13px;
+  border:1px solid #ffffff13;
+  border-radius:12px;
+  background:#ffffff05;
+}
+
+.mw-rewards article.unlocked {
+  border-color:#a77aff55;
+  background:#9b6bff0d;
+}
+
+.mw-rewards article.locked { opacity:.5; }
+
 .mw-reward-icon {
-  width:42px;
-  height:42px;
+  width:40px;
+  height:40px;
   flex-shrink:0;
   display:grid;
   place-items:center;
-  border-radius:12px;
+  border-radius:11px;
   color:#c2a0ff;
   background:#9b6bff19;
 }
-.mw-reward>div:nth-child(2) { display:flex; flex:1; flex-direction:column; gap:5px; min-width:0; }
-.mw-reward strong { font-size:11px; }
-.mw-reward span { color:var(--muted); font-size:10px; }
-.mw-reward small { color:#b99aff; font-size:9px; font-weight:900; }
-.mw-reward-check { color:#a8e7c1; flex-shrink:0; }
 
-/* HISTORY */
+.mw-rewards article>div:nth-child(2) {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.mw-rewards strong { font-size:10px; }
+.mw-rewards span { color:#a5a0b9; font-size:9px; }
+.mw-rewards small { color:#b99aff; font-size:8px; font-weight:900; }
+.mw-rewards article>svg { flex-shrink:0; color:#a8e7c1; }
+
+/* ARCADE */
+
 .mw-empty,.mw-state {
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:12px;
-  min-height:190px;
-  padding:25px;
-  border-radius:14px;
+  gap:11px;
+  min-height:180px;
+  padding:24px;
+  border-radius:13px;
   color:#b99aff;
   background:#ffffff05;
   text-align:center;
 }
-.mw-empty h3,.mw-state h1 { margin:0; color:var(--text); }
-.mw-empty p,.mw-state p { color:var(--muted); font-size:12px; }
-.mw-empty a,.mw-state a {
-  color:#c5a5ff;
-  font-size:12px;
-  font-weight:850;
-  text-decoration:none;
+
+.mw-empty h3,.mw-state h1 { margin:0; color:#f5efff; }
+.mw-empty p,.mw-state p { color:#a5a0b9; font-size:11px; }
+.mw-empty a,.mw-state a { color:#c5a5ff; font-size:11px; font-weight:850; text-decoration:none; }
+
+.mw-score-list {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
 }
-.mw-score-list { display:flex; flex-direction:column; gap:10px; }
-.mw-score {
+
+.mw-score-list article {
   display:flex;
   align-items:center;
-  gap:13px;
-  padding:13px;
+  gap:12px;
+  padding:12px;
   border:1px solid #ffffff10;
-  border-radius:12px;
+  border-radius:11px;
   background:#ffffff05;
 }
+
 .mw-score-icon {
-  width:42px;
-  height:42px;
+  width:40px;
+  height:40px;
   display:grid;
   place-items:center;
   border-radius:11px;
   color:#b99aff;
   background:#9b6bff18;
 }
-.mw-score-info { display:flex; flex:1; flex-direction:column; gap:5px; min-width:0; }
-.mw-score-info strong { font-size:12px; }
-.mw-score-info span { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:10px; }
-.mw-points { color:#c5a5ff; font-size:12px; white-space:nowrap; }
 
-/* EDIT PROFILE */
-.mw-edit { display:flex; flex-direction:column; gap:10px; }
-.mw-edit label { margin-top:8px; color:#c1a4ff; font-size:12px; font-weight:850; }
-.mw-edit textarea {
-  width:100%;
-  min-height:95px;
-  padding:13px;
-  border:1px solid #ffffff1c;
-  border-radius:11px;
-  color:var(--text);
-  background:#0c1020;
-  font:inherit;
-  resize:vertical;
+.mw-score-list article>div:nth-child(2) {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
 }
-.mw-character-count { align-self:flex-end; color:var(--muted); font-size:10px; }
+
+.mw-score-list strong { font-size:11px; }
+
+.mw-score-list span {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#a5a0b9;
+  font-size:9px;
+}
+
+.mw-score-list b {
+  color:#c5a5ff;
+  font-size:11px;
+  white-space:nowrap;
+}
+
+/* EDITOR */
+
+.mw-editor {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.mw-editor label {
+  margin-top:7px;
+  color:#c1a4ff;
+  font-size:11px;
+  font-weight:850;
+}
+
 .mw-avatar-editor {
   display:flex;
   align-items:center;
-  gap:17px;
-  padding:16px;
+  gap:15px;
+  padding:14px;
   border:1px solid #ffffff13;
-  border-radius:14px;
+  border-radius:13px;
   background:#ffffff05;
 }
+
 .mw-avatar-preview {
-  width:75px;
-  height:75px;
+  width:68px;
+  height:68px;
   flex-shrink:0;
   display:grid;
   place-items:center;
   overflow:hidden;
   border:2px solid #a77aff;
-  border-radius:19px;
+  border-radius:17px;
   color:#c3a1ff;
   background:#201b38;
 }
-.mw-avatar-preview img { width:100%; height:100%; object-fit:cover; }
-.mw-avatar-controls { display:flex; flex-direction:column; align-items:flex-start; gap:7px; }
-.mw-avatar-controls strong { font-size:13px; }
-.mw-avatar-controls span { color:var(--muted); font-size:10px; }
-.mw-button-secondary,.mw-save-button {
+
+.mw-avatar-preview img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.mw-avatar-editor>div:last-child {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:7px;
+}
+
+.mw-avatar-editor strong { font-size:12px; }
+.mw-avatar-editor span { color:#a5a0b9; font-size:9px; }
+
+.mw-avatar-editor button,.mw-save {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  padding:11px 15px;
+  gap:7px;
+  padding:10px 13px;
   border:1px solid #a77aff66;
-  border-radius:10px;
+  border-radius:9px;
   color:white;
   background:#7048bd;
-  font-size:11px;
+  font-size:10px;
   font-weight:900;
   cursor:pointer;
 }
-.mw-button-secondary:disabled,.mw-save-button:disabled { opacity:.55; cursor:wait; }
-.mw-rank-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; }
-.mw-rank-choice {
+
+/* BANNIÈRE PERSONNALISÉE */
+
+.mw-banner-editor {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:15px;
+  border:1px solid #a77aff45;
+  border-radius:14px;
+  background:linear-gradient(135deg,#9b6bff0c,#ffffff05);
+}
+
+.mw-banner-editor-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.mw-banner-editor-heading>div {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.mw-banner-editor-heading strong {
+  color:#f4eaff;
+  font-size:13px;
+}
+
+.mw-banner-editor-heading span {
+  color:#aaa0bd;
+  font-size:9px;
+}
+
+.mw-ultra-tag {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+  padding:7px 9px;
+  border:1px solid #bc8cff77;
+  border-radius:20px;
+  color:#dfc5ff!important;
+  background:#9b6bff25;
+  font-size:9px!important;
+  font-weight:950;
+  letter-spacing:1px;
+}
+
+.mw-banner-editor-preview {
+  width:100%;
+  height:135px;
+  overflow:hidden;
+  border:1px solid #a77aff66;
+  border-radius:11px;
+  background:#171329;
+}
+
+.mw-banner-editor-preview img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.mw-banner-placeholder {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:#b99aff;
+  background:radial-gradient(circle at center,#a66bff18,transparent 65%);
+}
+
+.mw-banner-placeholder span {
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.mw-banner-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.mw-banner-actions button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:11px 14px;
+  border:1px solid #a77aff66;
+  border-radius:9px;
+  color:white;
+  background:#7048bd;
+  font-size:10px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.mw-banner-actions button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
+.mw-banner-actions .mw-banner-remove {
+  border-color:#ff8b9b55;
+  color:#ffb5c0;
+  background:#ff6b8312;
+}
+
+.mw-banner-hint {
+  color:#9288a7;
+  font-size:9px;
+}
+
+.mw-banner-locked {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  border:1px solid #a77aff30;
+  border-radius:10px;
+  color:#d5b9ff;
+  background:#9b6bff12;
+}
+
+.mw-banner-locked>div {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.mw-banner-locked strong {
+  color:#e5d4ff;
+  font-size:10px;
+}
+
+.mw-banner-locked span {
+  color:#aaa0bd;
+  font-size:9px;
+}
+
+.mw-editor textarea {
+  width:100%;
+  min-height:90px;
+  padding:12px;
+  border:1px solid #ffffff1c;
+  border-radius:10px;
+  color:white;
+  background:#0c1020;
+  font:inherit;
+  font-size:12px;
+  resize:vertical;
+}
+
+.mw-character-count {
+  align-self:flex-end;
+  color:#a5a0b9;
+  font-size:9px;
+}
+
+.mw-rank-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+
+.mw-rank-grid button {
   position:relative;
   min-width:0;
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:7px;
-  padding:10px 4px;
+  gap:6px;
+  padding:9px 3px;
   border:1px solid #ffffff17;
-  border-radius:11px;
+  border-radius:10px;
   color:#aaa7c0;
   background:#0d1121;
   cursor:pointer;
 }
-.mw-rank-choice:hover,.mw-rank-choice.selected {
+
+.mw-rank-grid button.selected {
   border-color:#b28aff;
   color:#d6c1ff;
   background:#9b6bff18;
 }
-.mw-rank-choice div { width:48px; height:48px; display:grid; place-items:center; }
-.mw-rank-choice img { width:100%; height:100%; object-fit:contain; }
-.mw-rank-choice span { font-size:10px; font-weight:800; text-align:center; }
-.mw-rank-choice>svg:last-child { position:absolute; top:4px; right:4px; }
-.mw-platforms { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+.mw-rank-grid img {
+  width:43px;
+  height:43px;
+  object-fit:contain;
+}
+
+.mw-rank-grid span {
+  font-size:9px;
+  font-weight:800;
+  text-align:center;
+}
+
+.mw-rank-grid button>svg:last-child {
+  position:absolute;
+  top:3px;
+  right:3px;
+}
+
+.mw-platforms {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
 .mw-platforms button {
   display:flex;
   align-items:center;
   justify-content:center;
   gap:8px;
-  padding:14px;
+  padding:13px;
   border:1px solid #ffffff17;
-  border-radius:11px;
+  border-radius:10px;
   color:#aaa7c0;
   background:#0d1121;
   cursor:pointer;
 }
-.mw-platforms button.selected { border-color:#b28aff; color:#d6c1ff; background:#9b6bff18; }
-.mw-save-button { width:100%; margin-top:12px; padding:14px; }
-.mw-error { color:#ff9b9b; font-size:12px; overflow-wrap:anywhere; }
 
-/* FOOTER */
-.mw-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
-.mw-actions a:hover,.mw-settings:hover { border-color:#a77aff; color:white; }
+.mw-platforms button.selected {
+  border-color:#b28aff;
+  color:#d6c1ff;
+  background:#9b6bff18;
+}
+
+.mw-save {
+  width:100%;
+  margin-top:10px;
+  padding:13px;
+}
+
+.mw-save:disabled,.mw-avatar-editor button:disabled {
+  opacity:.5;
+  cursor:wait;
+}
+
+.mw-error {
+  color:#ff9b9b;
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.mw-bottom-nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:24px;
+}
+
+.mw-settings:hover,.mw-bottom-nav a:hover {
+  border-color:#a77aff;
+  color:white;
+}
+
 .mw-spin { animation:mw-rotate 1s linear infinite; }
-@keyframes mw-rotate { to { transform:rotate(360deg); } }
 
-@media(max-width:650px) {
-  .mw-profile { padding:22px 4% 65px; }
-  .mw-player-card { padding:17px; }
-  .mw-card-content { align-items:flex-start; gap:15px; }
-  .mw-player-avatar { width:82px; height:82px; border-radius:19px; }
-  .mw-player-avatar img { border-radius:17px; }
-  .mw-player-details h1 { font-size:24px; }
-  .mw-card-footer { gap:8px; }
-  .mw-card-footer strong { font-size:11px; }
-  .mw-card-footer small { font-size:8px; }
-  .mw-quick-stats { grid-template-columns:1fr; }
-  .mw-quick-stats article { padding:13px; }
-  .mw-section,.mw-xp-card { padding:17px; }
+@keyframes mw-rotate {
+  to { transform:rotate(360deg); }
+}
+
+@keyframes mw-particles {
+  to { transform:rotate(360deg); }
+}
+
+@keyframes mw-glow {
+  from { filter:drop-shadow(0 0 5px var(--mw-effect)); }
+  to { filter:drop-shadow(0 0 17px var(--mw-effect)); }
+}
+
+@keyframes mw-shine {
+  50% { filter:brightness(1.4); }
+}
+
+@media(max-width:700px) {
+  .mw-profile { padding:20px 4% 60px; }
+
+  .mw-identity-content {
+    flex-wrap:wrap;
+    gap:13px;
+    padding:0 15px 18px;
+  }
+
+  .mw-avatar-wrap { width:88px; height:88px; }
+  .mw-avatar-frame { width:80px; height:80px; border-radius:21px; }
+  .mw-identity-info { padding-top:38px; }
+  .mw-identity-info h1 { font-size:23px; }
+  .mw-identity-level { margin-left:auto; }
+  .mw-cover { height:125px; }
+  .mw-cover-title { font-size:17px; }
+  .mw-equipped-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mw-stat-grid { grid-template-columns:1fr; }
+  .mw-stat-grid article { padding:12px; }
+  .mw-panel { padding:16px; }
   .mw-rewards { grid-template-columns:1fr; }
   .mw-rank-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .mw-xp-numbers { align-items:flex-start; flex-direction:column; }
-  .mw-xp-numbers span { font-size:10px; }
-  .mw-card-season { font-size:8px; }
+  .mw-xp-line { align-items:flex-start; flex-direction:column; }
+}
+
+@media(max-width:390px) {
+  .mw-identity-level { display:none; }
+  .mw-identity-info { flex-basis:100%; padding-top:12px; }
+  .mw-cover { height:110px; }
+  .mw-banner-editor-heading { align-items:flex-start; }
 }
 `

@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import {
   ArrowLeft, MessageCircle, Send, RefreshCw,
-  Users, Trash2, MessagesSquare, Sparkles,
-  Snowflake
+  Users, Trash2, MessagesSquare, Sparkles
 } from 'lucide-react'
 
 const discordUrl = 'https://discord.gg/xgNwcyFWp'
@@ -140,23 +139,23 @@ export default function CommunityDiscussions() {
     <main className="mw-subpage">
       <style>{`
         .mw-subpage {
-          --noel-bg: #091426;
-          --noel-panel: #172641;
-          --noel-panel-light: #20314C;
-          --noel-red: #A52D3A;
-          --noel-red-dark: #76212D;
-          --noel-gold: #D6AD59;
-          --noel-ivory: #F4EFE4;
-          --noel-muted: #C0B9AE;
-          --noel-border: rgba(214,173,89,.25);
+          --sub-bg: #08060D;
+          --sub-deep: #100B18;
+          --sub-panel: #171020;
+          --sub-panel-light: #21152E;
+          --sub-purple: #A855F7;
+          --sub-pink: #E879F9;
+          --sub-text: #F7F0FF;
+          --sub-muted: #B9A9C9;
+          --sub-border: rgba(168,85,247,.22);
 
           min-height: 100vh;
           padding: 125px 7% 90px;
-          color: var(--noel-ivory);
+          color: var(--sub-text);
           background:
-            radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.15), transparent 42%),
-            radial-gradient(ellipse at 100% 80%, rgba(214,173,89,.07), transparent 35%),
-            linear-gradient(145deg, #101B32, #091426 65%, #070F1D);
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 42%),
+            radial-gradient(ellipse at 100% 80%, rgba(232,121,249,.07), transparent 35%),
+            #08060D;
         }
 
         .mw-subpage * {
@@ -172,14 +171,14 @@ export default function CommunityDiscussions() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: var(--noel-gold);
+          color: var(--sub-pink);
           text-decoration: none;
           margin-bottom: 30px;
           transition: .2s;
         }
 
         .sub-back:hover {
-          color: var(--noel-ivory);
+          color: var(--sub-text);
           transform: translateX(-4px);
         }
 
@@ -188,20 +187,20 @@ export default function CommunityDiscussions() {
           overflow: hidden;
           padding: 48px;
           border-radius: 26px;
-          border: 1px solid var(--noel-border);
+          border: 1px solid var(--sub-border);
           background:
-            radial-gradient(circle at 90% 10%, rgba(214,173,89,.12), transparent 35%),
-            linear-gradient(125deg, #20314C, #172641 65%, #351D2A);
-          box-shadow: 0 20px 55px rgba(0,0,0,.2);
+            radial-gradient(circle at 90% 10%, rgba(232,121,249,.12), transparent 35%),
+            linear-gradient(125deg, #21152E, #171020 65%, #100B18);
+          box-shadow: 0 20px 55px rgba(0,0,0,.25);
         }
 
         .sub-hero::after {
-          content: '❄';
+          content: '✦';
           position: absolute;
           right: 45px;
           top: 28px;
           font-size: 85px;
-          color: rgba(214,173,89,.12);
+          color: rgba(232,121,249,.12);
           pointer-events: none;
         }
 
@@ -209,7 +208,7 @@ export default function CommunityDiscussions() {
           display: flex;
           align-items: center;
           gap: 9px;
-          color: var(--noel-gold);
+          color: var(--sub-pink);
           font-size: 12px;
           letter-spacing: 3px;
           font-weight: 900;
@@ -219,14 +218,15 @@ export default function CommunityDiscussions() {
           font-size: clamp(34px, 6vw, 58px);
           margin: 18px 0;
           letter-spacing: -1.5px;
+          color: var(--sub-text);
         }
 
         .sub-hero h1 span {
-          color: var(--noel-gold);
+          color: var(--sub-pink);
         }
 
         .sub-hero p {
-          color: var(--noel-muted);
+          color: var(--sub-muted);
           line-height: 1.8;
           max-width: 650px;
         }
@@ -238,29 +238,30 @@ export default function CommunityDiscussions() {
           gap: 9px;
           margin-top: 18px;
           padding: 13px 20px;
-          background: linear-gradient(135deg, var(--noel-red), var(--noel-red-dark));
-          color: var(--noel-ivory);
-          border: 1px solid rgba(214,173,89,.35);
+          background: linear-gradient(135deg, var(--sub-purple), #7E36C9);
+          color: white;
+          border: 1px solid rgba(232,121,249,.35);
           border-radius: 11px;
           text-decoration: none;
           font-weight: 800;
           transition: .2s;
-          box-shadow: 0 6px 20px rgba(118,33,45,.2);
+          box-shadow: 0 6px 20px rgba(168,85,247,.15);
         }
 
         .sub-button:hover {
           transform: translateY(-3px);
-          box-shadow: 0 10px 25px rgba(165,45,58,.25);
-          border-color: var(--noel-gold);
+          background: linear-gradient(135deg, #C084FC, var(--sub-pink));
+          color: #100B18;
+          box-shadow: 0 10px 25px rgba(168,85,247,.25);
         }
 
         .sub-panel {
           margin-top: 28px;
           padding: 28px;
-          border: 1px solid var(--noel-border);
-          background: linear-gradient(145deg, #172641, #111E34);
+          border: 1px solid var(--sub-border);
+          background: linear-gradient(145deg, #21152E, #171020);
           border-radius: 19px;
-          box-shadow: 0 12px 35px rgba(0,0,0,.15);
+          box-shadow: 0 12px 35px rgba(0,0,0,.2);
         }
 
         .sub-panel h2,
@@ -269,12 +270,12 @@ export default function CommunityDiscussions() {
           align-items: center;
           gap: 10px;
           margin: 0 0 20px;
-          color: var(--noel-ivory);
+          color: var(--sub-text);
         }
 
         .sub-panel h2 svg,
         .sub-posts h2 svg {
-          color: var(--noel-gold);
+          color: var(--sub-purple);
         }
 
         .sub-form {
@@ -287,9 +288,9 @@ export default function CommunityDiscussions() {
           min-height: 115px;
           resize: vertical;
           padding: 16px;
-          color: var(--noel-ivory);
-          background: #0B1628;
-          border: 1px solid rgba(214,173,89,.25);
+          color: var(--sub-text);
+          background: #100B18;
+          border: 1px solid var(--sub-border);
           border-radius: 12px;
           font: inherit;
           outline: none;
@@ -297,12 +298,12 @@ export default function CommunityDiscussions() {
         }
 
         .sub-form textarea::placeholder {
-          color: #8F8A80;
+          color: #9483A6;
         }
 
         .sub-form textarea:focus {
-          border-color: var(--noel-gold);
-          box-shadow: 0 0 0 3px rgba(214,173,89,.08);
+          border-color: var(--sub-purple);
+          box-shadow: 0 0 0 3px rgba(168,85,247,.12);
         }
 
         .sub-form button {
@@ -311,10 +312,10 @@ export default function CommunityDiscussions() {
           align-items: center;
           gap: 9px;
           padding: 12px 20px;
-          border: 1px solid rgba(214,173,89,.35);
+          border: 1px solid rgba(232,121,249,.35);
           border-radius: 10px;
-          background: linear-gradient(135deg, var(--noel-red), var(--noel-red-dark));
-          color: var(--noel-ivory);
+          background: linear-gradient(135deg, var(--sub-purple), #7E36C9);
+          color: white;
           font-weight: 800;
           cursor: pointer;
           transition: .2s;
@@ -322,7 +323,8 @@ export default function CommunityDiscussions() {
 
         .sub-form button:hover:not(:disabled) {
           transform: translateY(-2px);
-          border-color: var(--noel-gold);
+          background: linear-gradient(135deg, #C084FC, var(--sub-pink));
+          color: #100B18;
         }
 
         .sub-form button:disabled {
@@ -331,12 +333,12 @@ export default function CommunityDiscussions() {
         }
 
         .sub-hint {
-          color: var(--noel-muted);
+          color: var(--sub-muted);
           font-size: 12px;
         }
 
         .sub-error {
-          color: #F2A5A5;
+          color: #F0A0B5;
           font-size: 13px;
         }
 
@@ -347,14 +349,14 @@ export default function CommunityDiscussions() {
         .sub-post {
           padding: 22px;
           margin-top: 14px;
-          background: linear-gradient(145deg, #172641, #111E34);
-          border: 1px solid var(--noel-border);
+          background: linear-gradient(145deg, #21152E, #171020);
+          border: 1px solid var(--sub-border);
           border-radius: 16px;
           transition: .2s;
         }
 
         .sub-post:hover {
-          border-color: rgba(214,173,89,.5);
+          border-color: rgba(168,85,247,.5);
           transform: translateY(-2px);
         }
 
@@ -367,19 +369,19 @@ export default function CommunityDiscussions() {
 
         .sub-post-name {
           font-weight: 900;
-          color: var(--noel-gold);
+          color: var(--sub-pink);
         }
 
         .sub-post-date {
           font-size: 12px;
-          color: var(--noel-muted);
+          color: var(--sub-muted);
         }
 
         .sub-post p {
           white-space: pre-wrap;
           overflow-wrap: anywhere;
           line-height: 1.7;
-          color: var(--noel-ivory);
+          color: var(--sub-text);
           margin: 15px 0 0;
         }
 
@@ -389,31 +391,31 @@ export default function CommunityDiscussions() {
           gap: 6px;
           border: 0;
           background: transparent;
-          color: #D98C8C;
+          color: #E99AAA;
           cursor: pointer;
           transition: .2s;
         }
 
         .sub-delete:hover {
-          color: #FFB6B6;
+          color: #FFB6D2;
         }
 
         .sub-empty {
           padding: 32px;
           margin-top: 18px;
-          border: 1px dashed rgba(214,173,89,.4);
+          border: 1px dashed rgba(168,85,247,.35);
           border-radius: 17px;
           text-align: center;
-          color: var(--noel-muted);
-          background: rgba(23,38,65,.5);
+          color: var(--sub-muted);
+          background: rgba(23,16,32,.65);
         }
 
         .sub-empty svg {
-          color: var(--noel-gold);
+          color: var(--sub-pink);
         }
 
         .sub-empty h3 {
-          color: var(--noel-ivory);
+          color: var(--sub-text);
         }
 
         @media(max-width:700px) {
@@ -439,6 +441,15 @@ export default function CommunityDiscussions() {
             padding: 22px;
           }
         }
+
+        @media(prefers-reduced-motion: reduce) {
+          .mw-subpage *,
+          .mw-subpage *::before,
+          .mw-subpage *::after {
+            transition: none !important;
+            animation: none !important;
+          }
+        }
       `}</style>
 
       <div className="sub-container">
@@ -450,7 +461,7 @@ export default function CommunityDiscussions() {
 
         <section className="sub-hero">
           <div className="sub-kicker">
-            <Snowflake size={15} />
+            <MessagesSquare size={15} />
             MIMI WORLD · LE COIN PAPOTE
             <Sparkles size={15} />
           </div>
@@ -504,7 +515,7 @@ export default function CommunityDiscussions() {
             </form>
           ) : (
             <>
-              <p style={{ color: '#C0B9AE', lineHeight: 1.7 }}>
+              <p style={{ color: '#B9A9C9', lineHeight: 1.7 }}>
                 Connecte-toi pour écrire un message et participer aux discussions.
               </p>
 

@@ -3,502 +3,704 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import {
-  Crown, Sparkles, Check, Lock, Star,
-  Palette, Image, ShieldCheck, Snowflake,
-  ArrowLeft, RefreshCw
+  Crown, Sparkles, Check, Star, ShoppingBag,
+  Users, CalendarDays, Gift, Trophy,
+  ShieldCheck, LockKeyhole, ArrowRight,
+  Gamepad2, Medal, Gem
 } from 'lucide-react'
 
 const plans = [
   {
     id: 'plus',
     name: 'MIMI PLUS',
-    price: '2,99',
-    subtitle: 'Pour les membres qui veulent aller plus loin',
-    color: '#B9A2FF',
-    icon: Star,
-    benefits: [
-      'Badge Mimi Plus sur ton profil',
-      'Cadre de profil exclusif',
-      'Bannière personnalisée',
-      '2 thèmes de profil supplémentaires',
-      'Accès au salon Discord VIP'
+    price: '2,99 €',
+    description: 'Pour profiter pleinement de la communauté Mimi World.',
+    color: 'plus',
+    features: [
+      'Accès aux espaces VIP',
+      'Participation aux événements Premium',
+      'Récompense mensuelle',
+      'Bonus de Flocons chaque mois',
+      'Badge Mimi Plus',
+      'Avantages exclusifs sur le site'
     ]
   },
   {
     id: 'ultra',
     name: 'MIMI ULTRA',
-    price: '9,99',
-    subtitle: 'L’expérience Mimi World complète',
-    color: '#D6AD59',
-    icon: Crown,
-    popular: true,
-    benefits: [
+    price: '9,99 €',
+    description: 'Le niveau supérieur de l’expérience Mimi World.',
+    color: 'ultra',
+    features: [
       'Tous les avantages Mimi Plus',
-      'Badge ULTRA exclusif',
-      'Cadres de profil premium',
-      'Thèmes avancés',
-      'Bannière animée',
-      'Accès au salon Discord ULTRA',
-      'Cosmétiques exclusifs'
+      'Accès aux événements Ultra',
+      'Récompenses mensuelles améliorées',
+      'Bonus de Flocons supplémentaire',
+      'Statut Ultra exclusif',
+      'Accès anticipé aux nouveautés',
+      'Avantages VIP supplémentaires'
     ]
   }
 ]
 
+const benefits = [
+  {
+    icon: Users,
+    title: 'Espace VIP',
+    description: 'Retrouve les membres Premium dans des espaces réservés, pour discuter et partager tes parties.',
+    tag: 'COMMUNAUTÉ',
+    color: 'gold'
+  },
+  {
+    icon: CalendarDays,
+    title: 'Événements privés',
+    description: 'Participe à des soirées gaming, des défis communautaires et des événements réservés aux abonnés.',
+    tag: 'ÉVÉNEMENTS',
+    color: 'purple'
+  },
+  {
+    icon: Gift,
+    title: 'Récompenses mensuelles',
+    description: 'Retrouve chaque mois des récompenses à récupérer : Flocons, packs et surprises Mimi World.',
+    tag: 'RÉCOMPENSES',
+    color: 'red'
+  },
+  {
+    icon: Trophy,
+    title: 'Progression exclusive',
+    description: 'Profite d’avantages supplémentaires pour accompagner ton évolution sur Mimi World.',
+    tag: 'PROGRESSION',
+    color: 'gold'
+  }
+]
+
 export default function Premium() {
-  const [user, setUser] = useState(null)
   const [subscription, setSubscription] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [message, setMessage] = useState('')
 
   useEffect(() => {
-    loadPremium()
-  }, [])
+    let mounted = true
 
-  async function loadPremium() {
-    setLoading(true)
+    async function loadMembership() {
+      try {
+        const {
+          data: { user: currentUser }
+        } = await supabase.auth.getUser()
 
-    const { data: authData } = await supabase.auth.getUser()
-    const currentUser = authData.user
+        if (!mounted) return
 
-    setUser(currentUser)
+        if (currentUser) {
+          const { data, error } = await supabase
+            .from('member_subscriptions')
+            .select('plan, status, current_period_end')
+            .eq('user_id', currentUser.id)
+            .eq('status', 'active')
+            .limit(1)
+            .maybeSingle()
 
-    if (currentUser) {
-      const { data, error } = await supabase
-        .from('member_subscriptions')
-        .select('plan, status, current_period_end')
-        .eq('user_id', currentUser.id)
-        .maybeSingle()
-
-      if (error) {
-        setMessage('Impossible de charger ton abonnement.')
-      } else {
-        setSubscription(data)
+          if (!error && mounted) {
+            setSubscription(data)
+          }
+        }
+      } catch (error) {
+        console.error('Erreur Premium :', error)
+      } finally {
+        if (mounted) setLoading(false)
       }
     }
 
-    setLoading(false)
-  }
+    loadMembership()
 
-  function choosePlan(plan) {
-    if (!user) {
-      setMessage('Connecte-toi pour découvrir les abonnements.')
-      return
+    return () => {
+      mounted = false
     }
+  }, [])
 
-    setMessage(
-      `Le paiement de Mimi ${plan === 'plus' ? 'Plus' : 'Ultra'} sera bientôt disponible.`
-    )
-  }
+  const currentPlan = subscription?.plan || 'free'
+  const isPremium = ['plus', 'ultra'].includes(currentPlan)
 
-  const activeSubscription =
-    subscription &&
-    ['active', 'trialing'].includes(subscription.status)
+  const planLabel =
+    currentPlan === 'ultra'
+      ? 'Mimi Ultra'
+      : currentPlan === 'plus'
+        ? 'Mimi Plus'
+        : 'Membre gratuit'
 
   return (
     <main className="premium-page">
-      <style>{styles}</style>
+      <style>{`
+        .premium-page {
+          --p-bg: #08060D;
+          --p-panel: #171020;
+          --p-panel-light: #21152E;
+          --p-purple: #A855F7;
+          --p-pink: #E879F9;
+          --p-text: #F7F0FF;
+          --p-muted: #B9A9C9;
+          --p-border: rgba(168,85,247,.22);
 
-      <Link to="/" className="premium-back">
-        <ArrowLeft size={17} /> Retour à l'accueil
-      </Link>
+          min-height: 100vh;
+          padding: 55px 5% 90px;
+          color: var(--p-text);
+          background:
+            radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.19),transparent 43%),
+            radial-gradient(ellipse at 90% 40%,rgba(232,121,249,.08),transparent 38%),
+            var(--p-bg);
+        }
 
-      <header className="premium-hero">
-        <div className="premium-decoration">
-          <Snowflake />
-          <Sparkles />
-          <Snowflake />
-        </div>
+        .premium-page * {
+          box-sizing: border-box;
+        }
 
-        <span className="premium-eyebrow">
-          ✦ MIMI WORLD MEMBERSHIP ✦
-        </span>
+        .premium-container {
+          max-width: 1100px;
+          margin: auto;
+        }
 
-        <div className="premium-crown">
-          <Crown size={38} />
-        </div>
+        .premium-hero {
+          text-align: center;
+          margin-bottom: 40px;
+        }
 
-        <h1>Un peu plus de magie.</h1>
-        <p>
-          Découvre les abonnements Mimi World et personnalise
-          encore plus ton expérience communautaire.
-        </p>
+        .premium-eyebrow {
+          color: var(--p-pink);
+          font-size: 11px;
+          font-weight: 900;
+          letter-spacing: 3px;
+        }
 
-        {activeSubscription && (
-          <div className="premium-current">
-            <Check size={17} />
-            Ton abonnement actuel : Mimi {subscription.plan === 'plus' ? 'Plus' : 'Ultra'}
+        .premium-hero-icon {
+          width: 78px;
+          height: 78px;
+          margin: 20px auto;
+          display: grid;
+          place-items: center;
+          border-radius: 24px;
+          color: var(--p-pink);
+          background: linear-gradient(135deg,#59258B,#A855F7);
+          border: 1px solid rgba(232,121,249,.3);
+          box-shadow: 0 0 35px rgba(168,85,247,.2);
+        }
+
+        .premium-hero h1 {
+          font-size: clamp(35px,6vw,58px);
+          margin: 13px 0;
+          font-weight: 950;
+          letter-spacing: -2px;
+        }
+
+        .premium-hero p {
+          color: var(--p-muted);
+          line-height: 1.8;
+          max-width: 620px;
+          margin: auto;
+        }
+
+        .premium-status {
+          max-width: 650px;
+          margin: 30px auto 45px;
+          padding: 17px 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 15px;
+          border: 1px solid var(--p-border);
+          border-radius: 15px;
+          background: linear-gradient(110deg,rgba(168,85,247,.12),rgba(232,121,249,.04));
+        }
+
+        .premium-status-label {
+          color: var(--p-muted);
+          font-size: 11px;
+          margin-bottom: 5px;
+        }
+
+        .premium-status strong {
+          color: var(--p-text);
+          font-size: 15px;
+        }
+
+        .premium-status-icon {
+          color: var(--p-pink);
+        }
+
+        .premium-section-title {
+          text-align: center;
+          margin: 65px 0 28px;
+        }
+
+        .premium-section-title span {
+          color: var(--p-pink);
+          font-size: 10px;
+          font-weight: 900;
+          letter-spacing: 3px;
+        }
+
+        .premium-section-title h2 {
+          font-size: clamp(25px,4vw,36px);
+          margin: 10px 0;
+        }
+
+        .premium-section-title p {
+          color: var(--p-muted);
+          font-size: 13px;
+        }
+
+        .premium-benefits {
+          display: grid;
+          grid-template-columns: repeat(2,minmax(0,1fr));
+          gap: 17px;
+          margin: 30px 0 55px;
+        }
+
+        .premium-benefit {
+          padding: 24px;
+          border: 1px solid var(--p-border);
+          border-radius: 18px;
+          background: linear-gradient(145deg,var(--p-panel-light),var(--p-panel));
+          transition: .2s;
+        }
+
+        .premium-benefit:hover {
+          transform: translateY(-4px);
+          border-color: rgba(232,121,249,.5);
+          box-shadow: 0 12px 30px rgba(168,85,247,.08);
+        }
+
+        .premium-benefit-icon {
+          width: 47px;
+          height: 47px;
+          display: grid;
+          place-items: center;
+          border-radius: 14px;
+          color: var(--p-purple);
+          background: rgba(168,85,247,.13);
+          margin-bottom: 17px;
+        }
+
+        .premium-benefit.purple .premium-benefit-icon {
+          color: var(--p-pink);
+          background: rgba(232,121,249,.12);
+        }
+
+        .premium-benefit.red .premium-benefit-icon {
+          color: #E879F9;
+          background: rgba(232,121,249,.12);
+        }
+
+        .premium-benefit-tag {
+          color: var(--p-pink);
+          font-size: 9px;
+          font-weight: 900;
+          letter-spacing: 2px;
+        }
+
+        .premium-benefit h3 {
+          font-size: 19px;
+          margin: 9px 0;
+        }
+
+        .premium-benefit p {
+          color: var(--p-muted);
+          font-size: 13px;
+          line-height: 1.7;
+          margin: 0;
+        }
+
+        .premium-grid {
+          display: grid;
+          grid-template-columns: repeat(2,minmax(0,1fr));
+          gap: 24px;
+          max-width: 900px;
+          margin: 35px auto;
+        }
+
+        .premium-card {
+          padding: 30px;
+          border: 1px solid var(--p-border);
+          border-radius: 22px;
+          background: linear-gradient(145deg,#21152E,#120D1B);
+          box-shadow: 0 15px 40px rgba(0,0,0,.25);
+          transition: .25s;
+        }
+
+        .premium-card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(168,85,247,.5);
+        }
+
+        .premium-card.ultra {
+          border-color: rgba(232,121,249,.45);
+          background:
+            radial-gradient(circle at top right,rgba(232,121,249,.13),transparent 50%),
+            linear-gradient(145deg,#321B43,#171020);
+          box-shadow: 0 0 35px rgba(232,121,249,.08);
+        }
+
+        .premium-plan-icon {
+          width: 52px;
+          height: 52px;
+          display: grid;
+          place-items: center;
+          border-radius: 16px;
+          background: rgba(168,85,247,.15);
+          color: var(--p-purple);
+        }
+
+        .premium-card.ultra .premium-plan-icon {
+          color: var(--p-pink);
+          background: rgba(232,121,249,.15);
+        }
+
+        .premium-card h3 {
+          margin: 20px 0 5px;
+          font-size: 23px;
+        }
+
+        .premium-description {
+          min-height: 42px;
+          color: var(--p-muted);
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        .premium-price {
+          margin: 20px 0;
+          font-size: 38px;
+          font-weight: 950;
+        }
+
+        .premium-price small {
+          font-size: 13px;
+          color: var(--p-muted);
+          font-weight: 500;
+        }
+
+        .premium-features {
+          display: grid;
+          gap: 14px;
+          padding: 20px 0 25px;
+          border-top: 1px solid rgba(168,85,247,.18);
+        }
+
+        .premium-feature {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          color: #E9DDF5;
+          font-size: 13px;
+          line-height: 1.5;
+        }
+
+        .premium-feature svg {
+          color: var(--p-purple);
+          flex-shrink: 0;
+        }
+
+        .premium-card.ultra .premium-feature svg {
+          color: var(--p-pink);
+        }
+
+        .premium-button {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 9px;
+          width: 100%;
+          padding: 14px;
+          border: 1px solid transparent;
+          border-radius: 11px;
+          color: white;
+          background: linear-gradient(110deg,#8B3BD0,#A855F7);
+          font-weight: 900;
+          text-decoration: none;
+          cursor: pointer;
+          transition: .2s;
+        }
+
+        .premium-button:hover {
+          filter: brightness(1.15);
+          transform: translateY(-2px);
+          box-shadow: 0 8px 22px rgba(168,85,247,.2);
+        }
+
+        .premium-card.ultra .premium-button {
+          background: linear-gradient(110deg,#B34DE0,#E879F9);
+        }
+
+        .premium-button.current {
+          color: var(--p-pink);
+          background: rgba(232,121,249,.09);
+          border: 1px solid rgba(232,121,249,.3);
+          cursor: default;
+        }
+
+        .premium-button.current:hover {
+          transform: none;
+          box-shadow: none;
+          filter: none;
+        }
+
+        .premium-links {
+          display: grid;
+          grid-template-columns: repeat(3,minmax(0,1fr));
+          gap: 14px;
+          margin: 35px 0;
+        }
+
+        .premium-link {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          padding: 17px 12px;
+          border: 1px solid var(--p-border);
+          border-radius: 13px;
+          color: #E9DDF5;
+          background: rgba(255,255,255,.025);
+          text-decoration: none;
+          font-size: 12px;
+          font-weight: 800;
+          transition: .2s;
+        }
+
+        .premium-link:hover {
+          border-color: var(--p-pink);
+          color: var(--p-pink);
+          background: rgba(168,85,247,.08);
+          transform: translateY(-2px);
+        }
+
+        .premium-link.rewards-link {
+          border-color: rgba(232,121,249,.4);
+          background: linear-gradient(135deg,rgba(232,121,249,.12),rgba(168,85,247,.08));
+          color: var(--p-pink);
+        }
+
+        .premium-link.rewards-link:hover {
+          background: rgba(232,121,249,.16);
+          box-shadow: 0 0 22px rgba(232,121,249,.1);
+        }
+
+        .premium-note {
+          text-align: center;
+          color: #9586A5;
+          font-size: 11px;
+          line-height: 1.8;
+          margin-top: 35px;
+        }
+
+        @media(max-width:700px) {
+          .premium-grid,
+          .premium-benefits {
+            grid-template-columns: 1fr;
+          }
+
+          .premium-links {
+            grid-template-columns: 1fr;
+          }
+
+          .premium-status {
+            align-items: flex-start;
+          }
+
+          .premium-card {
+            padding: 24px;
+          }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+          .premium-page *,
+          .premium-page *::before,
+          .premium-page *::after {
+            animation-duration: .01ms!important;
+            transition-duration: .01ms!important;
+          }
+        }
+      `}</style>
+
+      <div className="premium-container">
+        <header className="premium-hero">
+          <div className="premium-eyebrow">
+            ✦ MIMI WORLD MEMBERSHIP ✦
           </div>
-        )}
-      </header>
 
-      {loading ? (
-        <div className="premium-loading">
-          <RefreshCw className="premium-spin" />
-          Chargement...
-        </div>
-      ) : (
-        <>
-          <section className="premium-plans">
-            {plans.map(plan => {
-              const Icon = plan.icon
-              const isCurrent =
-                activeSubscription && subscription.plan === plan.id
+          <div className="premium-hero-icon">
+            <Crown size={38} />
+          </div>
+
+          <h1>Bien plus que Premium.</h1>
+
+          <p>
+            Rejoins les membres privilégiés de Mimi World.
+            Profite d’événements exclusifs, de récompenses
+            et d’avantages sur toute la communauté.
+          </p>
+        </header>
+
+        <section className="premium-status">
+          <div>
+            <div className="premium-status-label">
+              TON ABONNEMENT
+            </div>
+
+            <strong>
+              {loading ? 'Chargement...' : planLabel}
+            </strong>
+
+            {subscription?.current_period_end && (
+              <div className="premium-status-label" style={{ marginTop: 6 }}>
+                Fin de période :{' '}
+                {new Date(subscription.current_period_end).toLocaleDateString('fr-FR')}
+              </div>
+            )}
+          </div>
+
+          <div className="premium-status-icon">
+            {isPremium ? <Crown size={30} /> : <LockKeyhole size={27} />}
+          </div>
+        </section>
+
+        <section>
+          <div className="premium-section-title">
+            <span>TES AVANTAGES</span>
+            <h2>Un abonnement qui sert vraiment</h2>
+            <p>Des avantages pour jouer, participer et profiter de Mimi World.</p>
+          </div>
+
+          <div className="premium-benefits">
+            {benefits.map((benefit) => {
+              const Icon = benefit.icon
 
               return (
-                <article
-                  key={plan.id}
-                  className={`premium-card ${plan.popular ? 'premium-featured' : ''}`}
-                  style={{ '--plan-color': plan.color }}
-                >
-                  {plan.popular && (
-                    <div className="premium-popular">
-                      <Sparkles size={13} /> LE PLUS COMPLET
-                    </div>
-                  )}
+                <article className={`premium-benefit ${benefit.color}`} key={benefit.title}>
+                  <div className="premium-benefit-icon">
+                    <Icon size={24} />
+                  </div>
+                  <span className="premium-benefit-tag">{benefit.tag}</span>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.description}</p>
+                </article>
+              )
+            })}
+          </div>
+        </section>
 
+        <section>
+          <div className="premium-section-title">
+            <span>CHOISIS TON NIVEAU</span>
+            <h2>Quel membre Mimi World veux-tu être ?</h2>
+            <p>Deux abonnements, avec des avantages différents.</p>
+          </div>
+
+          <div className="premium-grid">
+            {plans.map(plan => {
+              const isCurrent = currentPlan === plan.id
+              const Icon = plan.id === 'plus' ? Star : Crown
+
+              return (
+                <article className={`premium-card ${plan.color}`} key={plan.id}>
                   <div className="premium-plan-icon">
-                    <Icon size={28} />
+                    <Icon size={26} />
                   </div>
 
-                  <span className="premium-plan-label">
-                    MEMBERSHIP
-                  </span>
-
-                  <h2>{plan.name}</h2>
-                  <p className="premium-subtitle">{plan.subtitle}</p>
+                  <h3>{plan.name}</h3>
+                  <p className="premium-description">{plan.description}</p>
 
                   <div className="premium-price">
-                    <strong>{plan.price} €</strong>
-                    <span>/ mois</span>
+                    {plan.price}
+                    <small> / mois</small>
                   </div>
 
-                  <div className="premium-divider" />
-
-                  <div className="premium-benefits">
-                    {plan.benefits.map(benefit => (
-                      <div key={benefit}>
-                        <Check size={16} />
-                        <span>{benefit}</span>
+                  <div className="premium-features">
+                    {plan.features.map(feature => (
+                      <div className="premium-feature" key={feature}>
+                        <Check size={17} />
+                        <span>{feature}</span>
                       </div>
                     ))}
                   </div>
 
-                  <button
-                    className="premium-button"
-                    onClick={() => choosePlan(plan.id)}
-                    disabled={Boolean(isCurrent)}
-                  >
-                    {isCurrent ? (
-                      <><Check size={17} /> Abonnement actuel</>
-                    ) : (
-                      <>Découvrir {plan.name} <Sparkles size={16} /></>
-                    )}
-                  </button>
-
-                  <small className="premium-secure">
-                    <Lock size={12} /> Paiement bientôt disponible
-                  </small>
+                  {isCurrent ? (
+                    <div className="premium-button current">
+                      <ShieldCheck size={17} />
+                      Ton abonnement actuel
+                    </div>
+                  ) : (
+                    <button
+                      className="premium-button"
+                      onClick={() => {
+                        alert('Le paiement sera activé après la configuration du système de paiement Mimi World.')
+                      }}
+                    >
+                      <Sparkles size={17} />
+                      Choisir {plan.name}
+                    </button>
+                  )}
                 </article>
               )
             })}
-          </section>
+          </div>
+        </section>
 
-          {message && (
-            <div className="premium-message">
-              {message}
-            </div>
-          )}
-        </>
-      )}
+        <section>
+          <div className="premium-section-title">
+            <span>TON ESPACE MEMBRE</span>
+            <h2>Profite de Mimi World</h2>
+            <p>Accède rapidement à tes récompenses et aux activités du site.</p>
+          </div>
 
-      <section className="premium-note">
-        <ShieldCheck size={23} />
-        <div>
-          <strong>La Mimi World reste accessible à tous.</strong>
-          <p>
-            Les fonctionnalités gratuites restent disponibles.
-            Premium ajoute des avantages cosmétiques et communautaires.
-          </p>
-        </div>
-      </section>
+          <div className="premium-links">
+            <Link to="/premium-rewards" className="premium-link rewards-link">
+              <Gift size={18} />
+              Mes récompenses
+              <ArrowRight size={15} />
+            </Link>
 
-      <footer className="premium-footer">
-        <span>✦ MIMI WORLD ✦</span>
-        <p>Merci de faire partie de l'aventure.</p>
-      </footer>
+            <Link to="/community" className="premium-link">
+              <Users size={18} />
+              Communauté
+              <ArrowRight size={15} />
+            </Link>
+
+            <Link to="/community/soirees" className="premium-link">
+              <CalendarDays size={18} />
+              Soirées
+              <ArrowRight size={15} />
+            </Link>
+
+            <Link to="/flakes" className="premium-link">
+              <Gem size={18} />
+              Mes Flocons
+              <ArrowRight size={15} />
+            </Link>
+
+            <Link to="/leaderboard" className="premium-link">
+              <Medal size={18} />
+              Classement
+              <ArrowRight size={15} />
+            </Link>
+
+            <Link to="/profile" className="premium-link">
+              <Gamepad2 size={18} />
+              Mon profil
+              <ArrowRight size={15} />
+            </Link>
+
+            <Link to="/premium-shop" className="premium-link">
+              <ShoppingBag size={18} />
+              Boutique cosmétique
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </section>
+
+        <p className="premium-note">
+          Les avantages Premium sont présentés ici.
+          Le paiement, les récompenses automatiques et les accès VIP
+          doivent être configurés avant leur activation réelle.
+        </p>
+      </div>
     </main>
   )
 }
-
-const styles = `
-.premium-page {
-  --night:#091426;
-  --panel:#172641;
-  --gold:#D6AD59;
-  --ivory:#F4EFE4;
-  --muted:#C0B9AE;
-  max-width:1100px;
-  min-height:100vh;
-  margin:auto;
-  padding:35px 5% 90px;
-  color:var(--ivory);
-}
-.premium-page * { box-sizing:border-box; }
-
-.premium-back {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  color:var(--muted);
-  text-decoration:none;
-  font-size:13px;
-  margin-bottom:35px;
-}
-.premium-back:hover { color:var(--gold); }
-
-.premium-hero {
-  text-align:center;
-  padding:30px 15px 55px;
-}
-.premium-decoration {
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  color:var(--gold);
-  margin-bottom:25px;
-}
-.premium-eyebrow {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:3px;
-}
-.premium-crown {
-  width:75px;
-  height:75px;
-  display:grid;
-  place-items:center;
-  margin:20px auto;
-  border:1px solid rgba(214,173,89,.4);
-  border-radius:22px;
-  color:var(--gold);
-  background:rgba(214,173,89,.1);
-}
-.premium-hero h1 {
-  margin:0;
-  font-size:clamp(32px,6vw,52px);
-  font-weight:950;
-}
-.premium-hero p {
-  max-width:570px;
-  margin:15px auto;
-  color:var(--muted);
-  line-height:1.7;
-}
-.premium-current {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:12px;
-  padding:10px 16px;
-  border:1px solid rgba(214,173,89,.4);
-  border-radius:30px;
-  color:var(--gold);
-  background:rgba(214,173,89,.08);
-  font-size:12px;
-}
-.premium-plans {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  align-items:stretch;
-}
-.premium-card {
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  padding:30px;
-  border:1px solid rgba(185,162,255,.3);
-  border-radius:20px;
-  background:linear-gradient(145deg,#192744,#101B32);
-}
-.premium-featured {
-  border-color:rgba(214,173,89,.65);
-  box-shadow:0 12px 45px rgba(0,0,0,.2);
-}
-.premium-popular {
-  position:absolute;
-  top:-13px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:7px 13px;
-  border-radius:20px;
-  color:#091426;
-  background:var(--gold);
-  font-size:9px;
-  font-weight:950;
-  letter-spacing:1px;
-  white-space:nowrap;
-}
-.premium-plan-icon {
-  width:53px;
-  height:53px;
-  display:grid;
-  place-items:center;
-  border-radius:15px;
-  color:var(--plan-color);
-  background:color-mix(in srgb,var(--plan-color) 13%,transparent);
-  margin-bottom:20px;
-}
-.premium-plan-label {
-  color:var(--plan-color);
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.premium-card h2 {
-  margin:8px 0;
-  font-size:26px;
-  letter-spacing:1px;
-}
-.premium-subtitle {
-  min-height:38px;
-  margin:0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-.premium-price {
-  display:flex;
-  align-items:baseline;
-  gap:8px;
-  margin:25px 0;
-}
-.premium-price strong {
-  color:var(--plan-color);
-  font-size:37px;
-  font-weight:950;
-}
-.premium-price span {
-  color:var(--muted);
-  font-size:12px;
-}
-.premium-divider {
-  height:1px;
-  background:rgba(214,173,89,.2);
-  margin-bottom:22px;
-}
-.premium-benefits {
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  flex:1;
-  margin-bottom:27px;
-}
-.premium-benefits div {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  color:var(--ivory);
-  font-size:12px;
-  line-height:1.5;
-}
-.premium-benefits svg {
-  flex-shrink:0;
-  color:var(--plan-color);
-}
-.premium-button {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:9px;
-  width:100%;
-  padding:15px;
-  border:1px solid var(--plan-color);
-  border-radius:11px;
-  color:var(--night);
-  background:var(--plan-color);
-  font-weight:900;
-  cursor:pointer;
-  transition:.2s;
-}
-.premium-button:hover:not(:disabled) {
-  filter:brightness(1.1);
-  transform:translateY(-2px);
-}
-.premium-button:disabled {
-  opacity:.65;
-  cursor:default;
-}
-.premium-secure {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:6px;
-  margin-top:14px;
-  color:var(--muted);
-  font-size:10px;
-}
-.premium-message {
-  margin-top:22px;
-  padding:15px;
-  border:1px solid rgba(214,173,89,.3);
-  border-radius:12px;
-  color:var(--gold);
-  background:rgba(214,173,89,.08);
-  text-align:center;
-  font-size:13px;
-}
-.premium-loading {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:12px;
-  padding:50px;
-  color:var(--gold);
-}
-.premium-note {
-  display:flex;
-  align-items:flex-start;
-  gap:15px;
-  margin-top:35px;
-  padding:22px;
-  border:1px solid rgba(214,173,89,.2);
-  border-radius:15px;
-  background:rgba(23,38,65,.7);
-}
-.premium-note>svg {
-  flex-shrink:0;
-  color:var(--gold);
-}
-.premium-note strong { font-size:13px; }
-.premium-note p {
-  margin:7px 0 0;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-.premium-footer {
-  margin-top:50px;
-  text-align:center;
-  color:var(--muted);
-}
-.premium-footer span {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:3px;
-}
-.premium-footer p { font-size:12px; }
-.premium-spin { animation:premium-rotate 1s linear infinite; }
-@keyframes premium-rotate { to { transform:rotate(360deg); } }
-
-@media(max-width:700px) {
-  .premium-plans { grid-template-columns:1fr; }
-  .premium-card { padding:25px 20px; }
-  .premium-hero { padding-bottom:40px; }
-}
-`

@@ -4,8 +4,9 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
 import {
   Gamepad2, Clapperboard, Trophy, MessageCircle,
-  Snowflake, ArrowUpRight, HeartHandshake, ShieldCheck,
-  Crown, Medal, CalendarDays, ChevronRight
+  ArrowUpRight, HeartHandshake, ShieldCheck,
+  Crown, Medal, CalendarDays, ChevronRight,
+  Sparkles, Users
 } from 'lucide-react'
 
 const discordUrl = 'https://discord.gg/xgNwcyFWp'
@@ -14,7 +15,7 @@ const activities = [
   {
     number: '01',
     title: 'Parties personnalisées',
-    description: 'Retrouve les membres de Mimi World pour des parties Valorant sur console ou PC. Forme ton équipe, découvre de nouveaux joueurs et partage des moments fun.',
+    description: 'Retrouve les membres de Mimi World pour des parties Valorant sur console ou PC. Forme ton équipe et découvre de nouveaux joueurs.',
     details: ['Parties Valorant', 'Console et PC', 'Équipes entre membres', 'Tous les niveaux'],
     icon: Gamepad2,
     path: '/community/parties',
@@ -71,50 +72,57 @@ export default function Community() {
   async function loadCommunity() {
     setLoading(true)
 
-    const { data: eventData } = await supabase
-      .from('community_events')
-      .select('*')
-      .eq('is_published', true)
-      .order('event_date', { ascending: true })
+    try {
+      const { data: eventData } = await supabase
+        .from('community_events')
+        .select('*')
+        .eq('is_published', true)
+        .order('event_date', { ascending: true })
 
-    setEvents(eventData || [])
+      setEvents(eventData || [])
 
-    const { data: scoreData } = await supabase
-      .from('arcade_scores')
-      .select('user_id, score')
-      .limit(1000)
+      const { data: scoreData } = await supabase
+        .from('arcade_scores')
+        .select('user_id, score')
+        .limit(1000)
 
-    if (scoreData?.length) {
-      const totals = {}
+      if (scoreData?.length) {
+        const totals = {}
 
-      scoreData.forEach((entry) => {
-        if (!entry.user_id) return
-        totals[entry.user_id] = (totals[entry.user_id] || 0) + Number(entry.score || 0)
-      })
+        scoreData.forEach(entry => {
+          if (!entry.user_id) return
+          totals[entry.user_id] =
+            (totals[entry.user_id] || 0) + Number(entry.score || 0)
+        })
 
-      const topUsers = Object.entries(totals)
-        .map(([id, points]) => ({ id, points }))
-        .sort((a, b) => b.points - a.points)
-        .slice(0, 3)
+        const topUsers = Object.entries(totals)
+          .map(([id, points]) => ({ id, points }))
+          .sort((a, b) => b.points - a.points)
+          .slice(0, 3)
 
-      if (topUsers.length) {
-        const { data: profiles } = await supabase
-          .from('profiles')
-          .select('id, username')
-          .in('id', topUsers.map((member) => member.id))
+        if (topUsers.length) {
+          const { data: profiles } = await supabase
+            .from('profiles')
+            .select('id, username')
+            .in('id', topUsers.map(member => member.id))
 
-        setMembers(topUsers.map((member) => ({
-          ...member,
-          username: profiles?.find((profile) => profile.id === member.id)?.username || 'Joueur'
-        })))
+          setMembers(topUsers.map(member => ({
+            ...member,
+            username:
+              profiles?.find(profile => profile.id === member.id)?.username ||
+              'Joueur'
+          })))
+        } else {
+          setMembers([])
+        }
       } else {
         setMembers([])
       }
-    } else {
-      setMembers([])
+    } catch (error) {
+      console.error('Erreur communauté :', error)
+    } finally {
+      setLoading(false)
     }
-
-    setLoading(false)
   }
 
   const upcomingEvents = events.filter(
@@ -125,55 +133,51 @@ export default function Community() {
     <main className="mw-community">
       <style>{`
         .mw-community {
-          --comm-night: #101B32;
-          --comm-deep: #091426;
-          --comm-red: #A52D3A;
-          --comm-red-dark: #76212D;
-          --comm-gold: #D6AD59;
-          --comm-ivory: #F4EFE4;
-          --comm-muted: #C0B9AE;
-          --comm-panel: rgba(23, 38, 65, .88);
-          --comm-border: rgba(214, 173, 89, .22);
+          --purple: #A855F7;
+          --pink: #E879F9;
+          --deep: #08060D;
+          --panel: #171020;
+          --panel-light: #21152E;
+          --text: #F7F0FF;
+          --muted: #B9A9C9;
+          --border: rgba(168,85,247,.22);
 
           min-height: 100vh;
-          padding: 125px 7% 90px;
-          color: var(--comm-ivory);
+          padding: 115px 5% 90px;
+          color: var(--text);
           background:
-            radial-gradient(ellipse at 50% 0%, rgba(165,45,58,.19), transparent 42%),
-            radial-gradient(ellipse at 90% 30%, rgba(214,173,89,.07), transparent 35%),
-            linear-gradient(145deg, var(--comm-night), var(--comm-deep) 75%);
-          position: relative;
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.18), transparent 45%),
+            radial-gradient(ellipse at 90% 35%, rgba(232,121,249,.07), transparent 35%),
+            var(--deep);
           overflow: hidden;
         }
 
         .mw-community * { box-sizing: border-box; }
 
         .comm-container {
-          max-width: 1250px;
+          max-width: 1350px;
           margin: auto;
-          position: relative;
-          z-index: 1;
         }
 
         .comm-hero {
           position: relative;
           overflow: hidden;
           padding: 65px 55px;
-          border: 1px solid var(--comm-border);
-          border-radius: 30px;
+          border: 1px solid var(--border);
+          border-radius: 28px;
           background:
-            radial-gradient(circle at 90% 10%, rgba(214,173,89,.13), transparent 35%),
-            linear-gradient(125deg, rgba(165,45,58,.28), rgba(16,27,50,.96) 65%);
-          box-shadow: 0 25px 70px rgba(0,0,0,.2);
+            radial-gradient(circle at 90% 10%, rgba(168,85,247,.18), transparent 35%),
+            linear-gradient(125deg, #21152E, #100B18 70%);
+          box-shadow: 0 25px 70px rgba(0,0,0,.25);
         }
 
         .comm-hero::before {
-          content: '❄';
+          content: '✦';
           position: absolute;
           right: 7%;
-          top: 5%;
-          font-size: 180px;
-          color: rgba(244,239,228,.045);
+          top: 0;
+          font-size: 190px;
+          color: rgba(232,121,249,.06);
           pointer-events: none;
         }
 
@@ -183,40 +187,38 @@ export default function Community() {
           left: 0;
           bottom: 0;
           width: 100%;
-          height: 3px;
-          background: linear-gradient(90deg, transparent, var(--comm-gold), var(--comm-red), transparent);
+          height: 2px;
+          background: linear-gradient(90deg, transparent, var(--purple), var(--pink), transparent);
         }
 
         .comm-eyebrow {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: var(--comm-gold);
-          font-size: 12px;
+          color: var(--pink);
+          font-size: 11px;
           letter-spacing: 3px;
-          font-weight: 800;
-        }
-
-        .comm-eyebrow svg {
-          color: var(--comm-gold);
+          font-weight: 900;
         }
 
         .comm-hero h1 {
+          position: relative;
+          z-index: 1;
+          max-width: 750px;
+          margin: 20px 0;
           font-size: clamp(36px, 6vw, 65px);
           line-height: 1.08;
-          margin: 20px 0;
-          max-width: 700px;
-          color: var(--comm-ivory);
+          color: var(--text);
         }
 
         .comm-hero h1 span {
-          color: var(--comm-gold);
+          color: var(--purple);
         }
 
         .comm-hero p {
           max-width: 650px;
-          color: var(--comm-muted);
-          font-size: 16px;
+          color: var(--muted);
+          font-size: 15px;
           line-height: 1.8;
         }
 
@@ -226,49 +228,43 @@ export default function Community() {
           gap: 10px;
           margin-top: 24px;
           padding: 14px 21px;
-          color: var(--comm-ivory);
-          background: linear-gradient(120deg, var(--comm-red), var(--comm-red-dark));
-          border: 1px solid rgba(214,173,89,.35);
-          border-radius: 12px;
-          font-weight: 800;
+          color: white;
+          background: linear-gradient(120deg, #9333EA, #C026D3);
+          border: 1px solid rgba(232,121,249,.3);
+          border-radius: 11px;
+          font-weight: 850;
           text-decoration: none;
           transition: .25s;
-          box-shadow: 0 8px 25px rgba(118,33,45,.2);
         }
 
         .comm-button:hover {
           transform: translateY(-3px);
-          background: linear-gradient(120deg, var(--comm-gold), #b58b3e);
-          color: var(--comm-deep);
-          box-shadow: 0 12px 30px rgba(214,173,89,.2);
+          box-shadow: 0 10px 30px rgba(168,85,247,.25);
         }
 
-        .comm-section {
-          margin-top: 85px;
-        }
+        .comm-section { margin-top: 75px; }
 
-        .comm-heading {
-          margin-bottom: 30px;
-        }
+        .comm-heading { margin-bottom: 27px; }
 
         .comm-heading small {
-          color: var(--comm-gold);
-          font-size: 11px;
+          color: var(--pink);
+          font-size: 10px;
           letter-spacing: 3px;
+          font-weight: 900;
           text-transform: uppercase;
-          font-weight: 800;
         }
 
         .comm-heading h2 {
-          font-size: clamp(27px, 4vw, 40px);
           margin: 10px 0;
-          color: var(--comm-ivory);
+          color: var(--text);
+          font-size: clamp(27px, 4vw, 39px);
         }
 
         .comm-heading p {
-          color: var(--comm-muted);
-          line-height: 1.7;
           max-width: 650px;
+          color: var(--muted);
+          line-height: 1.7;
+          font-size: 14px;
         }
 
         .comm-grid {
@@ -279,15 +275,15 @@ export default function Community() {
 
         .comm-card {
           display: block;
-          padding: 28px;
-          color: var(--comm-ivory);
-          border-radius: 21px;
-          background: var(--comm-panel);
-          border: 1px solid var(--comm-border);
-          transition: .25s;
-          text-decoration: none;
           position: relative;
           overflow: hidden;
+          padding: 27px;
+          color: var(--text);
+          border-radius: 19px;
+          background: linear-gradient(145deg, #1D1428, #120D1A);
+          border: 1px solid var(--border);
+          text-decoration: none;
+          transition: .25s;
         }
 
         .comm-card::before {
@@ -296,21 +292,19 @@ export default function Community() {
           top: 0;
           left: 0;
           width: 0;
-          height: 3px;
-          background: linear-gradient(90deg, var(--comm-red), var(--comm-gold));
+          height: 2px;
+          background: linear-gradient(90deg, var(--purple), var(--pink));
           transition: .3s;
         }
 
         .comm-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(214,173,89,.55);
-          background: rgba(26,41,66,.98);
-          box-shadow: 0 15px 40px rgba(0,0,0,.2);
+          border-color: rgba(168,85,247,.55);
+          background: linear-gradient(145deg, #261832, #171020);
+          box-shadow: 0 15px 40px rgba(0,0,0,.25);
         }
 
-        .comm-card:hover::before {
-          width: 100%;
-        }
+        .comm-card:hover::before { width: 100%; }
 
         .comm-card-top {
           display: flex;
@@ -324,48 +318,49 @@ export default function Community() {
           height: 50px;
           display: grid;
           place-items: center;
-          color: var(--comm-gold);
-          background: rgba(214,173,89,.1);
-          border: 1px solid rgba(214,173,89,.2);
-          border-radius: 15px;
+          color: var(--pink);
+          background: rgba(168,85,247,.12);
+          border: 1px solid var(--border);
+          border-radius: 14px;
         }
 
         .comm-number {
-          color: rgba(214,173,89,.55);
+          color: rgba(232,121,249,.55);
           font-size: 13px;
           letter-spacing: 2px;
         }
 
         .comm-card h3 {
-          font-size: 22px;
           margin: 0 0 12px;
-          color: var(--comm-ivory);
+          color: var(--text);
+          font-size: 21px;
         }
 
         .comm-card > p {
-          color: var(--comm-muted);
-          font-size: 14px;
-          line-height: 1.8;
+          min-height: 75px;
           margin-bottom: 20px;
+          color: var(--muted);
+          font-size: 13px;
+          line-height: 1.8;
         }
 
         .comm-details {
           display: grid;
           gap: 10px;
           padding-top: 18px;
-          border-top: 1px solid rgba(214,173,89,.13);
+          border-top: 1px solid rgba(168,85,247,.14);
         }
 
         .comm-detail {
           display: flex;
           align-items: center;
           gap: 10px;
-          color: #ded8cb;
-          font-size: 13px;
+          color: #D8C9E6;
+          font-size: 12px;
         }
 
         .comm-detail svg {
-          color: var(--comm-gold);
+          color: var(--pink);
           flex-shrink: 0;
         }
 
@@ -373,89 +368,90 @@ export default function Community() {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-top: 24px;
+          margin-top: 23px;
           padding-top: 17px;
-          border-top: 1px solid rgba(214,173,89,.13);
-          color: var(--comm-gold);
-          font-size: 13px;
-          font-weight: 800;
+          border-top: 1px solid rgba(168,85,247,.14);
+          color: var(--pink);
+          font-size: 12px;
+          font-weight: 850;
         }
 
-        .comm-events {
-          display: grid;
-          gap: 14px;
-        }
+        .comm-events { display: grid; gap: 13px; }
 
         .comm-event {
           display: flex;
           align-items: center;
-          gap: 20px;
-          padding: 22px;
-          border-radius: 17px;
-          background: var(--comm-panel);
-          border: 1px solid var(--comm-border);
+          gap: 19px;
+          padding: 21px;
+          border-radius: 16px;
+          background: var(--panel);
+          border: 1px solid var(--border);
           transition: .2s;
         }
 
         .comm-event:hover {
-          border-color: rgba(214,173,89,.5);
+          border-color: rgba(168,85,247,.5);
           transform: translateX(4px);
         }
 
         .comm-event-icon {
-          width: 55px;
-          height: 55px;
+          width: 52px;
+          height: 52px;
           flex-shrink: 0;
           display: grid;
           place-items: center;
-          color: var(--comm-gold);
-          background: rgba(214,173,89,.1);
-          border: 1px solid rgba(214,173,89,.2);
-          border-radius: 15px;
+          color: var(--pink);
+          background: rgba(168,85,247,.12);
+          border: 1px solid var(--border);
+          border-radius: 14px;
         }
 
-        .comm-event-content {
-          flex: 1;
-          min-width: 0;
-        }
+        .comm-event-content { flex: 1; min-width: 0; }
 
         .comm-event-content small {
-          color: var(--comm-gold);
+          color: var(--pink);
+          font-size: 10px;
         }
 
         .comm-event-content h3 {
           margin: 6px 0;
-          color: var(--comm-ivory);
+          color: var(--text);
+          font-size: 16px;
         }
 
         .comm-event-content p {
-          color: var(--comm-muted);
-          font-size: 13px;
-          line-height: 1.6;
           margin: 0;
+          color: var(--muted);
+          font-size: 12px;
+          line-height: 1.6;
         }
 
         .comm-event-date {
-          color: var(--comm-gold);
-          font-size: 12px;
+          color: var(--pink);
+          font-size: 11px;
           text-align: right;
+          max-width: 150px;
         }
 
         .comm-empty {
           padding: 30px;
           text-align: center;
-          color: var(--comm-muted);
-          background: rgba(23,38,65,.65);
-          border: 1px dashed rgba(214,173,89,.35);
-          border-radius: 18px;
+          color: var(--muted);
+          background: var(--panel);
+          border: 1px dashed var(--border);
+          border-radius: 17px;
         }
 
-        .comm-empty > svg {
-          color: var(--comm-gold);
-        }
+        .comm-empty > svg { color: var(--pink); }
 
         .comm-empty h3 {
-          color: var(--comm-ivory);
+          color: var(--text);
+          margin: 12px 0 8px;
+        }
+
+        .comm-empty p {
+          font-size: 13px;
+          line-height: 1.6;
         }
 
         .comm-members {
@@ -467,15 +463,15 @@ export default function Community() {
         .comm-member {
           text-align: center;
           padding: 26px 18px;
-          background: var(--comm-panel);
-          border: 1px solid var(--comm-border);
-          border-radius: 20px;
+          background: var(--panel);
+          border: 1px solid var(--border);
+          border-radius: 18px;
           transition: .25s;
         }
 
         .comm-member:hover {
           transform: translateY(-5px);
-          border-color: rgba(214,173,89,.5);
+          border-color: rgba(168,85,247,.5);
         }
 
         .comm-member-icon {
@@ -485,94 +481,76 @@ export default function Community() {
           display: grid;
           place-items: center;
           border-radius: 50%;
-          color: var(--comm-gold);
-          background: rgba(214,173,89,.12);
-          border: 1px solid rgba(214,173,89,.25);
+          color: var(--pink);
+          background: rgba(168,85,247,.13);
+          border: 1px solid var(--border);
         }
 
         .comm-member h3 {
           margin: 0 0 7px;
-          color: var(--comm-ivory);
+          color: var(--text);
         }
 
         .comm-member p {
-          color: var(--comm-muted);
-          font-size: 13px;
+          color: var(--muted);
+          font-size: 12px;
           margin: 0;
         }
 
         .comm-member strong {
           display: block;
-          color: var(--comm-gold);
+          color: var(--pink);
           font-size: 22px;
           margin-top: 12px;
         }
 
         .comm-discord {
-          margin-top: 85px;
+          margin-top: 75px;
           padding: 45px;
           text-align: center;
-          border-radius: 25px;
-          border: 1px solid rgba(214,173,89,.3);
+          border-radius: 23px;
+          border: 1px solid var(--border);
           background:
-            radial-gradient(circle at 50% 0%, rgba(214,173,89,.13), transparent 60%),
-            linear-gradient(120deg, rgba(165,45,58,.3), #101B32 65%);
-          position: relative;
-          overflow: hidden;
+            radial-gradient(circle at 50% 0%, rgba(168,85,247,.2), transparent 60%),
+            linear-gradient(120deg, #21152E, #100B18);
         }
 
-        .comm-discord > svg {
-          color: var(--comm-gold);
-        }
+        .comm-discord > svg { color: var(--pink); }
 
         .comm-discord h2 {
-          font-size: 30px;
           margin: 15px 0 10px;
-          color: var(--comm-ivory);
+          color: var(--text);
+          font-size: 29px;
         }
 
         .comm-discord p {
-          color: var(--comm-muted);
           max-width: 580px;
           margin: auto;
+          color: var(--muted);
           line-height: 1.7;
+          font-size: 13px;
         }
 
-        @media(max-width: 750px) {
-          .mw-community {
-            padding: 105px 5% 60px;
-          }
-
-          .comm-hero {
-            padding: 40px 25px;
-          }
-
-          .comm-grid,
-          .comm-members {
-            grid-template-columns: 1fr;
-          }
-
-          .comm-event {
-            align-items: flex-start;
-            flex-wrap: wrap;
-          }
-
+        @media(max-width:750px) {
+          .mw-community { padding: 100px 5% 60px; }
+          .comm-hero { padding: 40px 24px; }
+          .comm-grid, .comm-members { grid-template-columns: 1fr; }
+          .comm-card > p { min-height: 0; }
+          .comm-event { align-items: flex-start; flex-wrap: wrap; }
           .comm-event-date {
-            text-align: left;
             width: 100%;
-            padding-left: 75px;
+            max-width: none;
+            padding-left: 71px;
+            text-align: left;
           }
-
-          .comm-discord {
-            padding: 35px 20px;
-          }
+          .comm-discord { padding: 35px 20px; }
         }
       `}</style>
 
       <div className="comm-container">
         <section className="comm-hero">
           <div className="comm-eyebrow">
-            <Snowflake size={15} /> MIMI WORLD · CHRISTMAS COMMUNITY
+            <Sparkles size={15} /> MIMI WORLD · COMMUNITY
           </div>
 
           <h1>
@@ -601,15 +579,13 @@ export default function Community() {
           </div>
 
           <div className="comm-grid">
-            {activities.map((activity) => {
+            {activities.map(activity => {
               const Icon = activity.icon
 
               return (
                 <Link className="comm-card" to={activity.path} key={activity.number}>
                   <div className="comm-card-top">
-                    <div className="comm-icon">
-                      <Icon size={25} />
-                    </div>
+                    <div className="comm-icon"><Icon size={25} /></div>
                     <span className="comm-number">{activity.number}</span>
                   </div>
 
@@ -617,7 +593,7 @@ export default function Community() {
                   <p>{activity.description}</p>
 
                   <div className="comm-details">
-                    {activity.details.map((detail) => (
+                    {activity.details.map(detail => (
                       <div className="comm-detail" key={detail}>
                         <ShieldCheck size={15} /> {detail}
                       </div>
@@ -655,7 +631,7 @@ export default function Community() {
             </div>
           ) : (
             <div className="comm-events">
-              {upcomingEvents.map((event) => (
+              {upcomingEvents.map(event => (
                 <article className="comm-event" key={event.id}>
                   <div className="comm-event-icon">
                     <CalendarDays size={25} />
@@ -705,11 +681,9 @@ export default function Community() {
                   </div>
 
                   <h3>{member.username}</h3>
-
                   <p>
                     {index === 0 ? 'Premier du classement' : `Position n°${index + 1}`}
                   </p>
-
                   <strong>{member.points} pts</strong>
                 </article>
               ))}
@@ -719,14 +693,11 @@ export default function Community() {
 
         <section className="comm-discord">
           <HeartHandshake size={38} />
-
           <h2>Ta place est ici.</h2>
-
           <p>
             Que tu sois là pour Valorant, les jeux, les soirées ou simplement
             pour discuter, tu es le bienvenu dans Mimi World.
           </p>
-
           <a className="comm-button" href={discordUrl} target="_blank" rel="noreferrer">
             Rejoindre Mimi World <ArrowUpRight size={18} />
           </a>

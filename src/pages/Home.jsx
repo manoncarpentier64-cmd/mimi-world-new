@@ -1,7 +1,6 @@
 
 import { Link } from 'react-router-dom'
 import {
-  Snowflake,
   Crosshair,
   Gamepad2,
   Users,
@@ -11,7 +10,10 @@ import {
   Sparkles,
   Star,
   Gift,
-  Crown
+  Crown,
+  Trophy,
+  Zap,
+  Compass
 } from 'lucide-react'
 
 const sections = [
@@ -50,36 +52,47 @@ export default function Home() {
     <main className="mw-home">
       <style>{`
         .mw-home {
-          --ice: #F4EFE4;
-          --red: #A52D3A;
-          --red-dark: #76212D;
-          --gold: #D6AD59;
-          --muted: #C0B9AE;
+          --purple: #A855F7;
+          --pink: #E879F9;
+          --text: #F7F0FF;
+          --muted: #A49AAF;
+          --panel: #171020;
+          --border: rgba(168, 85, 247, .24);
           position: relative;
-          color: var(--ice);
-          overflow: hidden;
+          min-height: 100vh;
           padding-bottom: 90px;
-          background: #091426;
+          color: var(--text);
+          background:
+            radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 48%),
+            radial-gradient(ellipse at 100% 55%, rgba(126,34,206,.08), transparent 35%),
+            #08060D;
+          overflow: hidden;
           isolation: isolate;
         }
 
-        .mw-home * { box-sizing: border-box; }
+        .mw-home * {
+          box-sizing: border-box;
+        }
+
+        .mw-home a {
+          -webkit-tap-highlight-color: transparent;
+        }
 
         /* HERO */
 
         .mw-hero {
           position: relative;
-          min-height: 660px;
+          min-height: 650px;
           display: flex;
           align-items: center;
           padding: 95px max(7%, calc((100% - 1250px) / 2));
           isolation: isolate;
           overflow: hidden;
           background:
-            radial-gradient(ellipse at 78% 45%, rgba(165,45,58,.24), transparent 35%),
-            radial-gradient(ellipse at 10% 10%, rgba(214,173,89,.13), transparent 35%),
-            linear-gradient(125deg,#091426 0%,#101B32 48%,#172641 100%);
-          border-bottom: 1px solid rgba(214,173,89,.3);
+            radial-gradient(ellipse at 78% 45%, rgba(168,85,247,.16), transparent 36%),
+            radial-gradient(ellipse at 10% 10%, rgba(232,121,249,.07), transparent 35%),
+            linear-gradient(125deg, #0C0812, #160D20, #0B0711);
+          border-bottom: 1px solid var(--border);
         }
 
         .mw-hero::before,
@@ -96,8 +109,10 @@ export default function Home() {
           height: 580px;
           right: -120px;
           top: 20px;
-          border: 1px solid rgba(214,173,89,.2);
-          box-shadow: 0 0 100px rgba(165,45,58,.13), inset 0 0 80px rgba(214,173,89,.08);
+          border: 1px solid rgba(168,85,247,.24);
+          box-shadow:
+            0 0 100px rgba(168,85,247,.13),
+            inset 0 0 80px rgba(168,85,247,.07);
           animation: mwGlow 5s ease-in-out infinite;
         }
 
@@ -106,7 +121,7 @@ export default function Home() {
           height: 390px;
           right: -25px;
           top: 115px;
-          border: 1px solid rgba(214,173,89,.25);
+          border: 1px solid rgba(232,121,249,.2);
         }
 
         .mw-hero-content {
@@ -121,20 +136,20 @@ export default function Home() {
           display: inline-flex;
           align-items: center;
           gap: 9px;
-          color: #E8C982;
-          border: 1px solid rgba(214,173,89,.4);
-          background: rgba(165,45,58,.15);
+          color: #D8A5FF;
+          border: 1px solid rgba(168,85,247,.4);
+          background: rgba(168,85,247,.1);
           border-radius: 30px;
           padding: 9px 16px;
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 2.5px;
           margin-bottom: 28px;
-          box-shadow: 0 0 20px rgba(214,173,89,.08);
+          box-shadow: 0 0 20px rgba(168,85,247,.08);
         }
 
         .mw-eyebrow svg {
-          animation: mwSnow 7s linear infinite;
+          color: var(--pink);
         }
 
         .mw-hero h1 {
@@ -143,22 +158,22 @@ export default function Home() {
           letter-spacing: -3px;
           font-weight: 900;
           margin: 0;
-          color: #F4EFE4;
+          color: #F7F0FF;
         }
 
         .mw-hero h1 span {
           display: block;
           color: transparent;
-          background: linear-gradient(90deg,#A52D3A,#D6AD59,#F4EFE4,#D6AD59);
+          background: linear-gradient(90deg,#A855F7,#E879F9,#F7F0FF,#A855F7);
           background-size: 200% auto;
           -webkit-background-clip: text;
           background-clip: text;
-          filter: drop-shadow(0 0 23px rgba(214,173,89,.18));
-          animation: mwGold 7s linear infinite;
+          filter: drop-shadow(0 0 23px rgba(168,85,247,.2));
+          animation: mwGradient 7s linear infinite;
         }
 
         .mw-hero-description {
-          color: #C0B9AE;
+          color: var(--muted);
           font-size: 16px;
           line-height: 1.9;
           max-width: 520px;
@@ -186,30 +201,30 @@ export default function Home() {
         }
 
         .mw-button-primary {
-          color: #F4EFE4;
-          background: linear-gradient(120deg,#A52D3A,#76212D);
-          border: 1px solid rgba(214,173,89,.65);
-          box-shadow: 0 8px 30px rgba(165,45,58,.2);
+          color: white;
+          background: linear-gradient(120deg,#9333EA,#6B21A8);
+          border: 1px solid rgba(216,165,255,.55);
+          box-shadow: 0 8px 30px rgba(147,51,234,.2);
         }
 
         .mw-button-primary:hover {
           transform: translateY(-4px);
-          background: linear-gradient(120deg,#BD3A48,#8A2633);
-          border-color: #F0CC7C;
-          box-shadow: 0 12px 35px rgba(165,45,58,.3), 0 0 20px rgba(214,173,89,.17);
+          background: linear-gradient(120deg,#A855F7,#7E22CE);
+          border-color: #E9C4FF;
+          box-shadow: 0 12px 35px rgba(168,85,247,.3);
         }
 
         .mw-button-secondary {
-          color: #F4EFE4;
-          border: 1px solid rgba(214,173,89,.35);
-          background: rgba(214,173,89,.06);
+          color: #F7F0FF;
+          border: 1px solid rgba(168,85,247,.35);
+          background: rgba(168,85,247,.07);
         }
 
         .mw-button-secondary:hover {
-          background: rgba(165,45,58,.18);
-          border-color: #D6AD59;
+          background: rgba(168,85,247,.16);
+          border-color: #A855F7;
           transform: translateY(-4px);
-          box-shadow: 0 0 20px rgba(214,173,89,.12);
+          box-shadow: 0 0 20px rgba(168,85,247,.12);
         }
 
         .mw-hero-tags {
@@ -217,7 +232,7 @@ export default function Home() {
           flex-wrap: wrap;
           gap: 20px;
           margin-top: 40px;
-          color: #C0B9AE;
+          color: #B8A9C8;
           font-size: 11px;
           font-weight: 700;
           letter-spacing: 1.5px;
@@ -231,10 +246,10 @@ export default function Home() {
 
         .mw-hero-tags span::before {
           content: "✦";
-          color: #D6AD59;
+          color: var(--pink);
         }
 
-        /* ILLUSTRATION */
+        /* HERO ART */
 
         .mw-hero-art {
           position: absolute;
@@ -254,14 +269,15 @@ export default function Home() {
           width: 100%;
           height: 100%;
           border-radius: 50%;
-          border: 1px solid rgba(214,173,89,.3);
-          box-shadow: 0 0 50px rgba(165,45,58,.10), inset 0 0 50px rgba(214,173,89,.06);
+          border: 1px solid rgba(168,85,247,.35);
+          box-shadow: 0 0 50px rgba(168,85,247,.12);
         }
 
         .mw-art-ring-two {
           width: 78%;
           height: 78%;
           border-style: dashed;
+          border-color: rgba(232,121,249,.4);
           animation: mwSpin 32s linear infinite;
         }
 
@@ -272,22 +288,22 @@ export default function Home() {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #F4EFE4;
+          color: #F7F0FF;
           background:
-            radial-gradient(circle at 35% 30%,rgba(214,173,89,.3),transparent 35%),
-            linear-gradient(145deg,rgba(165,45,58,.3),rgba(15,27,48,.85));
-          border: 1px solid rgba(214,173,89,.5);
-          box-shadow: 0 0 70px rgba(165,45,58,.2), 0 0 35px rgba(214,173,89,.12);
+            radial-gradient(circle at 35% 30%,rgba(168,85,247,.3),transparent 40%),
+            linear-gradient(145deg,#32164A,#100A18);
+          border: 1px solid rgba(168,85,247,.6);
+          box-shadow: 0 0 70px rgba(168,85,247,.2);
         }
 
         .mw-art-core svg {
-          filter: drop-shadow(0 0 15px rgba(214,173,89,.55));
+          filter: drop-shadow(0 0 15px rgba(216,165,255,.65));
         }
 
         .mw-art-star {
           position: absolute;
-          color: #D6AD59;
-          filter: drop-shadow(0 0 12px rgba(214,173,89,.6));
+          color: var(--pink);
+          filter: drop-shadow(0 0 12px rgba(232,121,249,.6));
           animation: mwTwinkle 2.5s ease-in-out infinite;
         }
 
@@ -300,14 +316,14 @@ export default function Home() {
           bottom: 5px;
           right: -20px;
           padding: 11px 17px;
-          color: #E8C982;
-          background: rgba(9,20,38,.95);
-          border: 1px solid rgba(214,173,89,.4);
+          color: #E9C4FF;
+          background: rgba(17,10,25,.95);
+          border: 1px solid rgba(168,85,247,.4);
           border-radius: 8px;
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 2px;
-          box-shadow: 0 0 20px rgba(214,173,89,.1);
+          box-shadow: 0 0 20px rgba(168,85,247,.1);
         }
 
         /* SECTIONS */
@@ -324,23 +340,23 @@ export default function Home() {
         }
 
         .mw-section-kicker {
-          color: #D6AD59;
+          color: #C084FC;
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 3px;
-          text-shadow: 0 0 15px rgba(214,173,89,.2);
+          text-shadow: 0 0 15px rgba(168,85,247,.2);
         }
 
         .mw-section-heading h2 {
-          color: #F4EFE4;
+          color: #F7F0FF;
           font-size: clamp(27px,4vw,40px);
           margin: 13px 0;
           letter-spacing: -1px;
-          text-shadow: 0 0 25px rgba(214,173,89,.1);
+          text-shadow: 0 0 25px rgba(168,85,247,.1);
         }
 
         .mw-section-heading p {
-          color: #C0B9AE;
+          color: var(--muted);
           font-size: 14px;
           line-height: 1.8;
           margin: 0;
@@ -362,14 +378,14 @@ export default function Home() {
           flex-direction: column;
           align-items: flex-start;
           text-decoration: none;
-          color: #F4EFE4;
+          color: #F7F0FF;
           overflow: hidden;
           border-radius: 15px;
-          border: 1px solid rgba(214,173,89,.22);
+          border: 1px solid rgba(168,85,247,.22);
           background:
-            radial-gradient(circle at 100% 0%,rgba(165,45,58,.09),transparent 40%),
-            linear-gradient(145deg,#1B2A43,#101B32);
-          box-shadow: 0 8px 25px rgba(0,0,0,.12);
+            radial-gradient(circle at 100% 0%,rgba(168,85,247,.12),transparent 40%),
+            linear-gradient(145deg,#21142D,#110C18);
+          box-shadow: 0 8px 25px rgba(0,0,0,.2);
           transition: transform .3s ease,border-color .3s ease,box-shadow .3s ease;
           animation: mwCardAppear .65s ease both;
         }
@@ -382,7 +398,7 @@ export default function Home() {
           width: 70%;
           height: 100%;
           transform: skewX(-20deg);
-          background: linear-gradient(90deg,transparent,rgba(214,173,89,.08),transparent);
+          background: linear-gradient(90deg,transparent,rgba(232,121,249,.09),transparent);
           transition: left .65s ease;
           pointer-events: none;
         }
@@ -395,15 +411,15 @@ export default function Home() {
           border-radius: 50%;
           right: -75px;
           top: -75px;
-          background: rgba(165,45,58,.12);
+          background: rgba(168,85,247,.12);
           transition: .3s ease;
           pointer-events: none;
         }
 
         .mw-card:hover {
           transform: translateY(-8px);
-          border-color: rgba(214,173,89,.75);
-          box-shadow: 0 15px 40px rgba(0,0,0,.25),0 0 25px rgba(214,173,89,.12);
+          border-color: rgba(192,132,252,.75);
+          box-shadow: 0 15px 40px rgba(0,0,0,.3),0 0 25px rgba(168,85,247,.12);
         }
 
         .mw-card:hover::before {
@@ -412,7 +428,7 @@ export default function Home() {
 
         .mw-card:hover::after {
           transform: scale(1.5);
-          background: rgba(165,45,58,.2);
+          background: rgba(168,85,247,.2);
         }
 
         .mw-card-icon {
@@ -423,29 +439,29 @@ export default function Home() {
           align-items: center;
           border-radius: 12px;
           margin-bottom: 24px;
-          color: #E8C982;
-          background: rgba(165,45,58,.17);
-          border: 1px solid rgba(214,173,89,.3);
-          box-shadow: 0 0 20px rgba(214,173,89,.07);
+          color: #D8A5FF;
+          background: rgba(168,85,247,.14);
+          border: 1px solid rgba(168,85,247,.3);
+          box-shadow: 0 0 20px rgba(168,85,247,.07);
           transition: transform .3s ease,box-shadow .3s ease,background .3s ease;
         }
 
         .mw-card:hover .mw-card-icon {
           transform: translateY(-3px) rotate(-5deg);
-          background: rgba(165,45,58,.28);
-          box-shadow: 0 0 24px rgba(214,173,89,.2);
+          background: rgba(168,85,247,.25);
+          box-shadow: 0 0 24px rgba(168,85,247,.2);
         }
 
         .mw-card h3 {
           font-size: 19px;
           margin: 0 0 11px;
-          color: #F4EFE4;
+          color: #F7F0FF;
           position: relative;
           z-index: 1;
         }
 
         .mw-card p {
-          color: #C0B9AE;
+          color: var(--muted);
           font-size: 12px;
           line-height: 1.8;
           margin: 0 0 22px;
@@ -455,7 +471,7 @@ export default function Home() {
 
         .mw-card-link {
           margin-top: auto;
-          color: #D6AD59;
+          color: #C084FC;
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 1px;
@@ -474,7 +490,7 @@ export default function Home() {
           transform: translate(4px,-3px);
         }
 
-        /* CHRISTMAS FEATURE */
+        /* FEATURE */
 
         .mw-feature {
           max-width: 1180px;
@@ -491,37 +507,33 @@ export default function Home() {
           gap: 35px;
           padding: 55px;
           border-radius: 19px;
-          border: 1px solid rgba(214,173,89,.35);
+          border: 1px solid rgba(168,85,247,.35);
           background:
-            radial-gradient(ellipse at 90% 50%,rgba(165,45,58,.24),transparent 42%),
-            radial-gradient(ellipse at 5% 0%,rgba(214,173,89,.09),transparent 45%),
-            linear-gradient(120deg,#172641,#091426);
-          box-shadow: 0 12px 40px rgba(0,0,0,.18),0 0 25px rgba(214,173,89,.06);
+            radial-gradient(ellipse at 90% 50%,rgba(168,85,247,.2),transparent 42%),
+            radial-gradient(ellipse at 5% 0%,rgba(232,121,249,.08),transparent 45%),
+            linear-gradient(120deg,#21142D,#0D0814);
+          box-shadow: 0 12px 40px rgba(0,0,0,.25),0 0 25px rgba(168,85,247,.06);
           transition: box-shadow .3s ease,border-color .3s ease;
         }
 
         .mw-feature-box:hover {
-          border-color: rgba(214,173,89,.65);
-          box-shadow: 0 15px 45px rgba(0,0,0,.25),0 0 30px rgba(214,173,89,.12);
+          border-color: rgba(192,132,252,.65);
+          box-shadow: 0 15px 45px rgba(0,0,0,.3),0 0 30px rgba(168,85,247,.12);
         }
 
         .mw-feature-label {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          color: #E8C982;
+          color: #D8A5FF;
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 2.5px;
           margin-bottom: 15px;
         }
 
-        .mw-feature-label svg {
-          animation: mwSnow 7s linear infinite;
-        }
-
         .mw-feature-box h2 {
-          color: #F4EFE4;
+          color: #F7F0FF;
           font-size: clamp(26px,3.4vw,37px);
           line-height: 1.2;
           margin: 0 0 15px;
@@ -529,7 +541,7 @@ export default function Home() {
 
         .mw-feature-box p {
           max-width: 540px;
-          color: #C0B9AE;
+          color: var(--muted);
           font-size: 13px;
           line-height: 1.9;
           margin: 0 0 25px;
@@ -540,14 +552,14 @@ export default function Home() {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #D6AD59;
-          filter: drop-shadow(0 0 35px rgba(214,173,89,.3));
+          color: #C084FC;
+          filter: drop-shadow(0 0 35px rgba(168,85,247,.3));
           position: relative;
           animation: mwFloat 5s ease-in-out infinite;
         }
 
         .mw-feature-art svg {
-          filter: drop-shadow(0 0 18px rgba(214,173,89,.35));
+          filter: drop-shadow(0 0 18px rgba(192,132,252,.35));
         }
 
         .mw-feature-art::before {
@@ -555,9 +567,9 @@ export default function Home() {
           position: absolute;
           width: 180px;
           height: 180px;
-          border: 1px solid rgba(214,173,89,.35);
+          border: 1px solid rgba(168,85,247,.35);
           border-radius: 50%;
-          box-shadow: 0 0 50px rgba(165,45,58,.13);
+          box-shadow: 0 0 50px rgba(168,85,247,.13);
         }
 
         /* COMMUNITY */
@@ -573,25 +585,24 @@ export default function Home() {
           padding: 55px 25px;
           border-radius: 17px;
           background:
-            radial-gradient(ellipse at 50% 0%,rgba(214,173,89,.1),transparent 55%),
-            linear-gradient(120deg,rgba(165,45,58,.14),rgba(9,20,38,.95));
-          border: 1px solid rgba(214,173,89,.3);
-          box-shadow: 0 10px 35px rgba(0,0,0,.15);
+            radial-gradient(ellipse at 50% 0%,rgba(168,85,247,.13),transparent 55%),
+            linear-gradient(120deg,rgba(126,34,206,.13),rgba(13,8,20,.95));
+          border: 1px solid rgba(168,85,247,.3);
+          box-shadow: 0 10px 35px rgba(0,0,0,.2);
         }
 
         .mw-bottom-box > svg {
-          filter: drop-shadow(0 0 14px rgba(214,173,89,.5));
-          animation: mwSnow 8s linear infinite;
+          filter: drop-shadow(0 0 14px rgba(192,132,252,.5));
         }
 
         .mw-bottom-box h2 {
-          color: #F4EFE4;
+          color: #F7F0FF;
           font-size: clamp(24px,3vw,34px);
           margin: 15px 0 10px;
         }
 
         .mw-bottom-box p {
-          color: #C0B9AE;
+          color: var(--muted);
           font-size: 13px;
           line-height: 1.8;
           margin: 0 auto 25px;
@@ -601,10 +612,6 @@ export default function Home() {
         /* ANIMATIONS */
 
         @keyframes mwSpin {
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes mwSnow {
           to { transform: rotate(360deg); }
         }
 
@@ -623,7 +630,7 @@ export default function Home() {
           50% { opacity: 1; }
         }
 
-        @keyframes mwGold {
+        @keyframes mwGradient {
           to { background-position: 200% center; }
         }
 
@@ -666,8 +673,6 @@ export default function Home() {
           .mw-button { width: 100%; }
         }
 
-        /* ACCESSIBILITÉ */
-
         @media(prefers-reduced-motion: reduce) {
           .mw-home *,
           .mw-home *::before,
@@ -679,10 +684,11 @@ export default function Home() {
         }
       `}</style>
 
+      {/* HERO */}
       <section className="mw-hero">
         <div className="mw-hero-content">
           <div className="mw-eyebrow">
-            <Snowflake size={15} /> MIMI WORLD — WINTER EDITION
+            <Sparkles size={15} /> MIMI WORLD — GAMING COMMUNITY
           </div>
 
           <h1>
@@ -697,9 +703,15 @@ export default function Home() {
           </p>
 
           <div className="mw-buttons">
-            <a href="https://discord.gg/xgNwcyFWp" target="_blank" rel="noreferrer" className="mw-button mw-button-primary">
+            <a
+              href="https://discord.gg/xgNwcyFWp"
+              target="_blank"
+              rel="noreferrer"
+              className="mw-button mw-button-primary"
+            >
               <MessageCircle size={17} /> Rejoindre la communauté
             </a>
+
             <Link to="/valorant" className="mw-button mw-button-secondary">
               Explorer le site <ArrowUpRight size={17} />
             </Link>
@@ -715,29 +727,40 @@ export default function Home() {
         <div className="mw-hero-art" aria-hidden="true">
           <div className="mw-art-ring" />
           <div className="mw-art-ring mw-art-ring-two" />
-          <div className="mw-art-core"><Snowflake size={105} /></div>
+          <div className="mw-art-core">
+            <Gamepad2 size={105} />
+          </div>
           <Star className="mw-art-star one" size={35} />
           <Sparkles className="mw-art-star two" size={25} />
           <Star className="mw-art-star three" size={19} />
-          <div className="mw-art-label">YOUR WINTER UNIVERSE</div>
+          <div className="mw-art-label">YOUR GAMING UNIVERSE</div>
         </div>
       </section>
 
+      {/* EXPLORER */}
       <section className="mw-section">
         <div className="mw-section-heading">
           <span className="mw-section-kicker">EXPLORE MIMI WORLD</span>
           <h2>Choisis ton aventure.</h2>
-          <p>Plusieurs univers, une seule communauté. À toi de découvrir ce qui t'attend.</p>
+          <p>
+            Plusieurs univers, une seule communauté. À toi de découvrir
+            ce qui t'attend.
+          </p>
         </div>
 
         <div className="mw-grid">
           {sections.map((section) => {
             const Icon = section.icon
+
             return (
               <Link to={section.to} className="mw-card" key={section.title}>
-                <div className="mw-card-icon"><Icon size={25} /></div>
+                <div className="mw-card-icon">
+                  <Icon size={25} />
+                </div>
+
                 <h3>{section.title}</h3>
                 <p>{section.description}</p>
+
                 <span className="mw-card-link">
                   {section.link} <ArrowUpRight size={14} />
                 </span>
@@ -747,66 +770,110 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ACTIVITÉS */}
       <section className="mw-feature">
         <div className="mw-feature-box">
           <div>
             <span className="mw-feature-label">
-              <Gift size={14} /> L'ÉDITION SPÉCIALE
+              <Gift size={14} /> ACTIVITÉS & RÉCOMPENSES
             </span>
-            <h2>Un hiver magique dans Mimi World.</h2>
+
+            <h2>Il y a toujours quelque chose à découvrir.</h2>
+
             <p>
-              La saison froide s'invite dans ton univers gaming.
-              Explore notre espace de Noël, découvre son ambiance
-              hivernale et profite de cette édition spéciale.
+              Participe aux activités de Mimi World, relève des défis,
+              découvre les événements et profite des récompenses
+              proposées à la communauté.
             </p>
-            <Link to="/christmas" className="mw-button mw-button-primary">
-              Entrer dans l'univers de Noël <ArrowUpRight size={17} />
+
+            <Link to="/arcade" className="mw-button mw-button-primary">
+              Découvrir les activités <ArrowUpRight size={17} />
             </Link>
           </div>
 
           <div className="mw-feature-art" aria-hidden="true">
-            <Snowflake size={110} />
+            <Trophy size={110} />
           </div>
         </div>
       </section>
 
+      {/* COMMUNAUTÉ */}
       <section className="mw-section">
         <div className="mw-section-heading">
           <span className="mw-section-kicker">UN UNIVERS À PARTAGER</span>
           <h2>La communauté, c'est vous.</h2>
-          <p>Mimi World, c'est aussi les personnes qui font vivre cet univers chaque jour.</p>
+          <p>
+            Mimi World, c'est aussi les personnes qui font vivre
+            cet univers chaque jour.
+          </p>
         </div>
 
-        <div className="mw-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
+        <div
+          className="mw-grid"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}
+        >
           <Link to="/members" className="mw-card">
-            <div className="mw-card-icon"><Users size={25} /></div>
+            <div className="mw-card-icon">
+              <Users size={25} />
+            </div>
+
             <h3>Les membres</h3>
-            <p>Pars à la découverte des personnes qui composent Mimi World.</p>
-            <span className="mw-card-link">VOIR LES MEMBRES <ArrowUpRight size={14} /></span>
+            <p>
+              Pars à la découverte des personnes qui composent Mimi World.
+            </p>
+
+            <span className="mw-card-link">
+              VOIR LES MEMBRES <ArrowUpRight size={14} />
+            </span>
           </Link>
 
-          <a href="https://discord.gg/xgNwcyFWp" target="_blank" rel="noreferrer" className="mw-card">
-            <div className="mw-card-icon"><MessageCircle size={25} /></div>
+          <a
+            href="https://discord.gg/xgNwcyFWp"
+            target="_blank"
+            rel="noreferrer"
+            className="mw-card"
+          >
+            <div className="mw-card-icon">
+              <MessageCircle size={25} />
+            </div>
+
             <h3>Discord</h3>
-            <p>Rejoins les discussions, les parties et les moments partagés avec la communauté.</p>
-            <span className="mw-card-link">REJOINDRE DISCORD <ArrowUpRight size={14} /></span>
+            <p>
+              Rejoins les discussions, les parties et les moments partagés
+              avec la communauté.
+            </p>
+
+            <span className="mw-card-link">
+              REJOINDRE DISCORD <ArrowUpRight size={14} />
+            </span>
           </a>
         </div>
       </section>
 
+      {/* FINAL */}
       <section className="mw-bottom-section">
         <div className="mw-bottom-box">
-          <Crown size={35} color="#D6AD59" />
+          <Crown size={35} color="#C084FC" />
+
           <h2>Prêt à entrer dans Mimi World ?</h2>
+
           <p>
             Ton aventure ne fait que commencer. Explore les pages,
             découvre les activités et rejoins la communauté !
           </p>
+
           <div className="mw-buttons" style={{ justifyContent: 'center' }}>
             <Link to="/valorant" className="mw-button mw-button-primary">
-              Commencer l'exploration <ArrowUpRight size={17} />
+              <Compass size={17} /> Commencer l'exploration
+              <ArrowUpRight size={17} />
             </Link>
-            <a href="https://discord.gg/xgNwcyFWp" target="_blank" rel="noreferrer" className="mw-button mw-button-secondary">
+
+            <a
+              href="https://discord.gg/xgNwcyFWp"
+              target="_blank"
+              rel="noreferrer"
+              className="mw-button mw-button-secondary"
+            >
               Rejoindre Discord <MessageCircle size={17} />
             </a>
           </div>

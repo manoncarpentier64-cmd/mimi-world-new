@@ -1,29 +1,30 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   color-scheme: dark;
 
-  --text: #c9e6f8;
-  --text-h: #f2faff;
-  --bg: #061323;
-  --bg-light: #0b2036;
-  --bg-card: rgba(12, 38, 62, .88);
+  --text: #eadfce;
+  --text-h: #fff5e8;
 
-  --border: rgba(151, 218, 255, .22);
-  --code-bg: #102b46;
+  --bg: #091426;
+  --bg-light: #111d33;
+  --bg-card: rgba(57, 25, 34, .94);
 
-  --accent: #70ccff;
-  --accent-bg: rgba(112, 204, 255, .15);
-  --accent-border: rgba(112, 204, 255, .55);
+  --border: rgba(211, 166, 83, .32);
+  --code-bg: #281a28;
 
-  --ice: #e4f7ff;
-  --ice-blue: #a9e3ff;
-  --deep-blue: #061323;
+  --accent: #d7aa50;
+  --accent-bg: rgba(215, 170, 80, .15);
+  --accent-border: rgba(215, 170, 80, .55);
+
+  --ice: #fff1dc;
+  --ice-blue: #d7aa50;
+  --deep-blue: #091426;
 
   --sans: 'DM Sans', sans-serif;
-  --heading: 'Outfit', sans-serif;
+  --heading: 'Cormorant Garamond', Georgia, serif;
   --mono: ui-monospace, Consolas, monospace;
 
   color: var(--text);
@@ -43,16 +44,16 @@ html, body {
   margin: 0;
   min-width: 320px;
   min-height: 100%;
-  background: #061323 !important;
+  background: #091426 !important;
   color: var(--text);
   scroll-behavior: smooth;
 }
 
 body {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(52, 151, 211, .25), transparent 55%),
-    radial-gradient(ellipse at 90% 50%, rgba(34, 105, 155, .15), transparent 45%),
-    linear-gradient(180deg, #081a2e, #061323 60%, #0a2037) !important;
+    radial-gradient(ellipse at 50% 0%, rgba(103, 37, 49, .24), transparent 55%),
+    radial-gradient(ellipse at 90% 50%, rgba(105, 54, 53, .10), transparent 45%),
+    linear-gradient(180deg, #101a30, #091426 60%, #101a30) !important;
   background-attachment: fixed !important;
 }
 
@@ -70,19 +71,19 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--heading);
-  color: #f2faff;
+  color: #fff1df;
 }
 
 h1 {
   font-size: clamp(2.2rem, 5vw, 4rem);
   font-weight: 800;
-  letter-spacing: -1.5px;
-  text-shadow: 0 0 25px rgba(112, 204, 255, .3);
+  letter-spacing: -1px;
+  text-shadow: 0 0 25px rgba(215, 170, 80, .12);
   margin: 32px 0;
 }
 
 h2 {
-  font-size: 24px;
+  font-size: 28px;
   margin: 0 0 8px;
 }
 
@@ -99,7 +100,7 @@ button {
 }
 
 a {
-  color: #83d5ff;
+  color: #e0b65f;
   text-decoration: none;
 }
 
@@ -108,42 +109,42 @@ img {
 }
 
 input, textarea, select {
-  color: #f2faff;
-  background: #0b2036;
-  border: 1px solid rgba(151, 218, 255, .25);
+  color: #fff1df;
+  background: #171d30;
+  border: 1px solid rgba(215, 170, 80, .28);
   border-radius: 10px;
 }
 
 input::placeholder, textarea::placeholder {
-  color: #789bb5;
+  color: #b6a18b;
 }
 
 input:focus, textarea:focus, select:focus {
   outline: none;
-  border-color: #70ccff;
-  box-shadow: 0 0 0 3px rgba(112, 204, 255, .15);
+  border-color: #d7aa50;
+  box-shadow: 0 0 0 3px rgba(215, 170, 80, .13);
 }
 
 button:focus-visible, a:focus-visible {
-  outline: 2px solid #70ccff;
+  outline: 2px solid #d7aa50;
   outline-offset: 3px;
 }
 
 code, .counter {
   font-family: var(--mono);
-  color: #e4f7ff;
+  color: #f5dfb2;
 }
 
 code {
-  background: #102b46;
-  border: 1px solid rgba(151, 218, 255, .22);
+  background: #281a28;
+  border: 1px solid rgba(215, 170, 80, .25);
   border-radius: 6px;
   padding: 4px 8px;
 }
 
 ::selection {
-  color: #061323;
-  background: #a9e3ff;
+  color: #091426;
+  background: #d7aa50;
 }
 
 /* Neige */
@@ -153,12 +154,12 @@ body::before {
   inset: -100px 0 0;
   pointer-events: none;
   z-index: 100;
-  opacity: .5;
+  opacity: .38;
   background-image:
     radial-gradient(2px 2px at 40px 60px, white, transparent),
-    radial-gradient(2px 2px at 120px 150px, #dff5ff, transparent),
+    radial-gradient(2px 2px at 120px 150px, #fff1dc, transparent),
     radial-gradient(3px 3px at 220px 90px, white, transparent),
-    radial-gradient(2px 2px at 300px 220px, #dff5ff, transparent),
+    radial-gradient(2px 2px at 300px 220px, #fff1dc, transparent),
     radial-gradient(3px 3px at 400px 40px, white, transparent),
     radial-gradient(2px 2px at 500px 180px, white, transparent);
   background-size: 550px 280px;
@@ -175,16 +176,16 @@ body::before {
 }
 
 ::-webkit-scrollbar-track {
-  background: #061323;
+  background: #091426;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #245174;
+  background: #71313c;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #70ccff;
+  background: #d7aa50;
 }
 
 @media (max-width: 1024px) {
@@ -194,6 +195,6 @@ body::before {
   }
 
   h2 {
-    font-size: 20px;
+    font-size: 24px;
   }
 }

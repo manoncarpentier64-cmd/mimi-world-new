@@ -710,3 +710,53 @@
     letter-spacing: 1px;
   }
 }
+
+/* ===== MIMI WORLD - ALIGNEMENT AVEC L'ACCUEIL ===== */
+
+.christmas-ranking {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(105, 48, 91, .25), transparent 55%),
+    radial-gradient(ellipse at 90% 45%, rgba(72, 53, 103, .16), transparent 45%),
+    linear-gradient(180deg, #101a30, #091426 65%, #101a30) !important;
+}
+
+.cr-orb-two {
+  background: #76518c;
+}
+
+.cr-stat {
+  background: linear-gradient(145deg, rgba(62, 37, 58, .88), rgba(22, 32, 54, .95));
+}
+
+.cr-board {
+  background: linear-gradient(145deg, rgba(47, 31, 51, .97), rgba(15, 27, 47, .98));
+}
+
+.cr-podium-card {
+  background: linear-gradient(160deg, rgba(65, 43, 62, .88), rgba(18, 30, 50, .96));
+}
+
+.cr-podium-card.gold {
+  background: linear-gradient(160deg, rgba(112, 78, 52, .45), rgba(24, 34, 53, .98));
+}
+
+.cr-podium-avatar,
+.cr-player-avatar {
+  background: linear-gradient(145deg, #a52c3b, #55406d);
+}
+
+.cr-player {
+  background: rgba(25, 34, 57, .55);
+}
+
+.cr-player:hover {
+  background: rgba(143, 29, 44, .20);
+}
+
+.cr-orb-one {
+  background: #a52c4b;
+}
+
+.cr-refresh {
+  background: rgba(143, 29, 44, .22);
+}

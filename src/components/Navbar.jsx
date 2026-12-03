@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { supabase } from '../supabase'
 import {
   Menu, X, Home, Gamepad2, Radio, Users,
-  Trophy, Snowflake, ChevronDown, Crosshair,
+  Trophy, ChevronDown, Crosshair,
   CalendarDays, MessageCircle, Target, Crown,
   UserRound, LogOut, Layers, Wallet, Repeat,
   Sparkles, ShoppingBag
@@ -25,12 +25,6 @@ const gameLinks = [
   { to: '/collection', label: 'Collection VALORANT', icon: Layers },
   { to: '/flakes', label: 'Portefeuille Flocons', icon: Wallet },
   { to: '/card-trades', label: 'Échanges de cartes', icon: Repeat }
-]
-
-const christmasLinks = [
-  { to: '/christmas', label: 'Événement de Noël', icon: Snowflake },
-  { to: '/christmas-leaderboard', label: 'Classement Noël', icon: Trophy },
-  { to: '/top-noel', label: 'Top Noël', icon: Crown }
 ]
 
 export default function Navbar() {
@@ -136,10 +130,10 @@ export default function Navbar() {
           left: 0;
           width: 100%;
           z-index: 1000;
-          background: rgba(9,20,38,.94);
+          background: rgba(8, 6, 13, .94);
           backdrop-filter: blur(18px);
-          border-bottom: 1px solid rgba(214,173,89,.2);
-          color: #F4EFE4;
+          border-bottom: 1px solid rgba(168, 85, 247, .2);
+          color: #F7F0FF;
         }
 
         .mw-nav-inner {
@@ -158,7 +152,7 @@ export default function Navbar() {
           align-items: center;
           gap: 11px;
           text-decoration: none;
-          color: #F4EFE4;
+          color: #F7F0FF;
           flex-shrink: 0;
         }
 
@@ -168,9 +162,9 @@ export default function Navbar() {
           display: grid;
           place-items: center;
           border-radius: 13px;
-          color: #D6AD59;
-          background: linear-gradient(145deg,#A52D3A,#76212D);
-          border: 1px solid rgba(214,173,89,.4);
+          color: #FFFFFF;
+          background: linear-gradient(145deg, #9333EA, #6B21A8);
+          border: 1px solid rgba(192, 132, 252, .4);
         }
 
         .mw-brand-name {
@@ -179,7 +173,9 @@ export default function Navbar() {
           letter-spacing: 1px;
         }
 
-        .mw-brand-name span { color: #D6AD59; }
+        .mw-brand-name span {
+          color: #C084FC;
+        }
 
         .mw-nav-links {
           display: flex;
@@ -187,7 +183,8 @@ export default function Navbar() {
           gap: 5px;
         }
 
-        .mw-nav-link, .mw-dropdown-trigger {
+        .mw-nav-link,
+        .mw-dropdown-trigger {
           display: flex;
           align-items: center;
           gap: 8px;
@@ -195,7 +192,7 @@ export default function Navbar() {
           border: 0;
           border-radius: 9px;
           background: transparent;
-          color: #C0B9AE;
+          color: #D8CBE8;
           text-decoration: none;
           font: inherit;
           font-size: 12px;
@@ -208,11 +205,13 @@ export default function Navbar() {
         .mw-nav-link:hover,
         .mw-dropdown-trigger:hover,
         .mw-nav-link.active {
-          color: #D6AD59;
-          background: rgba(214,173,89,.09);
+          color: #C084FC;
+          background: rgba(168, 85, 247, .1);
         }
 
-        .mw-nav-dropdown { position: relative; }
+        .mw-nav-dropdown {
+          position: relative;
+        }
 
         .mw-dropdown-menu {
           position: absolute;
@@ -220,10 +219,10 @@ export default function Navbar() {
           left: 0;
           min-width: 225px;
           padding: 9px;
-          border: 1px solid rgba(214,173,89,.25);
+          border: 1px solid rgba(168, 85, 247, .25);
           border-radius: 13px;
-          background: #101B32;
-          box-shadow: 0 18px 40px rgba(0,0,0,.4);
+          background: #171020;
+          box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
         }
 
         .mw-dropdown-menu a {
@@ -232,28 +231,30 @@ export default function Navbar() {
           gap: 11px;
           padding: 12px;
           border-radius: 8px;
-          color: #C0B9AE;
+          color: #D8CBE8;
           text-decoration: none;
           font-size: 12px;
           font-weight: 750;
         }
 
         .mw-dropdown-menu a:hover {
-          color: #D6AD59;
-          background: rgba(214,173,89,.09);
+          color: #C084FC;
+          background: rgba(168, 85, 247, .1);
         }
 
-        .mw-dropdown-menu svg { color: #D6AD59; }
+        .mw-dropdown-menu svg {
+          color: #C084FC;
+        }
 
         .mw-premium-link {
           display: flex;
           align-items: center;
           gap: 7px;
           padding: 10px 13px;
-          border: 1px solid rgba(214,173,89,.55);
+          border: 1px solid rgba(192, 132, 252, .5);
           border-radius: 9px;
-          color: #D6AD59;
-          background: linear-gradient(135deg,rgba(214,173,89,.16),rgba(165,45,58,.12));
+          color: #D8B4FE;
+          background: linear-gradient(135deg, rgba(168, 85, 247, .17), rgba(107, 33, 168, .12));
           text-decoration: none;
           font-size: 12px;
           font-weight: 950;
@@ -263,21 +264,20 @@ export default function Navbar() {
 
         .mw-premium-link:hover,
         .mw-premium-link.active {
-          color: #091426;
-          background: #D6AD59;
-          box-shadow: 0 0 18px rgba(214,173,89,.2);
+          color: #170E22;
+          background: #C084FC;
+          box-shadow: 0 0 18px rgba(168, 85, 247, .2);
         }
 
-        /* BOUTIQUE */
         .mw-shop-link {
           display: flex;
           align-items: center;
           gap: 7px;
           padding: 10px 13px;
-          border: 1px solid rgba(180,130,230,.5);
+          border: 1px solid rgba(180, 130, 230, .5);
           border-radius: 9px;
           color: #D6B5FF;
-          background: linear-gradient(135deg,rgba(145,90,200,.17),rgba(90,55,130,.12));
+          background: linear-gradient(135deg, rgba(145, 90, 200, .17), rgba(90, 55, 130, .12));
           text-decoration: none;
           font-size: 12px;
           font-weight: 950;
@@ -289,7 +289,7 @@ export default function Navbar() {
         .mw-shop-link.active {
           color: #170E22;
           background: #C99AFF;
-          box-shadow: 0 0 18px rgba(180,130,230,.25);
+          box-shadow: 0 0 18px rgba(180, 130, 230, .25);
         }
 
         .mw-nav-actions {
@@ -305,10 +305,10 @@ export default function Navbar() {
           gap: 8px;
           max-width: 190px;
           padding: 11px 15px;
-          border: 1px solid rgba(214,173,89,.4);
+          border: 1px solid rgba(168, 85, 247, .4);
           border-radius: 9px;
-          background: linear-gradient(135deg,#A52D3A,#76212D);
-          color: #F4EFE4;
+          background: linear-gradient(135deg, #9333EA, #6B21A8);
+          color: #FFFFFF;
           text-decoration: none;
           font-size: 12px;
           font-weight: 900;
@@ -322,10 +322,10 @@ export default function Navbar() {
           height: 38px;
           display: grid;
           place-items: center;
-          border: 1px solid rgba(214,173,89,.25);
+          border: 1px solid rgba(168, 85, 247, .25);
           border-radius: 9px;
-          color: #D6AD59;
-          background: rgba(214,173,89,.07);
+          color: #C084FC;
+          background: rgba(168, 85, 247, .07);
           cursor: pointer;
         }
 
@@ -339,17 +339,25 @@ export default function Navbar() {
           width: 42px;
           height: 42px;
           place-items: center;
-          border: 1px solid rgba(214,173,89,.3);
+          border: 1px solid rgba(168, 85, 247, .3);
           border-radius: 10px;
-          background: #172641;
-          color: #D6AD59;
+          background: #21142D;
+          color: #C084FC;
           cursor: pointer;
         }
 
         @media(max-width:1050px) {
-          .mw-nav-inner { min-height: 70px; }
-          .mw-mobile-toggle { display: grid; }
-          .mw-nav-actions { margin-left: auto; }
+          .mw-nav-inner {
+            min-height: 70px;
+          }
+
+          .mw-mobile-toggle {
+            display: grid;
+          }
+
+          .mw-nav-actions {
+            margin-left: auto;
+          }
 
           .mw-nav-links {
             display: none;
@@ -363,11 +371,13 @@ export default function Navbar() {
             flex-direction: column;
             align-items: stretch;
             gap: 5px;
-            background: #091426;
-            border-bottom: 1px solid rgba(214,173,89,.2);
+            background: #08060D;
+            border-bottom: 1px solid rgba(168, 85, 247, .2);
           }
 
-          .mw-nav-links.open { display: flex; }
+          .mw-nav-links.open {
+            display: flex;
+          }
 
           .mw-nav-link,
           .mw-dropdown-trigger {
@@ -376,7 +386,9 @@ export default function Navbar() {
             padding: 14px;
           }
 
-          .mw-nav-dropdown { width: 100%; }
+          .mw-nav-dropdown {
+            width: 100%;
+          }
 
           .mw-premium-link,
           .mw-shop-link {
@@ -389,15 +401,29 @@ export default function Navbar() {
             position: static;
             margin: 4px 0 8px;
             box-shadow: none;
-            background: #101B32;
+            background: #171020;
           }
         }
 
         @media(max-width:480px) {
-          .mw-brand-name { font-size: 16px; }
-          .mw-brand-icon { width: 37px; height: 37px; }
-          .mw-login { padding: 10px 12px; font-size: 11px; }
-          .mw-nav-inner { padding: 0 4%; gap: 10px; }
+          .mw-brand-name {
+            font-size: 16px;
+          }
+
+          .mw-brand-icon {
+            width: 37px;
+            height: 37px;
+          }
+
+          .mw-login {
+            padding: 10px 12px;
+            font-size: 11px;
+          }
+
+          .mw-nav-inner {
+            padding: 0 4%;
+            gap: 10px;
+          }
         }
       `}</style>
 
@@ -405,7 +431,7 @@ export default function Navbar() {
         <div className="mw-nav-inner">
           <Link to="/" className="mw-brand" onClick={closeMenu}>
             <span className="mw-brand-icon">
-              <Snowflake size={23} />
+              <Gamepad2 size={23} />
             </span>
             <span className="mw-brand-name">
               MIMI <span>WORLD</span>
@@ -511,29 +537,6 @@ export default function Navbar() {
               Boutique
               <Sparkles size={13} />
             </NavLink>
-
-            <div className="mw-nav-dropdown">
-              <button
-                className="mw-dropdown-trigger"
-                onClick={() => toggleDropdown('christmas')}
-                aria-expanded={dropdown === 'christmas'}
-              >
-                <Snowflake size={16} /> Noël <ChevronDown size={14} />
-              </button>
-
-              {dropdown === 'christmas' && (
-                <div className="mw-dropdown-menu">
-                  {christmasLinks.map(item => {
-                    const Icon = item.icon
-                    return (
-                      <Link key={item.to} to={item.to} onClick={closeMenu}>
-                        <Icon size={16} /> {item.label}
-                      </Link>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
           </nav>
 
           <div className="mw-nav-actions">
