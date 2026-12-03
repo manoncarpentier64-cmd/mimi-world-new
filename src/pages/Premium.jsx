@@ -77,6 +77,8 @@ const benefits = [
 export default function Premium() {
   const [subscription, setSubscription] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [checkoutLoading, setCheckoutLoading] = useState(null)
+  const [checkoutError, setCheckoutError] = useState('')
 
   useEffect(() => {
     let mounted = true
@@ -94,7 +96,7 @@ export default function Premium() {
             .from('member_subscriptions')
             .select('plan, status, current_period_end')
             .eq('user_id', currentUser.id)
-            .eq('status', 'active')
+            .in('status', ['active', 'trialing', 'past_due'])
             .limit(1)
             .maybeSingle()
 
@@ -115,6 +117,45 @@ export default function Premium() {
       mounted = false
     }
   }, [])
+
+  async function handleCheckout(plan) {
+    try {
+      setCheckoutLoading(plan)
+      setCheckoutError('')
+
+      const {
+        data: { session },
+        error: sessionError
+      } = await supabase.auth.getSession()
+
+      if (sessionError || !session) {
+        setCheckoutError('Connecte-toi pour choisir un abonnement.')
+        return
+      }
+
+      const response = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({ plan })
+      })
+
+      const data = await response.json()
+
+      if (!response.ok || !data.url) {
+        throw new Error(data.error || 'Impossible de démarrer le paiement.')
+      }
+
+      window.location.href = data.url
+    } catch (error) {
+      console.error('Erreur paiement :', error)
+      setCheckoutError(error.message || 'Une erreur est survenue.')
+    } finally {
+      setCheckoutLoading(null)
+    }
+  }
 
   const currentPlan = subscription?.plan || 'free'
   const isPremium = ['plus', 'ultra'].includes(currentPlan)
@@ -278,13 +319,9 @@ export default function Premium() {
           margin-bottom: 17px;
         }
 
-        .premium-benefit.purple .premium-benefit-icon {
-          color: var(--p-pink);
-          background: rgba(232,121,249,.12);
-        }
-
+        .premium-benefit.purple .premium-benefit-icon,
         .premium-benefit.red .premium-benefit-icon {
-          color: #E879F9;
+          color: var(--p-pink);
           background: rgba(232,121,249,.12);
         }
 
@@ -418,10 +455,15 @@ export default function Premium() {
           transition: .2s;
         }
 
-        .premium-button:hover {
+        .premium-button:hover:not(:disabled) {
           filter: brightness(1.15);
           transform: translateY(-2px);
           box-shadow: 0 8px 22px rgba(168,85,247,.2);
+        }
+
+        .premium-button:disabled {
+          opacity: .65;
+          cursor: wait;
         }
 
         .premium-card.ultra .premium-button {
@@ -488,6 +530,13 @@ export default function Premium() {
           font-size: 11px;
           line-height: 1.8;
           margin-top: 35px;
+        }
+
+        .premium-error {
+          color: #F0A5FA;
+          text-align: center;
+          margin: 15px auto;
+          font-size: 13px;
         }
 
         @media(max-width:700px) {
@@ -629,18 +678,25 @@ export default function Premium() {
                   ) : (
                     <button
                       className="premium-button"
-                      onClick={() => {
-                        alert('Le paiement sera activé après la configuration du système de paiement Mimi World.')
-                      }}
+                      onClick={() => handleCheckout(plan.id)}
+                      disabled={checkoutLoading !== null}
                     >
                       <Sparkles size={17} />
-                      Choisir {plan.name}
+                      {checkoutLoading === plan.id
+                        ? 'Préparation du paiement...'
+                        : `Choisir ${plan.name}`}
                     </button>
                   )}
                 </article>
               )
             })}
           </div>
+
+          {checkoutError && (
+            <p className="premium-error" role="alert">
+              {checkoutError}
+            </p>
+          )}
         </section>
 
         <section>
@@ -696,9 +752,9 @@ export default function Premium() {
         </section>
 
         <p className="premium-note">
-          Les avantages Premium sont présentés ici.
-          Le paiement, les récompenses automatiques et les accès VIP
-          doivent être configurés avant leur activation réelle.
+          Les abonnements sont gérés par Stripe.
+          Les avantages et récompenses sont soumis à la synchronisation
+          de ton abonnement.
         </p>
       </div>
     </main>
